@@ -1,0 +1,58 @@
+{
+  "name": "Indonesia",
+  "title": "Fleetwatch: pemantauan server VPS yang Anda hosting sendiri",
+  "desc": "Pantau semua VPS, aplikasi, log, dan situs dari satu dasbor di server Anda. Peringatan, jadwal jaga, halaman status, restart sekali klik. Gratis.",
+  "h1": "Tahu ada gangguan sebelum pelanggan Anda",
+  "sub": "Fleetwatch memantau aplikasi di semua server Anda dari satu dasbor yang Anda hosting sendiri. Ia menemukan aplikasi, memberi tahu saat ada yang rusak, dan memungkinkan Anda memulai ulang dari ponsel.",
+  "note": "Gratis di rumah dan di tempat kerja. Berjalan di Ubuntu dan Debian.",
+  "ui": { "copy": "Salin", "copied": "Tersalin", "github": "Lihat di GitHub", "install": "Pasang", "docs": "Dokumentasi", "commands": "Perintah", "releases": "Rilis", "problem": "Laporkan masalah", "license": "Lisensi", "language": "Bahasa", "skip": "Lompat ke konten" },
+  "shots": { "overview": "Ringkasan Fleetwatch: lima server, aplikasinya, insiden terbuka, dan pemakaian sumber daya", "logs": "Log dari semua server, langsung dan bisa dicari", "status": "Halaman status yang bisa dilihat pelanggan Anda" },
+  "night": {
+    "h": "Rusak pukul 03:12, pulih pukul 03:16",
+    "p": "Contoh yang terjadi saat sebuah aplikasi rusak di malam hari.",
+    "steps": [
+      "checkout-api terus mengalami crash. Agen di server itu mengetahuinya, dan insiden terbuka dengan sendirinya.",
+      "Orang yang berjaga minggu ini menerima peringatan. Jika tidak ada jawaban, peringatan diteruskan ke orang berikutnya.",
+      "Log saat crash hanya berjarak satu ketukan, berdampingan dengan log semua server lain.",
+      "Anda mengetuk Mulai Ulang. Tanpa SSH, tanpa laptop.",
+      "Pemeriksaan kesehatan berhasil, insiden tertutup sendiri, dan halaman status Anda kembali hijau."
+    ]
+  },
+  "features": {
+    "h": "Semua yang dilakukan server Anda, di satu tempat",
+    "groups": [
+      { "h": "Pemantauan", "items": ["CPU, RAM, disk, dan jaringan untuk setiap server dan aplikasi", "Log langsung, dengan pencarian teks penuh selama 7 hari", "Pemeriksaan situs setiap menit dari beberapa server Anda", "Sertifikat SSL, perpanjangan domain, dan tugas cron yang tidak berjalan"] },
+      { "h": "Peringatan", "items": ["Push, Telegram, Discord, WhatsApp, ntfy, dan webhook", "Jadwal jaga yang beralih saat tidak ada yang menjawab", "Insiden yang terbuka dan tertutup sendiri", "Peringatan beberapa hari sebelum disk penuh"] },
+      { "h": "Kendali", "items": ["Jalankan, hentikan, mulai ulang, dan muat ulang aplikasi dengan sekali klik", "Situs dan aplikasi Docker diterapkan dari GitHub pada setiap push", "Cadangan harian database dan folder ke penyimpanan pilihan Anda", "Kueri hanya-baca di PostgreSQL, MySQL, dan SQLite"] },
+      { "h": "Keamanan", "items": ["Pemeriksaan dua kali sehari untuk port terbuka, pembaruan yang belum terpasang, dan berkas .env yang terekspos", "Login SSH beserta negaranya, dan peringatan untuk yang baru", "Paket aplikasi diperiksa setiap hari terhadap kerentanan yang dikenal", "Penebak SSH berulang diblokir di semua server"] },
+      { "h": "Berbagi", "items": ["Halaman status publik di domain Anda, dengan riwayat ketersediaan", "Akun tim, dibatasi pada server yang Anda pilih", "Token API hanya-baca, dan metrik Prometheus untuk Grafana", "Laporan ketersediaan bulanan"] }
+    ]
+  },
+  "how": {
+    "h": "Satu server untuk dipasang, satu perintah per VPS",
+    "steps": [
+      ["Pasang server pusat", "Arahkan domain ke VPS kecil lalu jalankan ini. Perintah ini menyiapkan dasbor, HTTPS, dan cadangan harian."],
+      ["Tambahkan server Anda", "Dasbor memberi perintah dengan token sekali pakai. Jalankan di setiap VPS dan ia terhubung sendiri."],
+      ["Pilih aplikasi Anda", "Aplikasi yang berjalan dengan PM2, systemd, Docker, atau Caddy ditemukan untuk Anda. Pilih yang ingin dipantau."]
+    ]
+  },
+  "safe": {
+    "h": "Alat pemantau tidak boleh menjadi celah masuk",
+    "items": ["Tidak perlu membuka port di server Anda: agen hanya membuat koneksi keluar.", "Tidak ada shell di browser: orang hanya bisa menjalankan tindakan yang Anda tentukan.", "Login dua faktor, kata sandi argon2id, dan log audit.", "Rahasia dienkripsi dengan AES-256, dan setiap pembaruan diperiksa dengan SHA-256.", "Data Anda tetap berada di database SQLite di server Anda sendiri."]
+  },
+  "faq": {
+    "h": "Pertanyaan",
+    "items": [
+      ["Apakah Fleetwatch gratis?", "Ya. Anda bisa memakainya gratis, di rumah dan di tempat kerja, di server sebanyak yang Anda mau. Anda tidak boleh menjual atau membagikan salinannya."],
+      ["Apakah ini open source?", "Kode sumbernya tersedia. Anda boleh membacanya, mengubahnya untuk pemakaian sendiri, dan mengirim perbaikan di GitHub, tetapi lisensinya tidak mengizinkan penerbitan versi Anda sendiri."],
+      ["Apa yang saya butuhkan?", "VPS kecil dengan Ubuntu 22.04 atau Debian 12 atau yang lebih baru, dan nama domain. Server yang dipantau memerlukan sistem yang sama, di Intel, AMD, atau ARM."],
+      ["Aplikasi apa saja yang bisa dipantau?", "Apa pun yang berjalan dengan PM2, systemd, atau Docker, situs statis yang disajikan Caddy, dan alamat web mana pun. Bahasa pemrograman tidak berpengaruh."],
+      ["Bagaimana jika server Fleetwatch mati?", "Aplikasi Anda tetap berjalan, dan agen menyimpan log terbaru sampai server itu kembali. Selama itu Anda tidak menerima peringatan, jadi tempatkan di VPS yang berbeda dari aplikasi Anda."],
+      ["Bagaimana cara memperbarui atau menghapusnya?", "Pembaruan cukup sekali klik di dasbor. Penghapusan cukup satu perintah, dan aplikasi Anda tidak disentuh."]
+    ]
+  },
+  "change": "Ganti ops.example.com dengan domain Anda sendiri sebelum menjalankannya.",
+  "help": { "h": "Bantu menjadikannya lebih baik", "p": "Fleetwatch berkembang bersama para penggunanya. Anda tidak perlu menulis kode untuk membantu.", "items": ["Laporkan masalah atau usulkan ide", "Perbaiki atau tambahkan terjemahan", "Kirim perubahan kode"] },
+  "end": "Pasang dengan satu perintah",
+  "readme": { "english": "Dokumentasi lengkap tersedia dalam bahasa Inggris.", "website": "Situs web" }
+}

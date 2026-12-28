@@ -21,6 +21,17 @@ maintainer reviews and merges; nobody else can push to it.
 The maintainer reviews every pull request. The automatic checks on a pull request from
 outside start once the maintainer approves them, so do not worry if they wait.
 
+## Translations
+
+The website and the translated READMEs come from one file per language in `site/i18n/`.
+
+- **Fix a text:** edit that language's file, for example `site/i18n/fr.json`.
+- **Add a language:** copy `site/i18n/en.json` to `site/i18n/<code>.json` and translate the
+  texts. Add its link to the list at the top of `README.md`.
+
+Then run `node site/build.mjs` and commit the files it changes in `docs/i18n/`. It stops if
+a text is missing. Do not edit `docs/i18n/` by hand.
+
 ## Bigger ideas
 
 For a new feature or a large change, open an issue first to talk it through: it saves

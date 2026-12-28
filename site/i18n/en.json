@@ -1,0 +1,58 @@
+{
+  "name": "English",
+  "title": "Fleetwatch: self-hosted server monitoring for your VPSs",
+  "desc": "Monitor every VPS, app, log and website from one dashboard you host yourself. Alerts, on-call, status pages and one-click restarts. Free to use.",
+  "h1": "Know it’s down before your customers do",
+  "sub": "Fleetwatch watches the apps on all your servers from one dashboard you host yourself. It finds them, alerts you when one breaks, and lets you restart it from your phone.",
+  "note": "Free to use at home and at work. Runs on Ubuntu and Debian.",
+  "ui": { "copy": "Copy", "copied": "Copied", "github": "View on GitHub", "install": "Install", "docs": "Documentation", "commands": "Commands", "releases": "Releases", "problem": "Report a problem", "license": "License", "language": "Language", "skip": "Skip to content" },
+  "shots": { "overview": "Fleetwatch overview: five servers, their apps, open incidents and resource use", "logs": "Logs from every server, live and searchable", "status": "A status page your customers can check" },
+  "night": {
+    "h": "A crash at 03:12, fixed by 03:16",
+    "p": "An example of what happens when an app breaks at night.",
+    "steps": [
+      "checkout-api keeps crashing. The agent on that server notices, and an incident opens by itself.",
+      "Whoever is on call this week gets the alert. If nobody answers, it goes to the next person.",
+      "The logs from the crash are one tap away, next to those of every other server.",
+      "You tap Restart. No SSH, no laptop.",
+      "The health check passes, the incident closes itself, and your status page is green again."
+    ]
+  },
+  "features": {
+    "h": "Everything your servers are doing, in one place",
+    "groups": [
+      { "h": "Monitoring", "items": ["CPU, RAM, disk and network for every server and app", "Live logs, with 7 days of full-text search", "Website checks every minute, from several of your servers", "SSL certificates, domain renewals and cron jobs that did not run"] },
+      { "h": "Alerts", "items": ["Push, Telegram, Discord, WhatsApp, ntfy and webhooks", "An on-call rotation that moves on when nobody answers", "Incidents that open and close by themselves", "A warning days before a disk is full"] },
+      { "h": "Control", "items": ["Start, stop, restart and reload apps in one click", "Sites and Docker apps deployed from GitHub on every push", "Daily backups of databases and folders to storage you choose", "Read-only queries on PostgreSQL, MySQL and SQLite"] },
+      { "h": "Security", "items": ["Checks twice a day for open ports, missing updates and exposed .env files", "SSH logins with their country, and an alert for new ones", "Your apps’ packages checked daily for known vulnerabilities", "Repeat SSH guessers blocked on every server"] },
+      { "h": "Sharing", "items": ["Public status pages on your own domain, with uptime history", "Team accounts, limited to the servers you choose", "Read-only API tokens, and Prometheus metrics for Grafana", "Monthly uptime reports"] }
+    ]
+  },
+  "how": {
+    "h": "One server to install, one command per VPS",
+    "steps": [
+      ["Install the central server", "Point a domain at a small VPS and run this. It sets up the dashboard, HTTPS and daily backups."],
+      ["Add your servers", "The dashboard gives you a command with a one-time token. Run it on each VPS and it connects by itself."],
+      ["Pick your apps", "Apps running with PM2, systemd, Docker or Caddy are found for you. Choose the ones to watch."]
+    ]
+  },
+  "safe": {
+    "h": "Your monitoring should not be a way in",
+    "items": ["No open ports needed on your servers: the agents only connect out.", "No shell in the browser: people can only run the actions you defined.", "Two-factor sign-in, argon2id passwords and an audit log.", "Secrets encrypted with AES-256, and every update checked with SHA-256.", "Your data stays in a SQLite database on your own server."]
+  },
+  "faq": {
+    "h": "Questions",
+    "items": [
+      ["Is Fleetwatch free?", "Yes. You can use it for free, at home and at work, on as many servers as you like. You may not sell or share copies of it."],
+      ["Is it open source?", "It is source-available. You can read the code, change it for your own use and send improvements on GitHub, but the license does not allow publishing your own version."],
+      ["What do I need to run it?", "A small VPS with Ubuntu 22.04 or Debian 12 or newer, and a domain name. The servers you monitor need the same systems, on Intel, AMD or ARM."],
+      ["Which apps can it monitor?", "Anything that runs with PM2, systemd or Docker, static sites served by Caddy, and any website address. The programming language does not matter."],
+      ["What if the Fleetwatch server goes down?", "Your apps keep running, and the agents hold on to recent logs until it is back. You get no alerts in the meantime, so put it on a different VPS from your apps."],
+      ["How do I update or remove it?", "Updates take one click in the dashboard. Removing it takes one command, and your apps are not touched."]
+    ]
+  },
+  "change": "Change ops.example.com to your own domain before you run it.",
+  "help": { "h": "Help make it better", "p": "Fleetwatch grows with the people who use it. You do not need to write code to help.", "items": ["Report a problem or suggest an idea", "Fix or add a translation", "Send a code change"] },
+  "end": "Install it with one command",
+  "readme": { "english": "The full documentation is in English.", "website": "Website" }
+}

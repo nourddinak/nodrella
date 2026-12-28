@@ -1,0 +1,58 @@
+{
+  "name": "Tiếng Việt",
+  "title": "Fleetwatch: giám sát máy chủ VPS trên máy chủ của chính bạn",
+  "desc": "Theo dõi mọi VPS, ứng dụng, log và trang web từ một bảng điều khiển do bạn tự vận hành. Cảnh báo, lịch trực, trang trạng thái. Miễn phí.",
+  "h1": "Biết sự cố trước khách hàng của bạn",
+  "sub": "Fleetwatch theo dõi ứng dụng trên tất cả máy chủ từ một bảng điều khiển do bạn tự vận hành. Nó tự tìm ứng dụng, báo cho bạn khi có lỗi và cho phép khởi động lại ngay từ điện thoại.",
+  "note": "Miễn phí ở nhà và ở nơi làm việc. Chạy trên Ubuntu và Debian.",
+  "ui": { "copy": "Sao chép", "copied": "Đã sao chép", "github": "Xem trên GitHub", "install": "Cài đặt", "docs": "Tài liệu", "commands": "Lệnh", "releases": "Bản phát hành", "problem": "Báo lỗi", "license": "Giấy phép", "language": "Ngôn ngữ", "skip": "Chuyển đến nội dung" },
+  "shots": { "overview": "Tổng quan Fleetwatch: năm máy chủ, các ứng dụng, sự cố đang mở và mức dùng tài nguyên", "logs": "Log từ mọi máy chủ, trực tiếp và tìm kiếm được", "status": "Trang trạng thái để khách hàng của bạn theo dõi" },
+  "night": {
+    "h": "Sập lúc 03:12, khắc phục xong lúc 03:16",
+    "p": "Một ví dụ về những gì xảy ra khi ứng dụng gặp lỗi vào ban đêm.",
+    "steps": [
+      "checkout-api liên tục bị sập. Tác nhân trên máy chủ đó phát hiện và một sự cố tự động được mở.",
+      "Người trực tuần này nhận cảnh báo. Nếu không ai trả lời, cảnh báo chuyển sang người tiếp theo.",
+      "Log lúc sập chỉ cách một lần chạm, bên cạnh log của mọi máy chủ khác.",
+      "Bạn chạm Khởi động lại. Không cần SSH, không cần máy tính.",
+      "Kiểm tra tình trạng đạt, sự cố tự đóng và trang trạng thái xanh trở lại."
+    ]
+  },
+  "features": {
+    "h": "Mọi hoạt động của máy chủ, ở cùng một nơi",
+    "groups": [
+      { "h": "Giám sát", "items": ["CPU, RAM, ổ đĩa và mạng của từng máy chủ và ứng dụng", "Log trực tiếp, tìm kiếm toàn văn trong 7 ngày", "Kiểm tra trang web mỗi phút từ nhiều máy chủ của bạn", "Chứng chỉ SSL, gia hạn tên miền và tác vụ cron không chạy"] },
+      { "h": "Cảnh báo", "items": ["Thông báo đẩy, Telegram, Discord, WhatsApp, ntfy và webhook", "Lịch trực tự chuyển người khi không ai trả lời", "Sự cố tự mở và tự đóng", "Cảnh báo nhiều ngày trước khi ổ đĩa đầy"] },
+      { "h": "Điều khiển", "items": ["Khởi động, dừng, khởi động lại và tải lại ứng dụng bằng một cú nhấp", "Triển khai trang web và ứng dụng Docker từ GitHub mỗi lần push", "Sao lưu cơ sở dữ liệu và thư mục hằng ngày vào nơi lưu trữ bạn chọn", "Truy vấn chỉ đọc trên PostgreSQL, MySQL và SQLite"] },
+      { "h": "Bảo mật", "items": ["Kiểm tra hai lần mỗi ngày: cổng mở, bản cập nhật còn thiếu và tệp .env bị lộ", "Đăng nhập SSH kèm quốc gia, và cảnh báo khi có quốc gia mới", "Kiểm tra lỗ hổng đã biết trong các gói của ứng dụng mỗi ngày", "Chặn địa chỉ dò mật khẩu SSH nhiều lần trên mọi máy chủ"] },
+      { "h": "Chia sẻ", "items": ["Trang trạng thái công khai trên tên miền của bạn, có lịch sử hoạt động", "Tài khoản cho nhóm, giới hạn ở các máy chủ bạn chọn", "Token API chỉ đọc và số liệu Prometheus cho Grafana", "Báo cáo thời gian hoạt động hằng tháng"] }
+    ]
+  },
+  "how": {
+    "h": "Cài một máy chủ, mỗi VPS một lệnh",
+    "steps": [
+      ["Cài máy chủ trung tâm", "Trỏ tên miền đến một VPS nhỏ rồi chạy lệnh này. Nó thiết lập bảng điều khiển, HTTPS và sao lưu hằng ngày."],
+      ["Thêm máy chủ của bạn", "Bảng điều khiển cung cấp một lệnh kèm token dùng một lần. Chạy lệnh đó trên từng VPS và nó sẽ tự kết nối."],
+      ["Chọn ứng dụng", "Ứng dụng chạy bằng PM2, systemd, Docker hoặc Caddy được tự động tìm thấy. Hãy chọn những ứng dụng cần theo dõi."]
+    ]
+  },
+  "safe": {
+    "h": "Công cụ giám sát không nên là lối xâm nhập",
+    "items": ["Không cần mở cổng trên máy chủ: tác nhân chỉ kết nối ra ngoài.", "Không có dòng lệnh trong trình duyệt: chỉ chạy được những thao tác bạn đã định nghĩa.", "Đăng nhập hai lớp, mật khẩu argon2id và nhật ký kiểm tra.", "Thông tin bí mật được mã hóa bằng AES-256, mọi bản cập nhật đều được kiểm tra bằng SHA-256.", "Dữ liệu nằm trong cơ sở dữ liệu SQLite trên máy chủ của chính bạn."]
+  },
+  "faq": {
+    "h": "Câu hỏi",
+    "items": [
+      ["Fleetwatch có miễn phí không?", "Có. Bạn có thể dùng miễn phí ở nhà và ở nơi làm việc, trên bao nhiêu máy chủ tùy thích. Bạn không được bán hoặc chia sẻ bản sao."],
+      ["Đây có phải mã nguồn mở không?", "Mã nguồn được công khai. Bạn có thể đọc, sửa cho nhu cầu riêng và gửi cải tiến trên GitHub, nhưng giấy phép không cho phép phát hành phiên bản của riêng bạn."],
+      ["Tôi cần gì để chạy?", "Một VPS nhỏ chạy Ubuntu 22.04 hoặc Debian 12 trở lên và một tên miền. Các máy chủ được giám sát cần hệ điều hành tương tự, trên Intel, AMD hoặc ARM."],
+      ["Có thể giám sát những ứng dụng nào?", "Mọi thứ chạy bằng PM2, systemd hoặc Docker, trang tĩnh do Caddy phục vụ và bất kỳ địa chỉ web nào. Ngôn ngữ lập trình không quan trọng."],
+      ["Nếu máy chủ Fleetwatch bị sập thì sao?", "Ứng dụng của bạn vẫn chạy, và tác nhân giữ các log gần đây cho đến khi máy chủ trở lại. Trong lúc đó bạn không nhận được cảnh báo, vì vậy hãy đặt nó trên VPS khác với ứng dụng."],
+      ["Cập nhật hoặc gỡ bỏ thế nào?", "Cập nhật bằng một cú nhấp trong bảng điều khiển. Gỡ bỏ bằng một lệnh, ứng dụng của bạn không bị ảnh hưởng."]
+    ]
+  },
+  "change": "Hãy đổi ops.example.com thành tên miền của bạn trước khi chạy.",
+  "help": { "h": "Cùng cải thiện Fleetwatch", "p": "Fleetwatch phát triển nhờ những người sử dụng nó. Bạn không cần viết mã để giúp đỡ.", "items": ["Báo lỗi hoặc đề xuất ý tưởng", "Sửa hoặc thêm bản dịch", "Gửi thay đổi mã nguồn"] },
+  "end": "Cài đặt bằng một lệnh",
+  "readme": { "english": "Tài liệu đầy đủ có bằng tiếng Anh.", "website": "Trang web" }
+}

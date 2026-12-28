@@ -1,0 +1,58 @@
+{
+  "name": "Türkçe",
+  "title": "Fleetwatch: VPS’leriniz için kendi sunucunuzda izleme",
+  "desc": "Tüm VPS, uygulama, log ve sitelerinizi kendi barındırdığınız tek panelden izleyin. Uyarılar, nöbet, durum sayfaları, tek tıkla yeniden başlatma. Ücretsiz.",
+  "h1": "Kesintiyi müşterilerinizden önce öğrenin",
+  "sub": "Fleetwatch, tüm sunucularınızdaki uygulamaları kendi barındırdığınız tek bir panelden izler. Onları bulur, biri bozulduğunda sizi uyarır ve telefonunuzdan yeniden başlatmanızı sağlar.",
+  "note": "Evde ve işte ücretsiz. Ubuntu ve Debian üzerinde çalışır.",
+  "ui": { "copy": "Kopyala", "copied": "Kopyalandı", "github": "GitHub’da görüntüle", "install": "Kurulum", "docs": "Belgeler", "commands": "Komutlar", "releases": "Sürümler", "problem": "Sorun bildir", "license": "Lisans", "language": "Dil", "skip": "İçeriğe geç" },
+  "shots": { "overview": "Fleetwatch genel bakış: beş sunucu, uygulamaları, açık olaylar ve kaynak kullanımı", "logs": "Tüm sunucuların logları, canlı ve aranabilir", "status": "Müşterilerinizin bakabileceği bir durum sayfası" },
+  "night": {
+    "h": "03:12’de çöktü, 03:16’da düzeldi",
+    "p": "Gece bir uygulama bozulduğunda neler olduğuna bir örnek.",
+    "steps": [
+      "checkout-api sürekli çöküyor. O sunucudaki ajan bunu fark ediyor ve kendiliğinden bir olay açılıyor.",
+      "Uyarı bu hafta nöbetçi olan kişiye gidiyor. Yanıt gelmezse sıradaki kişiye geçiyor.",
+      "Çökmenin logları tek dokunuş uzakta, diğer tüm sunucularınkilerin yanında.",
+      "Yeniden başlat’a dokunuyorsunuz. SSH yok, bilgisayar yok.",
+      "Sağlık kontrolü geçiyor, olay kendiliğinden kapanıyor ve durum sayfanız yeniden yeşil."
+    ]
+  },
+  "features": {
+    "h": "Sunucularınızın yaptığı her şey tek yerde",
+    "groups": [
+      { "h": "İzleme", "items": ["Her sunucu ve uygulama için CPU, RAM, disk ve ağ", "Canlı loglar ve 7 günlük tam metin arama", "Birden çok sunucunuzdan her dakika site kontrolü", "SSL sertifikaları, alan adı yenilemeleri ve çalışmayan cron işleri"] },
+      { "h": "Uyarılar", "items": ["Anlık bildirim, Telegram, Discord, WhatsApp, ntfy ve webhook", "Yanıt gelmediğinde sıradakine geçen nöbet düzeni", "Kendiliğinden açılan ve kapanan olaylar", "Disk dolmadan günler önce uyarı"] },
+      { "h": "Yönetim", "items": ["Uygulamaları tek tıkla başlatın, durdurun, yeniden başlatın ve yükleyin", "Her push’ta GitHub’dan yayınlanan siteler ve Docker uygulamaları", "Veritabanı ve klasörlerin seçtiğiniz depolamaya günlük yedeği", "PostgreSQL, MySQL ve SQLite üzerinde salt okunur sorgular"] },
+      { "h": "Güvenlik", "items": ["Açık portlar, eksik güncellemeler ve açıkta kalan .env dosyaları için günde iki kontrol", "Ülkesiyle birlikte SSH girişleri ve yeni olanlar için uyarı", "Uygulama paketlerinizde bilinen açıklar için günlük tarama", "Tekrarlanan SSH denemeleri tüm sunucularda engellenir"] },
+      { "h": "Paylaşım", "items": ["Kendi alan adınızda, çalışma süresi geçmişli herkese açık durum sayfaları", "Seçtiğiniz sunucularla sınırlı ekip hesapları", "Salt okunur API belirteçleri ve Grafana için Prometheus metrikleri", "Aylık çalışma süresi raporları"] }
+    ]
+  },
+  "how": {
+    "h": "Kurulacak tek sunucu, VPS başına tek komut",
+    "steps": [
+      ["Merkezi sunucuyu kurun", "Bir alan adını küçük bir VPS’e yönlendirin ve bunu çalıştırın. Paneli, HTTPS’i ve günlük yedekleri kurar."],
+      ["Sunucularınızı ekleyin", "Panel size tek kullanımlık belirteç içeren bir komut verir. Her VPS’te çalıştırın, kendiliğinden bağlanır."],
+      ["Uygulamalarınızı seçin", "PM2, systemd, Docker veya Caddy ile çalışan uygulamalar sizin için bulunur. İzlenecek olanları seçin."]
+    ]
+  },
+  "safe": {
+    "h": "İzleme aracınız bir giriş kapısı olmamalı",
+    "items": ["Sunucularınızda açık port gerekmez: ajanlar yalnızca dışarıya bağlanır.", "Tarayıcıda terminal yoktur: yalnızca sizin tanımladığınız işlemler çalıştırılabilir.", "İki adımlı giriş, argon2id parolalar ve denetim kaydı.", "Gizli bilgiler AES-256 ile şifrelenir, her güncelleme SHA-256 ile doğrulanır.", "Verileriniz kendi sunucunuzdaki bir SQLite veritabanında kalır."]
+  },
+  "faq": {
+    "h": "Sorular",
+    "items": [
+      ["Fleetwatch ücretsiz mi?", "Evet. Evde ve işte, istediğiniz kadar sunucuda ücretsiz kullanabilirsiniz. Kopyalarını satamaz veya paylaşamazsınız."],
+      ["Açık kaynak mı?", "Kaynak kodu erişilebilir. Okuyabilir, kendi kullanımınız için değiştirebilir ve GitHub’da iyileştirme gönderebilirsiniz; ancak lisans kendi sürümünüzü yayınlamanıza izin vermez."],
+      ["Çalıştırmak için ne gerekir?", "Ubuntu 22.04 veya Debian 12 ya da daha yeni sürümlü küçük bir VPS ve bir alan adı. İzlenen sunucularda da aynı sistemler gerekir; Intel, AMD veya ARM olabilir."],
+      ["Hangi uygulamaları izleyebilir?", "PM2, systemd veya Docker ile çalışan her şeyi, Caddy’nin sunduğu statik siteleri ve her web adresini. Programlama dili fark etmez."],
+      ["Fleetwatch sunucusu çökerse ne olur?", "Uygulamalarınız çalışmaya devam eder ve ajanlar o dönene kadar son logları saklar. Bu sırada uyarı almazsınız, bu yüzden onu uygulamalarınızdan ayrı bir VPS’e kurun."],
+      ["Nasıl güncellenir veya kaldırılır?", "Güncelleme panelde tek tık sürer. Kaldırma tek komuttur ve uygulamalarınıza dokunulmaz."]
+    ]
+  },
+  "change": "Çalıştırmadan önce ops.example.com yerine kendi alan adınızı yazın.",
+  "help": { "h": "Geliştirmeye yardım edin", "p": "Fleetwatch, onu kullananlarla büyür. Yardım etmek için kod yazmanız gerekmez.", "items": ["Sorun bildirin veya fikir önerin", "Bir çeviriyi düzeltin veya ekleyin", "Kod değişikliği gönderin"] },
+  "end": "Tek komutla kurun",
+  "readme": { "english": "Belgelerin tamamı İngilizcedir.", "website": "Web sitesi" }
+}

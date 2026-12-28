@@ -1,0 +1,58 @@
+{
+  "name": "Deutsch",
+  "title": "Fleetwatch: selbst gehostetes Server-Monitoring für deine VPS",
+  "desc": "Alle VPS, Apps, Logs und Websites in einem selbst gehosteten Dashboard. Alarme, Rufbereitschaft, Statusseiten und Neustart per Klick. Kostenlos.",
+  "h1": "Wisse vor deinen Kunden, dass etwas ausfällt",
+  "sub": "Fleetwatch überwacht die Apps auf all deinen Servern in einem Dashboard, das du selbst hostest. Es findet sie, meldet sich, wenn eine ausfällt, und du startest sie vom Handy aus neu.",
+  "note": "Kostenlos, privat und im Beruf. Läuft auf Ubuntu und Debian.",
+  "ui": { "copy": "Kopieren", "copied": "Kopiert", "github": "Auf GitHub ansehen", "install": "Installieren", "docs": "Dokumentation", "commands": "Befehle", "releases": "Versionen", "problem": "Problem melden", "license": "Lizenz", "language": "Sprache", "skip": "Zum Inhalt springen" },
+  "shots": { "overview": "Fleetwatch-Übersicht: fünf Server, ihre Apps, offene Vorfälle und Auslastung", "logs": "Logs von allen Servern, live und durchsuchbar", "status": "Eine Statusseite, auf der deine Kunden nachsehen können" },
+  "night": {
+    "h": "Absturz um 03:12, behoben um 03:16",
+    "p": "Ein Beispiel dafür, was passiert, wenn nachts eine App ausfällt.",
+    "steps": [
+      "checkout-api stürzt immer wieder ab. Der Agent auf dem Server bemerkt es und ein Vorfall wird automatisch eröffnet.",
+      "Wer diese Woche Bereitschaft hat, bekommt den Alarm. Antwortet niemand, geht er an die nächste Person.",
+      "Die Logs zum Absturz sind einen Fingertipp entfernt, neben denen aller anderen Server.",
+      "Du tippst auf Neustart. Kein SSH, kein Laptop.",
+      "Der Health-Check ist erfolgreich, der Vorfall schließt sich von selbst und deine Statusseite ist wieder grün."
+    ]
+  },
+  "features": {
+    "h": "Alles, was deine Server tun, an einem Ort",
+    "groups": [
+      { "h": "Überwachung", "items": ["CPU, RAM, Festplatte und Netzwerk für jeden Server und jede App", "Live-Logs mit 7 Tagen Volltextsuche", "Website-Prüfungen jede Minute, von mehreren deiner Server aus", "SSL-Zertifikate, Domain-Verlängerungen und ausgefallene Cronjobs"] },
+      { "h": "Alarme", "items": ["Push, Telegram, Discord, WhatsApp, ntfy und Webhooks", "Rufbereitschaft, die weitergeht, wenn niemand antwortet", "Vorfälle, die sich von selbst öffnen und schließen", "Eine Warnung Tage bevor eine Festplatte voll ist"] },
+      { "h": "Steuerung", "items": ["Apps mit einem Klick starten, stoppen, neu starten und neu laden", "Websites und Docker-Apps, bei jedem Push von GitHub ausgerollt", "Tägliche Backups von Datenbanken und Ordnern in einen Speicher deiner Wahl", "Nur-Lese-Abfragen auf PostgreSQL, MySQL und SQLite"] },
+      { "h": "Sicherheit", "items": ["Zweimal täglich Prüfung auf offene Ports, fehlende Updates und offenliegende .env-Dateien", "SSH-Anmeldungen mit Herkunftsland und Alarm bei neuen", "Pakete deiner Apps täglich auf bekannte Sicherheitslücken geprüft", "Wiederholte SSH-Rateversuche auf allen Servern gesperrt"] },
+      { "h": "Teilen", "items": ["Öffentliche Statusseiten auf deiner Domain, mit Verfügbarkeitsverlauf", "Teamkonten, beschränkt auf die Server deiner Wahl", "Nur-Lese-API-Tokens und Prometheus-Metriken für Grafana", "Monatliche Verfügbarkeitsberichte"] }
+    ]
+  },
+  "how": {
+    "h": "Ein Server zum Installieren, ein Befehl pro VPS",
+    "steps": [
+      ["Zentralen Server installieren", "Richte eine Domain auf einen kleinen VPS und führe das aus. Es richtet Dashboard, HTTPS und tägliche Backups ein."],
+      ["Server hinzufügen", "Das Dashboard gibt dir einen Befehl mit Einmal-Token. Führe ihn auf jedem VPS aus, die Verbindung entsteht von selbst."],
+      ["Apps auswählen", "Apps, die mit PM2, systemd, Docker oder Caddy laufen, werden für dich gefunden. Wähle aus, welche überwacht werden."]
+    ]
+  },
+  "safe": {
+    "h": "Dein Monitoring darf kein Einfallstor sein",
+    "items": ["Keine offenen Ports auf deinen Servern nötig: Die Agenten verbinden sich nur nach außen.", "Keine Shell im Browser: Es lassen sich nur Aktionen ausführen, die du festgelegt hast.", "Zwei-Faktor-Anmeldung, argon2id-Passwörter und ein Audit-Log.", "Geheimnisse mit AES-256 verschlüsselt, jedes Update per SHA-256 geprüft.", "Deine Daten bleiben in einer SQLite-Datenbank auf deinem eigenen Server."]
+  },
+  "faq": {
+    "h": "Fragen",
+    "items": [
+      ["Ist Fleetwatch kostenlos?", "Ja. Du kannst es privat und beruflich kostenlos nutzen, auf so vielen Servern, wie du willst. Kopien verkaufen oder weitergeben darfst du nicht."],
+      ["Ist es Open Source?", "Der Quellcode ist einsehbar. Du kannst ihn lesen, für dich anpassen und Verbesserungen auf GitHub einreichen. Eine eigene Version zu veröffentlichen, erlaubt die Lizenz nicht."],
+      ["Was brauche ich dafür?", "Einen kleinen VPS mit Ubuntu 22.04 oder Debian 12 oder neuer und eine Domain. Die überwachten Server brauchen dieselben Systeme, auf Intel, AMD oder ARM."],
+      ["Welche Apps kann es überwachen?", "Alles, was mit PM2, systemd oder Docker läuft, statische Websites hinter Caddy und jede Webadresse. Die Programmiersprache spielt keine Rolle."],
+      ["Was ist, wenn der Fleetwatch-Server ausfällt?", "Deine Apps laufen weiter und die Agenten bewahren aktuelle Logs auf, bis er zurück ist. Solange bekommst du keine Alarme. Betreibe ihn deshalb auf einem anderen VPS als deine Apps."],
+      ["Wie aktualisiere oder entferne ich es?", "Updates brauchen einen Klick im Dashboard. Entfernen geht mit einem Befehl, deine Apps bleiben unberührt."]
+    ]
+  },
+  "change": "Ersetze ops.example.com durch deine eigene Domain, bevor du den Befehl ausführst.",
+  "help": { "h": "Hilf mit, es besser zu machen", "p": "Fleetwatch wächst mit den Menschen, die es nutzen. Zum Helfen musst du nicht programmieren.", "items": ["Problem melden oder Idee vorschlagen", "Übersetzung korrigieren oder hinzufügen", "Codeänderung einreichen"] },
+  "end": "Mit einem Befehl installiert",
+  "readme": { "english": "Die vollständige Dokumentation ist auf Englisch.", "website": "Website" }
+}

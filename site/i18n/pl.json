@@ -1,0 +1,58 @@
+{
+  "name": "Polski",
+  "title": "Fleetwatch: monitoring serwerów VPS na własnym serwerze",
+  "desc": "Wszystkie VPS-y, aplikacje, logi i strony w jednym panelu na Twoim serwerze. Alerty, dyżury, strony statusu i restart jednym kliknięciem. Za darmo.",
+  "h1": "Dowiedz się o awarii przed klientami",
+  "sub": "Fleetwatch pilnuje aplikacji na wszystkich Twoich serwerach z jednego panelu, który hostujesz samodzielnie. Znajduje je, ostrzega o awarii i pozwala zrestartować aplikację z telefonu.",
+  "note": "Za darmo w domu i w pracy. Działa na Ubuntu i Debianie.",
+  "ui": { "copy": "Kopiuj", "copied": "Skopiowano", "github": "Zobacz na GitHubie", "install": "Instalacja", "docs": "Dokumentacja", "commands": "Polecenia", "releases": "Wydania", "problem": "Zgłoś problem", "license": "Licencja", "language": "Język", "skip": "Przejdź do treści" },
+  "shots": { "overview": "Przegląd Fleetwatch: pięć serwerów, ich aplikacje, otwarte incydenty i zużycie zasobów", "logs": "Logi ze wszystkich serwerów, na żywo i z wyszukiwaniem", "status": "Strona statusu, na którą mogą zajrzeć Twoi klienci" },
+  "night": {
+    "h": "Awaria o 03:12, naprawiona o 03:16",
+    "p": "Przykład tego, co się dzieje, gdy aplikacja pada w nocy.",
+    "steps": [
+      "checkout-api ciągle się wywraca. Agent na tym serwerze to zauważa, a incydent otwiera się sam.",
+      "Osoba dyżurująca w tym tygodniu dostaje alert. Jeśli nikt nie odpowie, trafia on do następnej.",
+      "Logi z awarii są o jedno dotknięcie dalej, obok logów wszystkich innych serwerów.",
+      "Dotykasz Restart. Bez SSH, bez laptopa.",
+      "Test działania przechodzi, incydent zamyka się sam, a strona statusu znów jest zielona."
+    ]
+  },
+  "features": {
+    "h": "Wszystko, co robią Twoje serwery, w jednym miejscu",
+    "groups": [
+      { "h": "Monitoring", "items": ["Procesor, RAM, dysk i sieć każdego serwera i każdej aplikacji", "Logi na żywo i 7 dni wyszukiwania pełnotekstowego", "Sprawdzanie stron co minutę z kilku Twoich serwerów", "Certyfikaty SSL, odnowienia domen i zadania cron, które się nie uruchomiły"] },
+      { "h": "Alerty", "items": ["Push, Telegram, Discord, WhatsApp, ntfy i webhooki", "Dyżury, które przechodzą dalej, gdy nikt nie odpowiada", "Incydenty, które same się otwierają i zamykają", "Ostrzeżenie na kilka dni przed zapełnieniem dysku"] },
+      { "h": "Sterowanie", "items": ["Uruchamianie, zatrzymywanie, restart i przeładowanie aplikacji jednym kliknięciem", "Strony i aplikacje Docker wdrażane z GitHuba przy każdym pushu", "Codzienne kopie baz danych i folderów do wybranego magazynu", "Zapytania tylko do odczytu w PostgreSQL, MySQL i SQLite"] },
+      { "h": "Bezpieczeństwo", "items": ["Dwa razy dziennie kontrola otwartych portów, brakujących aktualizacji i odsłoniętych plików .env", "Logowania SSH z krajem pochodzenia i alert o nowych", "Codzienne sprawdzanie pakietów aplikacji pod kątem znanych luk", "Powtarzane próby zgadywania SSH blokowane na wszystkich serwerach"] },
+      { "h": "Udostępnianie", "items": ["Publiczne strony statusu we własnej domenie, z historią dostępności", "Konta dla zespołu, ograniczone do wybranych serwerów", "Tokeny API tylko do odczytu i metryki Prometheus dla Grafany", "Miesięczne raporty dostępności"] }
+    ]
+  },
+  "how": {
+    "h": "Jeden serwer do instalacji, jedno polecenie na VPS",
+    "steps": [
+      ["Zainstaluj serwer centralny", "Skieruj domenę na mały VPS i uruchom to polecenie. Skonfiguruje panel, HTTPS i codzienne kopie zapasowe."],
+      ["Dodaj serwery", "Panel poda Ci polecenie z jednorazowym tokenem. Uruchom je na każdym VPS, a połączy się sam."],
+      ["Wybierz aplikacje", "Aplikacje działające z PM2, systemd, Dockerem lub Caddy są znajdowane za Ciebie. Wybierz, które obserwować."]
+    ]
+  },
+  "safe": {
+    "h": "Monitoring nie powinien być furtką dla włamywaczy",
+    "items": ["Nie trzeba otwierać portów na serwerach: agenci tylko łączą się na zewnątrz.", "Brak terminala w przeglądarce: można uruchamiać tylko akcje zdefiniowane przez Ciebie.", "Logowanie dwuskładnikowe, hasła argon2id i dziennik audytu.", "Sekrety szyfrowane AES-256, a każda aktualizacja sprawdzana przez SHA-256.", "Dane pozostają w bazie SQLite na Twoim własnym serwerze."]
+  },
+  "faq": {
+    "h": "Pytania",
+    "items": [
+      ["Czy Fleetwatch jest darmowy?", "Tak. Możesz go używać za darmo, w domu i w pracy, na dowolnej liczbie serwerów. Nie wolno sprzedawać ani udostępniać kopii."],
+      ["Czy to open source?", "Kod źródłowy jest dostępny. Możesz go czytać, zmieniać na własny użytek i zgłaszać ulepszenia na GitHubie, ale licencja nie pozwala publikować własnej wersji."],
+      ["Czego potrzebuję?", "Małego VPS z Ubuntu 22.04 lub Debianem 12, albo nowszym, oraz domeny. Monitorowane serwery wymagają tych samych systemów, na procesorach Intel, AMD lub ARM."],
+      ["Jakie aplikacje może monitorować?", "Wszystko, co działa z PM2, systemd lub Dockerem, strony statyczne serwowane przez Caddy i dowolny adres WWW. Język programowania nie ma znaczenia."],
+      ["Co, jeśli padnie serwer Fleetwatch?", "Aplikacje działają dalej, a agenci przechowują ostatnie logi do jego powrotu. W tym czasie nie dostajesz alertów, więc umieść go na innym VPS niż aplikacje."],
+      ["Jak go zaktualizować lub usunąć?", "Aktualizacja to jedno kliknięcie w panelu. Usunięcie to jedno polecenie, a aplikacje pozostają nietknięte."]
+    ]
+  },
+  "change": "Przed uruchomieniem zmień ops.example.com na własną domenę.",
+  "help": { "h": "Pomóż go ulepszać", "p": "Fleetwatch rozwija się dzięki osobom, które go używają. Nie trzeba programować, żeby pomóc.", "items": ["Zgłoś problem lub zaproponuj pomysł", "Popraw lub dodaj tłumaczenie", "Prześlij zmianę w kodzie"] },
+  "end": "Zainstaluj jednym poleceniem",
+  "readme": { "english": "Pełna dokumentacja jest po angielsku.", "website": "Strona" }
+}

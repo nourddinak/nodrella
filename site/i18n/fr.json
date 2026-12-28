@@ -1,0 +1,58 @@
+{
+  "name": "Français",
+  "title": "Fleetwatch : supervision auto-hébergée de vos serveurs VPS",
+  "desc": "Surveillez tous vos VPS, applications, logs et sites depuis un tableau de bord hébergé chez vous. Alertes, astreinte, pages de statut. Gratuit.",
+  "h1": "Sachez que c’est en panne avant vos clients",
+  "sub": "Fleetwatch surveille les applications de tous vos serveurs depuis un tableau de bord que vous hébergez vous-même. Il les détecte, vous alerte quand l’une tombe et vous permet de la redémarrer depuis votre téléphone.",
+  "note": "Gratuit à la maison comme au travail. Fonctionne sur Ubuntu et Debian.",
+  "ui": { "copy": "Copier", "copied": "Copié", "github": "Voir sur GitHub", "install": "Installer", "docs": "Documentation", "commands": "Commandes", "releases": "Versions", "problem": "Signaler un problème", "license": "Licence", "language": "Langue", "skip": "Aller au contenu" },
+  "shots": { "overview": "Vue d’ensemble de Fleetwatch : cinq serveurs, leurs applications, les incidents ouverts et les ressources utilisées", "logs": "Les logs de tous les serveurs, en direct et consultables", "status": "Une page de statut que vos clients peuvent consulter" },
+  "night": {
+    "h": "Une panne à 03:12, réparée à 03:16",
+    "p": "Un exemple de ce qui se passe quand une application tombe la nuit.",
+    "steps": [
+      "checkout-api plante en boucle. L’agent de ce serveur le remarque et un incident s’ouvre tout seul.",
+      "La personne d’astreinte cette semaine reçoit l’alerte. Si elle ne répond pas, la suivante est prévenue.",
+      "Les logs du plantage sont à portée de main, à côté de ceux de tous les autres serveurs.",
+      "Vous appuyez sur Redémarrer. Sans SSH, sans ordinateur.",
+      "Le contrôle de santé passe, l’incident se ferme tout seul et votre page de statut repasse au vert."
+    ]
+  },
+  "features": {
+    "h": "Tout ce que font vos serveurs, au même endroit",
+    "groups": [
+      { "h": "Surveillance", "items": ["CPU, RAM, disque et réseau de chaque serveur et application", "Logs en direct, avec 7 jours de recherche plein texte", "Sites vérifiés chaque minute, depuis plusieurs de vos serveurs", "Certificats SSL, renouvellements de domaines et tâches cron non exécutées"] },
+      { "h": "Alertes", "items": ["Push, Telegram, Discord, WhatsApp, ntfy et webhooks", "Une astreinte tournante qui passe au suivant sans réponse", "Des incidents qui s’ouvrent et se ferment tout seuls", "Un avertissement plusieurs jours avant qu’un disque soit plein"] },
+      { "h": "Contrôle", "items": ["Démarrer, arrêter, redémarrer et recharger une application en un clic", "Sites et applications Docker déployés depuis GitHub à chaque push", "Sauvegardes quotidiennes des bases et dossiers vers le stockage de votre choix", "Requêtes en lecture seule sur PostgreSQL, MySQL et SQLite"] },
+      { "h": "Sécurité", "items": ["Contrôles deux fois par jour : ports ouverts, mises à jour manquantes, fichiers .env exposés", "Connexions SSH avec leur pays, et une alerte pour les nouveaux", "Paquets de vos applications comparés chaque jour aux failles connues", "Tentatives SSH répétées bloquées sur tous les serveurs"] },
+      { "h": "Partage", "items": ["Pages de statut publiques sur votre domaine, avec historique de disponibilité", "Comptes d’équipe, limités aux serveurs de votre choix", "Jetons d’API en lecture seule et métriques Prometheus pour Grafana", "Rapports de disponibilité mensuels"] }
+    ]
+  },
+  "how": {
+    "h": "Un serveur à installer, une commande par VPS",
+    "steps": [
+      ["Installez le serveur central", "Faites pointer un domaine vers un petit VPS et lancez cette commande. Elle met en place le tableau de bord, le HTTPS et des sauvegardes quotidiennes."],
+      ["Ajoutez vos serveurs", "Le tableau de bord vous donne une commande avec un jeton à usage unique. Lancez-la sur chaque VPS : il se connecte tout seul."],
+      ["Choisissez vos applications", "Les applications lancées avec PM2, systemd, Docker ou Caddy sont détectées pour vous. Choisissez celles à surveiller."]
+    ]
+  },
+  "safe": {
+    "h": "Votre supervision ne doit pas être une porte d’entrée",
+    "items": ["Aucun port à ouvrir sur vos serveurs : les agents ne font que des connexions sortantes.", "Pas de terminal dans le navigateur : on ne peut lancer que les actions que vous avez définies.", "Connexion à deux facteurs, mots de passe argon2id et journal d’audit.", "Secrets chiffrés en AES-256 et chaque mise à jour vérifiée par SHA-256.", "Vos données restent dans une base SQLite sur votre propre serveur."]
+  },
+  "faq": {
+    "h": "Questions",
+    "items": [
+      ["Fleetwatch est-il gratuit ?", "Oui. Vous pouvez l’utiliser gratuitement, à la maison et au travail, sur autant de serveurs que vous voulez. Vous ne pouvez pas en vendre ni en partager des copies."],
+      ["Est-ce open source ?", "Le code source est disponible. Vous pouvez le lire, le modifier pour votre usage et proposer des améliorations sur GitHub, mais la licence ne permet pas de publier votre propre version."],
+      ["De quoi ai-je besoin ?", "D’un petit VPS sous Ubuntu 22.04 ou Debian 12, ou plus récent, et d’un nom de domaine. Les serveurs surveillés doivent utiliser les mêmes systèmes, sur Intel, AMD ou ARM."],
+      ["Quelles applications peut-il surveiller ?", "Tout ce qui tourne avec PM2, systemd ou Docker, les sites statiques servis par Caddy et n’importe quelle adresse web. Le langage de programmation n’a pas d’importance."],
+      ["Et si le serveur Fleetwatch tombe ?", "Vos applications continuent de tourner et les agents gardent les logs récents jusqu’à son retour. Vous ne recevez pas d’alertes pendant ce temps : installez-le donc sur un autre VPS que vos applications."],
+      ["Comment le mettre à jour ou le supprimer ?", "Une mise à jour se fait en un clic dans le tableau de bord. Une seule commande le supprime, sans toucher à vos applications."]
+    ]
+  },
+  "change": "Remplacez ops.example.com par votre propre domaine avant de lancer la commande.",
+  "help": { "h": "Aidez à l’améliorer", "p": "Fleetwatch grandit grâce aux personnes qui l’utilisent. Pas besoin de savoir coder pour aider.", "items": ["Signaler un problème ou proposer une idée", "Corriger ou ajouter une traduction", "Proposer une modification du code"] },
+  "end": "Installez-le en une commande",
+  "readme": { "english": "La documentation complète est en anglais.", "website": "Site web" }
+}

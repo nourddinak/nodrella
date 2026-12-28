@@ -1,0 +1,58 @@
+{
+  "name": "Português",
+  "title": "Fleetwatch: monitoramento auto-hospedado para seus servidores VPS",
+  "desc": "Monitore todos os seus VPS, apps, logs e sites em um painel hospedado por você. Alertas, plantão, páginas de status e reinício com um clique. Grátis.",
+  "h1": "Saiba que caiu antes dos seus clientes",
+  "sub": "O Fleetwatch monitora os apps de todos os seus servidores em um painel que você mesmo hospeda. Ele encontra os apps, avisa quando um deles falha e permite reiniciá-lo pelo celular.",
+  "note": "Grátis em casa e no trabalho. Funciona no Ubuntu e no Debian.",
+  "ui": { "copy": "Copiar", "copied": "Copiado", "github": "Ver no GitHub", "install": "Instalar", "docs": "Documentação", "commands": "Comandos", "releases": "Versões", "problem": "Relatar um problema", "license": "Licença", "language": "Idioma", "skip": "Ir para o conteúdo" },
+  "shots": { "overview": "Visão geral do Fleetwatch: cinco servidores, seus apps, incidentes abertos e uso de recursos", "logs": "Logs de todos os servidores, ao vivo e com busca", "status": "Uma página de status que seus clientes podem consultar" },
+  "night": {
+    "h": "Uma queda às 03:12, resolvida às 03:16",
+    "p": "Um exemplo do que acontece quando um app falha de madrugada.",
+    "steps": [
+      "O checkout-api não para de cair. O agente daquele servidor percebe e um incidente é aberto sozinho.",
+      "Quem está de plantão nesta semana recebe o alerta. Se ninguém responder, ele vai para a próxima pessoa.",
+      "Os logs da falha estão a um toque, ao lado dos de todos os outros servidores.",
+      "Você toca em Reiniciar. Sem SSH, sem notebook.",
+      "A verificação de saúde passa, o incidente se fecha sozinho e sua página de status volta a ficar verde."
+    ]
+  },
+  "features": {
+    "h": "Tudo o que seus servidores fazem, em um só lugar",
+    "groups": [
+      { "h": "Monitoramento", "items": ["CPU, RAM, disco e rede de cada servidor e app", "Logs ao vivo, com 7 dias de busca em texto completo", "Sites verificados a cada minuto, a partir de vários dos seus servidores", "Certificados SSL, renovação de domínios e tarefas cron que não rodaram"] },
+      { "h": "Alertas", "items": ["Push, Telegram, Discord, WhatsApp, ntfy e webhooks", "Escala de plantão que passa adiante quando ninguém responde", "Incidentes que abrem e fecham sozinhos", "Um aviso dias antes de um disco encher"] },
+      { "h": "Controle", "items": ["Inicie, pare, reinicie e recarregue apps com um clique", "Sites e apps Docker publicados a partir do GitHub a cada push", "Backups diários de bancos de dados e pastas no armazenamento que você escolher", "Consultas somente leitura em PostgreSQL, MySQL e SQLite"] },
+      { "h": "Segurança", "items": ["Verificação duas vezes por dia de portas abertas, atualizações pendentes e arquivos .env expostos", "Logins SSH com o país de origem e alerta para os novos", "Pacotes dos seus apps verificados todo dia contra falhas conhecidas", "Tentativas repetidas de SSH bloqueadas em todos os servidores"] },
+      { "h": "Compartilhamento", "items": ["Páginas de status públicas no seu domínio, com histórico de disponibilidade", "Contas de equipe, limitadas aos servidores que você escolher", "Tokens de API somente leitura e métricas do Prometheus para o Grafana", "Relatórios mensais de disponibilidade"] }
+    ]
+  },
+  "how": {
+    "h": "Um servidor para instalar, um comando por VPS",
+    "steps": [
+      ["Instale o servidor central", "Aponte um domínio para um VPS pequeno e execute isto. Ele configura o painel, o HTTPS e backups diários."],
+      ["Adicione seus servidores", "O painel fornece um comando com um token de uso único. Execute-o em cada VPS e ele se conecta sozinho."],
+      ["Escolha seus apps", "Apps que rodam com PM2, systemd, Docker ou Caddy são encontrados para você. Escolha quais monitorar."]
+    ]
+  },
+  "safe": {
+    "h": "Seu monitoramento não deve ser uma porta de entrada",
+    "items": ["Nenhuma porta aberta nos seus servidores: os agentes só fazem conexões de saída.", "Sem terminal no navegador: só é possível executar as ações que você definiu.", "Login em duas etapas, senhas com argon2id e registro de auditoria.", "Segredos criptografados com AES-256 e cada atualização verificada com SHA-256.", "Seus dados ficam em um banco SQLite no seu próprio servidor."]
+  },
+  "faq": {
+    "h": "Perguntas",
+    "items": [
+      ["O Fleetwatch é gratuito?", "Sim. Você pode usá-lo de graça, em casa e no trabalho, em quantos servidores quiser. Não é permitido vender nem compartilhar cópias."],
+      ["É código aberto?", "O código-fonte está disponível. Você pode ler, alterar para uso próprio e enviar melhorias no GitHub, mas a licença não permite publicar sua própria versão."],
+      ["Do que eu preciso?", "Um VPS pequeno com Ubuntu 22.04 ou Debian 12, ou mais recente, e um domínio. Os servidores monitorados precisam dos mesmos sistemas, em Intel, AMD ou ARM."],
+      ["Quais apps ele monitora?", "Tudo o que roda com PM2, systemd ou Docker, sites estáticos servidos pelo Caddy e qualquer endereço web. A linguagem de programação não importa."],
+      ["E se o servidor do Fleetwatch cair?", "Seus apps continuam rodando e os agentes guardam os logs recentes até ele voltar. Enquanto isso você não recebe alertas, então use um VPS diferente do dos seus apps."],
+      ["Como atualizar ou remover?", "A atualização leva um clique no painel. A remoção leva um comando, e seus apps não são alterados."]
+    ]
+  },
+  "change": "Troque ops.example.com pelo seu próprio domínio antes de executar.",
+  "help": { "h": "Ajude a melhorar", "p": "O Fleetwatch cresce com quem o usa. Não é preciso programar para ajudar.", "items": ["Relatar um problema ou sugerir uma ideia", "Corrigir ou adicionar uma tradução", "Enviar uma alteração de código"] },
+  "end": "Instale com um único comando",
+  "readme": { "english": "A documentação completa está em inglês.", "website": "Site" }
+}
