@@ -18,42 +18,37 @@ always lists exactly what `fleetwatch help` lists.
 
 - [Help](#help)
   - [`fleetwatch help [COMMAND]`](#fleetwatch-help-command)
-- [](#)
   - [`fleetwatch completion`](#fleetwatch-completion)
+- [Info](#info)
   - [`fleetwatch status`](#fleetwatch-status)
   - [`fleetwatch status --json`](#fleetwatch-status---json)
-- [Info](#info)
   - [`fleetwatch health`](#fleetwatch-health)
-- [](#)
   - [`fleetwatch url`](#fleetwatch-url)
   - [`fleetwatch version`](#fleetwatch-version)
   - [`fleetwatch info`](#fleetwatch-info)
   - [`fleetwatch ports`](#fleetwatch-ports)
   - [`fleetwatch disk`](#fleetwatch-disk)
   - [`fleetwatch doctor`](#fleetwatch-doctor)
+- [Service](#service)
   - [`fleetwatch start`](#fleetwatch-start)
   - [`fleetwatch stop`](#fleetwatch-stop)
   - [`fleetwatch restart`](#fleetwatch-restart)
   - [`fleetwatch enable`](#fleetwatch-enable)
   - [`fleetwatch disable`](#fleetwatch-disable)
-- [Service](#service)
   - [`fleetwatch logs [N]`](#fleetwatch-logs-n)
-- [](#)
   - [`fleetwatch logs --since TIME`](#fleetwatch-logs---since-time)
   - [`fleetwatch logs --errors`](#fleetwatch-logs---errors)
   - [`fleetwatch logs --export FILE`](#fleetwatch-logs---export-file)
+- [Config](#config)
   - [`fleetwatch config`](#fleetwatch-config)
   - [`fleetwatch config show`](#fleetwatch-config-show)
   - [`fleetwatch config get KEY`](#fleetwatch-config-get-key)
-- [Config](#config)
   - [`fleetwatch config set KEY VALUE`](#fleetwatch-config-set-key-value)
-- [](#)
   - [`fleetwatch config unset KEY`](#fleetwatch-config-unset-key)
   - [`fleetwatch config check`](#fleetwatch-config-check)
-  - [`fleetwatch domain`](#fleetwatch-domain)
 - [Domain and network](#domain-and-network)
+  - [`fleetwatch domain`](#fleetwatch-domain)
   - [`fleetwatch domain set NEW`](#fleetwatch-domain-set-new)
-- [](#)
   - [`fleetwatch port`](#fleetwatch-port)
   - [`fleetwatch port set N`](#fleetwatch-port-set-n)
   - [`fleetwatch port random`](#fleetwatch-port-random)
@@ -61,28 +56,25 @@ always lists exactly what `fleetwatch help` lists.
   - [`fleetwatch firewall`](#fleetwatch-firewall)
 - [Updates](#updates)
   - [`fleetwatch update [vX.Y.Z]`](#fleetwatch-update-vxyz)
-- [](#)
   - [`fleetwatch update --check`](#fleetwatch-update---check)
   - [`fleetwatch releases [N]`](#fleetwatch-releases-n)
   - [`fleetwatch changelog [vX.Y.Z]`](#fleetwatch-changelog-vxyz)
   - [`fleetwatch rollback`](#fleetwatch-rollback)
-- [Updates](#updates)
   - [`fleetwatch autoupdate on|off`](#fleetwatch-autoupdate-onoff)
-- [](#)
   - [`fleetwatch autoupdate status`](#fleetwatch-autoupdate-status)
+- [Data](#data)
   - [`fleetwatch backup`](#fleetwatch-backup)
   - [`fleetwatch backups`](#fleetwatch-backups)
   - [`fleetwatch restore FILE`](#fleetwatch-restore-file)
   - [`fleetwatch backup prune [KEEP]`](#fleetwatch-backup-prune-keep)
-- [Data](#data)
   - [`fleetwatch backup schedule [TIME|off]`](#fleetwatch-backup-schedule-timeoff)
-- [](#)
   - [`fleetwatch export FILE`](#fleetwatch-export-file)
   - [`fleetwatch import FILE`](#fleetwatch-import-file)
   - [`fleetwatch db`](#fleetwatch-db)
   - [`fleetwatch db check`](#fleetwatch-db-check)
   - [`fleetwatch db vacuum`](#fleetwatch-db-vacuum)
   - [`fleetwatch reset`](#fleetwatch-reset)
+- [Users and admin](#users-and-admin)
   - [`fleetwatch setup-code`](#fleetwatch-setup-code)
   - [`fleetwatch create-admin USERNAME`](#fleetwatch-create-admin-username)
   - [`fleetwatch reset-password [USERNAME]`](#fleetwatch-reset-password-username)
@@ -92,6 +84,7 @@ always lists exactly what `fleetwatch help` lists.
   - [`fleetwatch sessions`](#fleetwatch-sessions)
   - [`fleetwatch logout-all`](#fleetwatch-logout-all)
   - [`fleetwatch audit [N]`](#fleetwatch-audit-n)
+- [Maintenance](#maintenance)
   - [`fleetwatch cleanup`](#fleetwatch-cleanup)
   - [`fleetwatch fix-permissions`](#fleetwatch-fix-permissions)
   - [`fleetwatch repair`](#fleetwatch-repair)
@@ -99,7 +92,6 @@ always lists exactly what `fleetwatch help` lists.
   - [`fleetwatch support-bundle [FILE]`](#fleetwatch-support-bundle-file)
   - [`fleetwatch exec -- ARGS`](#fleetwatch-exec----args)
   - [`fleetwatch uninstall`](#fleetwatch-uninstall)
-- [Maintenance](#maintenance)
   - [`fleetwatch uninstall --purge`](#fleetwatch-uninstall---purge)
 
 ## Help
@@ -120,45 +112,40 @@ fleetwatch help
 fleetwatch help backup
 ```
 
-## 
-
 ### `fleetwatch completion`
 
 Print the bash completion script. The installer puts it in /etc/bash_completion.d/fleetwatch, so commands complete with Tab in new shells.
 
 - **sudo:** no
-- **Options:**
-  - `fleetwatch completion | sudo tee /etc/bash_completion.d/fleetwatch >/dev/null`: fleetwatch completion | sudo tee /etc/bash_completion.d/fleetwatch >/dev/null
+- **Options:** none
 
 ```bash
-Help
+fleetwatch completion | sudo tee /etc/bash_completion.d/fleetwatch >/dev/null
 ```
+
+## Info
 
 ### `fleetwatch status`
 
 Service state, health, URL, version, uptime, port and memory. Exits 0 when the server runs and answers its health check, 1 otherwise.
 
 - **sudo:** no
-- **Options:**
-  - `fleetwatch status`: fleetwatch status
+- **Options:** none
 
 ```bash
-Info
+fleetwatch status
 ```
 
 ### `fleetwatch status --json`
 
-The same as status, as JSON for scripts. fleetwatch status --json
+The same as status, as JSON for scripts.
 
 - **sudo:** no
-- **Options:**
-  - `Info`: Info
+- **Options:** none
 
 ```bash
-
+fleetwatch status --json
 ```
-
-## Info
 
 ### `fleetwatch health`
 
@@ -172,30 +159,26 @@ Only the health check: exit code 0 when healthy, 1 when not. Asks the server's o
 fleetwatch health || echo "Fleetwatch is down"
 ```
 
-## 
-
 ### `fleetwatch url`
 
-The dashboard's public URL. fleetwatch url
+The dashboard's public URL.
 
 - **sudo:** no
-- **Options:**
-  - `Info`: Info
+- **Options:** none
 
 ```bash
-
+fleetwatch url
 ```
 
 ### `fleetwatch version`
 
-The installed version, the newest release and this helper's version. fleetwatch version
+The installed version, the newest release and this helper's version.
 
 - **sudo:** no
-- **Options:**
-  - `Info`: Info
+- **Options:** none
 
 ```bash
-
+fleetwatch version
 ```
 
 ### `fleetwatch info`
@@ -203,11 +186,10 @@ The installed version, the newest release and this helper's version. fleetwatch 
 Paths, service user, port, domain, settings file, data size and backups. Without sudo it shows what it can read; with sudo it shows everything.
 
 - **sudo:** no
-- **Options:**
-  - `sudo fleetwatch info`: sudo fleetwatch info
+- **Options:** none
 
 ```bash
-Info
+sudo fleetwatch info
 ```
 
 ### `fleetwatch ports`
@@ -215,23 +197,21 @@ Info
 What Fleetwatch and Caddy listen on. Process names show only with sudo.
 
 - **sudo:** no
-- **Options:**
-  - `sudo fleetwatch ports`: sudo fleetwatch ports
+- **Options:** none
 
 ```bash
-Info
+sudo fleetwatch ports
 ```
 
 ### `fleetwatch disk`
 
-Size of the data, backups and logs, and the free disk space. sudo fleetwatch disk
+Size of the data, backups and logs, and the free disk space.
 
 - **sudo:** yes
-- **Options:**
-  - `Info`: Info
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch disk
 ```
 
 ### `fleetwatch doctor`
@@ -239,74 +219,68 @@ Size of the data, backups and logs, and the free disk space. sudo fleetwatch dis
 Check everything and print ✓ or ✗ with the fix for each problem. Checks the service, health, port, settings file (against the known settings), permissions, disk space, Caddy (validated as the caddy user), DNS, the HTTPS certificate and its days left, the firewall, the one-click update helper, the clock (2FA codes need it), recent backups and newer releases. Exits 1 when any check fails. Run it with sudo to get every check.
 
 - **sudo:** no
-- **Options:**
-  - `sudo fleetwatch doctor`: sudo fleetwatch doctor
+- **Options:** none
 
 ```bash
-Info
+sudo fleetwatch doctor
 ```
+
+## Service
 
 ### `fleetwatch start`
 
-Start the server and wait until it answers. sudo fleetwatch start
+Start the server and wait until it answers.
 
 - **sudo:** yes
-- **Options:**
-  - `Service`: Service
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch start
 ```
 
 ### `fleetwatch stop`
 
-Stop the server (agents buffer their logs until it is back). sudo fleetwatch stop
+Stop the server (agents buffer their logs until it is back).
 
 - **sudo:** yes
-- **Options:**
-  - `Service`: Service
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch stop
 ```
 
 ### `fleetwatch restart`
 
-Restart the server, wait up to 30 s for its health check and say OK or what to check. sudo fleetwatch restart
+Restart the server, wait up to 30 s for its health check and say OK or what to check.
 
 - **sudo:** yes
-- **Options:**
-  - `Service`: Service
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch restart
 ```
 
 ### `fleetwatch enable`
 
-Start the server on boot. sudo fleetwatch enable
+Start the server on boot.
 
 - **sudo:** yes
-- **Options:**
-  - `Service`: Service
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch enable
 ```
 
 ### `fleetwatch disable`
 
-Do not start the server on boot (does not stop it now). sudo fleetwatch disable
+Do not start the server on boot (does not stop it now).
 
 - **sudo:** yes
-- **Options:**
-  - `Service`: Service
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch disable
 ```
-
-## Service
 
 ### `fleetwatch logs [N]`
 
@@ -321,18 +295,16 @@ Follow the server's log, showing the last N lines first (default 100). Needs sud
 fleetwatch logs 200
 ```
 
-## 
-
 ### `fleetwatch logs --since TIME`
 
-The log from a point in time, without following. TIME :: anything journalctl understands: "1 hour ago", "today", "2026-12-08 09:00"
+The log from a point in time, without following.
 
 - **sudo:** no
 - **Options:**
-  - `fleetwatch logs --since "1 hour ago"`: fleetwatch logs --since "1 hour ago"
+  - `TIME`: anything journalctl understands: "1 hour ago", "today", "2026-12-08 09:00"
 
 ```bash
-Service
+fleetwatch logs --since "1 hour ago"
 ```
 
 ### `fleetwatch logs --errors`
@@ -340,11 +312,10 @@ Service
 Only warnings and errors. Combines with N and --since.
 
 - **sudo:** no
-- **Options:**
-  - `fleetwatch logs --errors --since today`: fleetwatch logs --errors --since today
+- **Options:** none
 
 ```bash
-Service
+fleetwatch logs --errors --since today
 ```
 
 ### `fleetwatch logs --export FILE`
@@ -352,50 +323,46 @@ Service
 Save the whole log to FILE, secrets masked. Combines with --since. The file is created with mode 600.
 
 - **sudo:** yes
-- **Options:**
-  - `sudo fleetwatch logs --export /root/fleetwatch.log --since "2 days ago"`: sudo fleetwatch logs --export /root/fleetwatch.log --since "2 days ago"
+- **Options:** none
 
 ```bash
-Service
+sudo fleetwatch logs --export /root/fleetwatch.log --since "2 days ago"
 ```
+
+## Config
 
 ### `fleetwatch config`
 
 Open the settings file in $EDITOR, check it, then offer to restart. Edits a copy; a copy with mistakes is not saved.
 
 - **sudo:** yes
-- **Options:**
-  - `sudo EDITOR=nano fleetwatch config`: sudo EDITOR=nano fleetwatch config
+- **Options:** none
 
 ```bash
-Config
+sudo EDITOR=nano fleetwatch config
 ```
 
 ### `fleetwatch config show`
 
-Every setting, secrets masked (****). sudo fleetwatch config show
+Every setting, secrets masked (****).
 
 - **sudo:** yes
-- **Options:**
-  - `Config`: Config
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch config show
 ```
 
 ### `fleetwatch config get KEY`
 
-One setting's value (secrets too: it prints exactly what is stored). sudo fleetwatch config get OPS_PUBLIC_URL
+One setting's value (secrets too: it prints exactly what is stored).
 
 - **sudo:** yes
-- **Options:**
-  - `Config`: Config
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch config get OPS_PUBLIC_URL
 ```
-
-## Config
 
 ### `fleetwatch config set KEY VALUE`
 
@@ -409,18 +376,15 @@ Check and save a setting, then restart the server. OPS_LISTEN goes through `port
 sudo fleetwatch config set FLEETWATCH_BACKUP_KEEP 30
 ```
 
-## 
-
 ### `fleetwatch config unset KEY`
 
-Remove a setting (required settings cannot be removed), then restart. sudo fleetwatch config unset OPS_UPDATE_SOURCE
+Remove a setting (required settings cannot be removed), then restart.
 
 - **sudo:** yes
-- **Options:**
-  - `Config`: Config
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch config unset OPS_UPDATE_SOURCE
 ```
 
 ### `fleetwatch config check`
@@ -428,26 +392,24 @@ Remove a setting (required settings cannot be removed), then restart. sudo fleet
 Missing, unknown and invalid settings, compared with the known settings. The known settings are listed in .env.example in the repository. Exits 1 when something is wrong.
 
 - **sudo:** yes
-- **Options:**
-  - `sudo fleetwatch config check`: sudo fleetwatch config check
+- **Options:** none
 
 ```bash
-Config
-```
-
-### `fleetwatch domain`
-
-The dashboard's domain. fleetwatch domain
-
-- **sudo:** no
-- **Options:**
-  - `Domain and network`: Domain and network
-
-```bash
-
+sudo fleetwatch config check
 ```
 
 ## Domain and network
+
+### `fleetwatch domain`
+
+The dashboard's domain.
+
+- **sudo:** no
+- **Options:** none
+
+```bash
+fleetwatch domain
+```
 
 ### `fleetwatch domain set NEW`
 
@@ -461,18 +423,15 @@ Move the dashboard to a new domain: OPS_PUBLIC_URL, the Caddy site and a safe Ca
 sudo fleetwatch domain set ops.example.org
 ```
 
-## 
-
 ### `fleetwatch port`
 
-The local port the server listens on. fleetwatch port
+The local port the server listens on.
 
 - **sudo:** no
-- **Options:**
-  - `Domain and network`: Domain and network
+- **Options:** none
 
 ```bash
-
+fleetwatch port
 ```
 
 ### `fleetwatch port set N`
@@ -480,35 +439,32 @@ The local port the server listens on. fleetwatch port
 Move the server to port N (checked free), update Caddy and restart. If the server or Caddy does not come up on the new port, the old port is put back.
 
 - **sudo:** yes
-- **Options:**
-  - `sudo fleetwatch port set 24816`: sudo fleetwatch port set 24816
+- **Options:** none
 
 ```bash
-Domain and network
+sudo fleetwatch port set 24816
 ```
 
 ### `fleetwatch port random`
 
-Move the server to a random free port between 20000 and 39999. sudo fleetwatch port random
+Move the server to a random free port between 20000 and 39999.
 
 - **sudo:** yes
-- **Options:**
-  - `Domain and network`: Domain and network
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch port random
 ```
 
 ### `fleetwatch https`
 
-The HTTPS certificate Caddy serves: issuer, expiry, days left. fleetwatch https
+The HTTPS certificate Caddy serves: issuer, expiry, days left.
 
 - **sudo:** no
-- **Options:**
-  - `Domain and network`: Domain and network
+- **Options:** none
 
 ```bash
-
+fleetwatch https
 ```
 
 ### `fleetwatch firewall`
@@ -516,11 +472,10 @@ The HTTPS certificate Caddy serves: issuer, expiry, days left. fleetwatch https
 Open ports 80 and 443 in ufw, firewalld or iptables. The server's own port stays on loopback and is never opened.
 
 - **sudo:** yes
-- **Options:**
-  - `sudo fleetwatch firewall`: sudo fleetwatch firewall
+- **Options:** none
 
 ```bash
-Domain and network
+sudo fleetwatch firewall
 ```
 
 ## Updates
@@ -542,42 +497,37 @@ sudo fleetwatch update
 sudo fleetwatch update v0.9.160
 ```
 
-## 
-
 ### `fleetwatch update --check`
 
-Is there a newer release? Changes nothing. fleetwatch update --check
+Is there a newer release? Changes nothing.
 
 - **sudo:** no
-- **Options:**
-  - `Updates`: Updates
+- **Options:** none
 
 ```bash
-
+fleetwatch update --check
 ```
 
 ### `fleetwatch releases [N]`
 
-The newest N releases (default 10), the installed one marked. fleetwatch releases
+The newest N releases (default 10), the installed one marked.
 
 - **sudo:** no
-- **Options:**
-  - `Updates`: Updates
+- **Options:** none
 
 ```bash
-
+fleetwatch releases
 ```
 
 ### `fleetwatch changelog [vX.Y.Z]`
 
-Release notes of the newest release, or of the one given. fleetwatch changelog v0.9.161
+Release notes of the newest release, or of the one given.
 
 - **sudo:** no
-- **Options:**
-  - `Updates`: Updates
+- **Options:** none
 
 ```bash
-
+fleetwatch changelog v0.9.161
 ```
 
 ### `fleetwatch rollback`
@@ -585,14 +535,11 @@ Release notes of the newest release, or of the one given. fleetwatch changelog v
 Go back to the version that ran before the last update. Swaps ops-server and ops-server.prev, so a second rollback undoes the first.
 
 - **sudo:** yes
-- **Options:**
-  - `sudo fleetwatch rollback`: sudo fleetwatch rollback
+- **Options:** none
 
 ```bash
-Updates
+sudo fleetwatch rollback
 ```
-
-## Updates
 
 ### `fleetwatch autoupdate on|off`
 
@@ -606,69 +553,63 @@ Turn scheduled updates on or off (a systemd timer, daily around 04:30). A releas
 sudo fleetwatch autoupdate on
 ```
 
-## 
-
 ### `fleetwatch autoupdate status`
 
-Whether scheduled updates are on, and the next run. fleetwatch autoupdate status
+Whether scheduled updates are on, and the next run.
 
 - **sudo:** no
-- **Options:**
-  - `Updates`: Updates
+- **Options:** none
 
 ```bash
-
+fleetwatch autoupdate status
 ```
+
+## Data
 
 ### `fleetwatch backup`
 
 Back up the data now, consistently while the server runs. Writes /var/lib/ops-server/backups/fleetwatch-backup-DATE.tar.gz (mode 600): the databases (copied with SQLite's VACUUM INTO), the secret key and the rest of the data directory. Settings are not in it; use export for that.
 
 - **sudo:** yes
-- **Options:**
-  - `sudo fleetwatch backup`: sudo fleetwatch backup
+- **Options:** none
 
 ```bash
-Data
+sudo fleetwatch backup
 ```
 
 ### `fleetwatch backups`
 
-List the backups with their size and date. sudo fleetwatch backups
+List the backups with their size and date.
 
 - **sudo:** yes
-- **Options:**
-  - `Data`: Data
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch backups
 ```
 
 ### `fleetwatch restore FILE`
 
-Restore a backup: asks first, backs up the current data, restores, restarts. FILE :: a path, or a name from `fleetwatch backups`
+Restore a backup: asks first, backs up the current data, restores, restarts.
 
 - **sudo:** yes
 - **Options:**
-  - `sudo fleetwatch restore fleetwatch-backup-20261208-031500.tar.gz`: sudo fleetwatch restore fleetwatch-backup-20261208-031500.tar.gz
+  - `FILE`: a path, or a name from `fleetwatch backups`
 
 ```bash
-Data
+sudo fleetwatch restore fleetwatch-backup-20261208-031500.tar.gz
 ```
 
 ### `fleetwatch backup prune [KEEP]`
 
-Delete all but the newest KEEP backups (default FLEETWATCH_BACKUP_KEEP, else 14). sudo fleetwatch backup prune 7
+Delete all but the newest KEEP backups (default FLEETWATCH_BACKUP_KEEP, else 14).
 
 - **sudo:** yes
-- **Options:**
-  - `Data`: Data
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch backup prune 7
 ```
-
-## Data
 
 ### `fleetwatch backup schedule [TIME|off]`
 
@@ -682,18 +623,15 @@ Show or change the daily automatic backup (default 03:15), or turn it off. Each 
 sudo fleetwatch backup schedule 02:30
 ```
 
-## 
-
 ### `fleetwatch export FILE`
 
 A full, portable export: data and settings. The export holds secrets (the secret key, password hashes, notification credentials): keep it safe. Bring it to a new server with import.
 
 - **sudo:** yes
-- **Options:**
-  - `sudo fleetwatch export /root/fleetwatch-export.tar.gz`: sudo fleetwatch export /root/fleetwatch-export.tar.gz
+- **Options:** none
 
 ```bash
-Data
+sudo fleetwatch export /root/fleetwatch-export.tar.gz
 ```
 
 ### `fleetwatch import FILE`
@@ -701,11 +639,10 @@ Data
 Import an export (or a backup), also on a new server. Install Fleetwatch on the new server first. The local port and data directory are kept; the domain comes from the export, and Caddy follows.
 
 - **sudo:** yes
-- **Options:**
-  - `sudo fleetwatch import /root/fleetwatch-export.tar.gz`: sudo fleetwatch import /root/fleetwatch-export.tar.gz
+- **Options:** none
 
 ```bash
-Data
+sudo fleetwatch import /root/fleetwatch-export.tar.gz
 ```
 
 ### `fleetwatch db`
@@ -713,203 +650,190 @@ Data
 Open an SQLite shell on the database, as the service user. Needs the sqlite3 package. Changes are live: take a backup first.
 
 - **sudo:** yes
-- **Options:**
-  - `sudo fleetwatch db`: sudo fleetwatch db
+- **Options:** none
 
 ```bash
-Data
+sudo fleetwatch db
 ```
 
 ### `fleetwatch db check`
 
-Integrity check of every database. sudo fleetwatch db check
+Integrity check of every database.
 
 - **sudo:** yes
-- **Options:**
-  - `Data`: Data
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch db check
 ```
 
 ### `fleetwatch db vacuum`
 
-Compact every database (safe while the server runs). sudo fleetwatch db vacuum
+Compact every database (safe while the server runs).
 
 - **sudo:** yes
-- **Options:**
-  - `Data`: Data
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch db vacuum
 ```
 
 ### `fleetwatch reset`
 
-Wipe all data and start over with the setup wizard (type the name to confirm; backs up first). sudo fleetwatch reset
+Wipe all data and start over with the setup wizard (type the name to confirm; backs up first).
 
 - **sudo:** yes
-- **Options:**
-  - `Data`: Data
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch reset
 ```
+
+## Users and admin
 
 ### `fleetwatch setup-code`
 
-Show the one-time setup code of a fresh install. sudo fleetwatch setup-code
+Show the one-time setup code of a fresh install.
 
 - **sudo:** yes
-- **Options:**
-  - `Users and admin`: Users and admin
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch setup-code
 ```
 
 ### `fleetwatch create-admin USERNAME`
 
-Create the owner account from the console instead of the setup wizard. sudo fleetwatch create-admin alice
+Create the owner account from the console instead of the setup wizard.
 
 - **sudo:** yes
-- **Options:**
-  - `Users and admin`: Users and admin
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch create-admin alice
 ```
 
 ### `fleetwatch reset-password [USERNAME]`
 
-Set a new password for the owner (default) or a team member; signs them out. sudo fleetwatch reset-password
+Set a new password for the owner (default) or a team member; signs them out.
 
 - **sudo:** yes
-- **Options:**
-  - `Users and admin`: Users and admin
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch reset-password
 ```
 
 ### `fleetwatch reset-2fa [USERNAME]`
 
-Turn off 2FA for the owner (default) or a team member; signs them out. sudo fleetwatch reset-2fa bob
+Turn off 2FA for the owner (default) or a team member; signs them out.
 
 - **sudo:** yes
-- **Options:**
-  - `Users and admin`: Users and admin
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch reset-2fa bob
 ```
 
 ### `fleetwatch unlock [USERNAME]`
 
-Re-enable a disabled team member, or without a name clear sign-in lockouts (restarts the server). sudo fleetwatch unlock bob
+Re-enable a disabled team member, or without a name clear sign-in lockouts (restarts the server).
 
 - **sudo:** yes
-- **Options:**
-  - `Users and admin`: Users and admin
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch unlock bob
 ```
 
 ### `fleetwatch users`
 
-The owner and team members: role, 2FA, state, last sign-in. sudo fleetwatch users
+The owner and team members: role, 2FA, state, last sign-in.
 
 - **sudo:** yes
-- **Options:**
-  - `Users and admin`: Users and admin
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch users
 ```
 
 ### `fleetwatch sessions`
 
-Who is signed in, from where. sudo fleetwatch sessions
+Who is signed in, from where.
 
 - **sudo:** yes
-- **Options:**
-  - `Users and admin`: Users and admin
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch sessions
 ```
 
 ### `fleetwatch logout-all`
 
-Sign out every session. sudo fleetwatch logout-all
+Sign out every session.
 
 - **sudo:** yes
-- **Options:**
-  - `Users and admin`: Users and admin
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch logout-all
 ```
 
 ### `fleetwatch audit [N]`
 
-The N most recent security events (default 30). sudo fleetwatch audit 100
+The N most recent security events (default 30).
 
 - **sudo:** yes
-- **Options:**
-  - `Users and admin`: Users and admin
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch audit 100
 ```
+
+## Maintenance
 
 ### `fleetwatch cleanup`
 
-Remove backups beyond the ones kept, the rollback binary and leftover temp files. sudo fleetwatch cleanup
+Remove backups beyond the ones kept, the rollback binary and leftover temp files.
 
 - **sudo:** yes
-- **Options:**
-  - `Maintenance`: Maintenance
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch cleanup
 ```
 
 ### `fleetwatch fix-permissions`
 
-Reset owners and modes of the binary, data, backups, settings and Caddy site. sudo fleetwatch fix-permissions
+Reset owners and modes of the binary, data, backups, settings and Caddy site.
 
 - **sudo:** yes
-- **Options:**
-  - `Maintenance`: Maintenance
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch fix-permissions
 ```
 
 ### `fleetwatch repair`
 
-Re-run the safe parts of the installer: service, update helper, timers, Caddy site, completion. sudo fleetwatch repair
+Re-run the safe parts of the installer: service, update helper, timers, Caddy site, completion.
 
 - **sudo:** yes
-- **Options:**
-  - `Maintenance`: Maintenance
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch repair
 ```
 
 ### `fleetwatch self-update`
 
-Update only this helper command, from the newest release. sudo fleetwatch self-update
+Update only this helper command, from the newest release.
 
 - **sudo:** yes
-- **Options:**
-  - `Maintenance`: Maintenance
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch self-update
 ```
 
 ### `fleetwatch support-bundle [FILE]`
@@ -917,38 +841,33 @@ Update only this helper command, from the newest release. sudo fleetwatch self-u
 An archive with status, doctor, recent logs and settings, secrets masked. Look through it before sharing it. Default: /root/fleetwatch-support-DATE.
 
 - **sudo:** yes
-- **Options:**
-  - `sudo fleetwatch support-bundle`: sudo fleetwatch support-bundle
+- **Options:** none
 
 ```bash
-Maintenance
+sudo fleetwatch support-bundle
 ```
 
 ### `fleetwatch exec -- ARGS`
 
-Run ops-server's own CLI as the service user, with the settings loaded. sudo fleetwatch exec -- version
+Run ops-server's own CLI as the service user, with the settings loaded.
 
 - **sudo:** yes
-- **Options:**
-  - `Maintenance`: Maintenance
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch exec -- version
 ```
 
 ### `fleetwatch uninstall`
 
-Remove the server, its service, Caddy site and this helper; keep the data and settings. sudo fleetwatch uninstall
+Remove the server, its service, Caddy site and this helper; keep the data and settings.
 
 - **sudo:** yes
-- **Options:**
-  - `Maintenance`: Maintenance
+- **Options:** none
 
 ```bash
-
+sudo fleetwatch uninstall
 ```
-
-## Maintenance
 
 ### `fleetwatch uninstall --purge`
 

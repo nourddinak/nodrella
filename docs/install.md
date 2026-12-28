@@ -16,6 +16,8 @@ The server and the agents run on Ubuntu 22.04+ or Debian 12+ with systemd, on am
 curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
+Change `ops.example.com` to your own domain first: the installer stops if you leave the example in.
+
 The installer:
 
 1. downloads the latest release from GitHub and checks it against `SHA256SUMS`;

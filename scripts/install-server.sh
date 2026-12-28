@@ -82,6 +82,10 @@ main() {
 	esac
 	[ "$CADDY" -eq 0 ] || [ -n "$DOMAIN" ] || [ -f "$ENVFILE" ] || die "pass --domain ops.example.com (or --no-caddy to skip HTTPS setup)"
 	case "$DOMAIN" in *[!A-Za-z0-9.-]*) die "invalid domain: $DOMAIN" ;; esac
+	case "${DOMAIN,,}" in example.com | *.example.com)
+		die "$DOMAIN is only an example. Point your own domain at this server, then run the command again with it: --domain ops.your-domain.com (nothing was installed)"
+		;;
+	esac
 	[ -z "$PORT" ] || [[ "$PORT" =~ ^[0-9]+$ && "$PORT" -ge 1024 && "$PORT" -le 65535 ]] || die "--port must be 1024-65535"
 	for c in curl sha256sum ss runuser flock; do command -v "$c" >/dev/null || die "$c is required"; done
 
