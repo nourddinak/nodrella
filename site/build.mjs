@@ -230,5 +230,7 @@ write(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 ${langs.map((l) => `<url><loc>${url(l)}</loc>${alternates}</url>`).join("\n")}
 </urlset>
 `);
+// Proves to Google Search Console who owns the site; removing it loses access there.
+write(path.join(dist, "googlea146acbeae493fa8.html"), "google-site-verification: googlea146acbeae493fa8.html");
 write(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 console.log(`Built ${langs.length} languages for ${SITE}`);
