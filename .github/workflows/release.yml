@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  packages: write # the Docker image
 
 concurrency:
   group: release
@@ -75,6 +76,24 @@ jobs:
             exit 0
           fi
           gh release create "$TAG" bin/ops-server-linux-amd64 bin/ops-server-linux-arm64 bin/nodrella bin/fleetwatch bin/install.sh bin/SHA256SUMS --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+      # Starts the real compose.yml with the image just built, and only then publishes it.
+      - name: Docker image
+        env:
+          IMAGE: ghcr.io/nourddinak/nodrella
+          DOMAIN: localhost
+          VERSION: ${{ steps.ver.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          docker build -q -t "$IMAGE:latest" .
+          docker compose up -d --wait --wait-timeout 90 || { docker compose logs; exit 1; }
+          curl -fsSk --retry 10 --retry-all-errors --retry-delay 2 https://localhost/api/health
+          docker compose logs nodrella | grep -q setup_code
+          docker compose restart && sleep 5
+          curl -fsSk --retry 10 --retry-all-errors --retry-delay 2 https://localhost/api/health
+          docker compose down -v
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx create --use
+          docker buildx build --platform linux/amd64,linux/arm64 -t "$IMAGE:$VERSION" -t "$IMAGE:latest" --push .
       # Keep the release list short: only the newest 5 releases stay (their git tags remain).
       - name: Prune old releases
         env:

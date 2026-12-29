@@ -5,7 +5,7 @@
   "h1": "お客様より先に障害に気づく",
   "sub": "Nodrellaは、すべてのサーバーのアプリを、自分でホストする1つのダッシュボードから見守ります。アプリを自動で見つけ、壊れたら知らせ、スマートフォンから再起動できます。",
   "note": "個人利用は無料。UbuntuとDebianで動きます。",
-  "ui": { "copy": "コピー", "copied": "コピーしました", "github": "GitHubで見る", "install": "インストール", "docs": "ドキュメント", "commands": "コマンド", "releases": "リリース", "problem": "問題を報告", "license": "ライセンス", "language": "言語", "skip": "本文へ移動" },
+  "ui": { "demo": "ライブデモを試す", "docker": "Docker でインストール", "copy": "コピー", "copied": "コピーしました", "github": "GitHubで見る", "install": "インストール", "docs": "ドキュメント", "commands": "コマンド", "releases": "リリース", "problem": "問題を報告", "license": "ライセンス", "language": "言語", "skip": "本文へ移動" },
   "shots": { "overview": "Nodrellaの概要画面：5台のサーバー、アプリ、対応中のインシデント、リソース使用状況", "logs": "全サーバーのログをリアルタイムで表示、検索", "status": "お客様が確認できるステータスページ" },
   "night": {
     "h": "03:12に停止、03:16に復旧",

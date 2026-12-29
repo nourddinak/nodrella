@@ -1,0 +1,4 @@
+*
+!bin/ops-server-linux-amd64
+!bin/ops-server-linux-arm64
+!LICENSE

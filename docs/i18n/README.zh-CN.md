@@ -8,9 +8,9 @@
 
 Nodrella 用一个由你自己托管的面板，监控所有服务器上的应用。它会自动发现应用，在出故障时通知你，并让你用手机就能重启。
 
-[网站](https://nodrella.bridgeapi.top/zh-CN/) · [版本发布](https://github.com/nourddinak/nodrella/releases) · [文档](../install.md)
+[试用在线演示](https://nodrella.bridgeapi.top/demo/) · [网站](https://nodrella.bridgeapi.top/zh-CN/) · [版本发布](https://github.com/nourddinak/nodrella/releases) · [文档](../install.md)
 
-![Nodrella 总览：五台服务器及其应用、未解决的事件和资源占用](../../site/img/overview.webp)
+[![Nodrella 总览：五台服务器及其应用、未解决的事件和资源占用](../../site/img/demo.gif)](https://nodrella.bridgeapi.top/demo/)
 
 ## 安装一台服务器，每台 VPS 一条命令
 
@@ -116,6 +116,7 @@ Nodrella 因使用者而不断进步。不会写代码也能帮忙。
 完整文档为英文。
 
 - [安装](../install.md)
+- [使用 Docker 安装](../docker.md)
 - [文档](../operations.md)
 - [命令](../../COMMANDS.md)
 - [许可证](../../LICENSE)

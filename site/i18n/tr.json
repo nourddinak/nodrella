@@ -5,7 +5,7 @@
   "h1": "Kesintiyi müşterilerinizden önce öğrenin",
   "sub": "Nodrella, tüm sunucularınızdaki uygulamaları kendi barındırdığınız tek bir panelden izler. Onları bulur, biri bozulduğunda sizi uyarır ve telefonunuzdan yeniden başlatmanızı sağlar.",
   "note": "Kişisel kullanım için ücretsiz. Ubuntu ve Debian üzerinde çalışır.",
-  "ui": { "copy": "Kopyala", "copied": "Kopyalandı", "github": "GitHub’da görüntüle", "install": "Kurulum", "docs": "Belgeler", "commands": "Komutlar", "releases": "Sürümler", "problem": "Sorun bildir", "license": "Lisans", "language": "Dil", "skip": "İçeriğe geç" },
+  "ui": { "demo": "Canlı demoyu deneyin", "docker": "Docker ile kurun", "copy": "Kopyala", "copied": "Kopyalandı", "github": "GitHub’da görüntüle", "install": "Kurulum", "docs": "Belgeler", "commands": "Komutlar", "releases": "Sürümler", "problem": "Sorun bildir", "license": "Lisans", "language": "Dil", "skip": "İçeriğe geç" },
   "shots": { "overview": "Nodrella genel bakış: beş sunucu, uygulamaları, açık olaylar ve kaynak kullanımı", "logs": "Tüm sunucuların logları, canlı ve aranabilir", "status": "Müşterilerinizin bakabileceği bir durum sayfası" },
   "night": {
     "h": "03:12’de çöktü, 03:16’da düzeldi",

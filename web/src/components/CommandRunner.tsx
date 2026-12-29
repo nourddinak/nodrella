@@ -89,7 +89,8 @@ export function CommandRunner({ app }: { app: App }) {
   const [editor, setEditor] = useState<{ id?: string; f: typeof blankDef } | null>(null);
   const [del, setDel] = useState<CommandView | null>(null);
   const [err, setErr] = useState("");
-  const offline = servers.find((s) => s.id === app.serverId)?.status !== "online";
+  // "warning" and "critical" servers are connected: that is when a restart matters most.
+  const offline = ["pending", "disconnected"].includes(servers.find((s) => s.id === app.serverId)?.status ?? "disconnected");
   const reauth = !!security.data?.reauthForCommands;
 
   // Live output and completion for runs of this app.

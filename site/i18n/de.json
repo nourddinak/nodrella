@@ -5,7 +5,7 @@
   "h1": "Wisse vor deinen Kunden, dass etwas ausfällt",
   "sub": "Nodrella überwacht die Apps auf all deinen Servern in einem Dashboard, das du selbst hostest. Es findet sie, meldet sich, wenn eine ausfällt, und du startest sie vom Handy aus neu.",
   "note": "Kostenlos für private Nutzung. Läuft auf Ubuntu und Debian.",
-  "ui": { "copy": "Kopieren", "copied": "Kopiert", "github": "Auf GitHub ansehen", "install": "Installieren", "docs": "Dokumentation", "commands": "Befehle", "releases": "Versionen", "problem": "Problem melden", "license": "Lizenz", "language": "Sprache", "skip": "Zum Inhalt springen" },
+  "ui": { "demo": "Live-Demo ausprobieren", "docker": "Mit Docker installieren", "copy": "Kopieren", "copied": "Kopiert", "github": "Auf GitHub ansehen", "install": "Installieren", "docs": "Dokumentation", "commands": "Befehle", "releases": "Versionen", "problem": "Problem melden", "license": "Lizenz", "language": "Sprache", "skip": "Zum Inhalt springen" },
   "shots": { "overview": "Nodrella-Übersicht: fünf Server, ihre Apps, offene Vorfälle und Auslastung", "logs": "Logs von allen Servern, live und durchsuchbar", "status": "Eine Statusseite, auf der deine Kunden nachsehen können" },
   "night": {
     "h": "Absturz um 03:12, behoben um 03:16",

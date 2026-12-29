@@ -82,7 +82,7 @@ export function Overview() {
           <MetricCard to="/metrics" label="Total disk usage" value={Math.round(diskPct(diskUsed, diskTotal))} unit="%" icon={<HardDrive size={14} />} progress={diskPct(diskUsed, diskTotal)} sub={`${Math.round(diskUsed)} / ${diskTotal} GB`} />
         </div>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
           <Card className="lg:col-span-1">
             <SectionTitle icon={<LayoutGrid size={15} />} title="Infrastructure summary" sub="What the agents currently report" />
             <dl className="divide-y divide-line text-sm">

@@ -5,7 +5,7 @@
   "h1": "Saiba que caiu antes dos seus clientes",
   "sub": "O Nodrella monitora os apps de todos os seus servidores em um painel que você mesmo hospeda. Ele encontra os apps, avisa quando um deles falha e permite reiniciá-lo pelo celular.",
   "note": "Grátis para uso pessoal. Funciona no Ubuntu e no Debian.",
-  "ui": { "copy": "Copiar", "copied": "Copiado", "github": "Ver no GitHub", "install": "Instalar", "docs": "Documentação", "commands": "Comandos", "releases": "Versões", "problem": "Relatar um problema", "license": "Licença", "language": "Idioma", "skip": "Ir para o conteúdo" },
+  "ui": { "demo": "Testar a demo ao vivo", "docker": "Instalar com Docker", "copy": "Copiar", "copied": "Copiado", "github": "Ver no GitHub", "install": "Instalar", "docs": "Documentação", "commands": "Comandos", "releases": "Versões", "problem": "Relatar um problema", "license": "Licença", "language": "Idioma", "skip": "Ir para o conteúdo" },
   "shots": { "overview": "Visão geral do Nodrella: cinco servidores, seus apps, incidentes abertos e uso de recursos", "logs": "Logs de todos os servidores, ao vivo e com busca", "status": "Uma página de status que seus clientes podem consultar" },
   "night": {
     "h": "Uma queda às 03:12, resolvida às 03:16",

@@ -5,7 +5,7 @@
   "h1": "Scopri che è offline prima dei tuoi clienti",
   "sub": "Nodrella tiene d’occhio le app su tutti i tuoi server da una dashboard che ospiti tu. Le trova, ti avvisa quando una si blocca e ti permette di riavviarla dal telefono.",
   "note": "Gratis per uso personale. Funziona su Ubuntu e Debian.",
-  "ui": { "copy": "Copia", "copied": "Copiato", "github": "Vedi su GitHub", "install": "Installa", "docs": "Documentazione", "commands": "Comandi", "releases": "Versioni", "problem": "Segnala un problema", "license": "Licenza", "language": "Lingua", "skip": "Vai al contenuto" },
+  "ui": { "demo": "Prova la demo dal vivo", "docker": "Installa con Docker", "copy": "Copia", "copied": "Copiato", "github": "Vedi su GitHub", "install": "Installa", "docs": "Documentazione", "commands": "Comandi", "releases": "Versioni", "problem": "Segnala un problema", "license": "Licenza", "language": "Lingua", "skip": "Vai al contenuto" },
   "shots": { "overview": "Panoramica di Nodrella: cinque server, le loro app, gli incidenti aperti e l’uso delle risorse", "logs": "I log di tutti i server, in tempo reale e ricercabili", "status": "Una pagina di stato che i tuoi clienti possono consultare" },
   "night": {
     "h": "Un crash alle 03:12, risolto alle 03:16",

@@ -8,9 +8,9 @@
 
 Nodrellaは、すべてのサーバーのアプリを、自分でホストする1つのダッシュボードから見守ります。アプリを自動で見つけ、壊れたら知らせ、スマートフォンから再起動できます。
 
-[ウェブサイト](https://nodrella.bridgeapi.top/ja/) · [リリース](https://github.com/nourddinak/nodrella/releases) · [ドキュメント](../install.md)
+[ライブデモを試す](https://nodrella.bridgeapi.top/demo/) · [ウェブサイト](https://nodrella.bridgeapi.top/ja/) · [リリース](https://github.com/nourddinak/nodrella/releases) · [ドキュメント](../install.md)
 
-![Nodrellaの概要画面：5台のサーバー、アプリ、対応中のインシデント、リソース使用状況](../../site/img/overview.webp)
+[![Nodrellaの概要画面：5台のサーバー、アプリ、対応中のインシデント、リソース使用状況](../../site/img/demo.gif)](https://nodrella.bridgeapi.top/demo/)
 
 ## 導入はサーバー1台、VPSごとにコマンド1つ
 
@@ -116,6 +116,7 @@ Nodrellaは使う人とともに成長します。コードを書かなくても
 詳しいドキュメントは英語です。
 
 - [インストール](../install.md)
+- [Docker でインストール](../docker.md)
 - [ドキュメント](../operations.md)
 - [コマンド](../../COMMANDS.md)
 - [ライセンス](../../LICENSE)

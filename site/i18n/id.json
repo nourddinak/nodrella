@@ -5,7 +5,7 @@
   "h1": "Tahu ada gangguan sebelum pelanggan Anda",
   "sub": "Nodrella memantau aplikasi di semua server Anda dari satu dasbor yang Anda hosting sendiri. Ia menemukan aplikasi, memberi tahu saat ada yang rusak, dan memungkinkan Anda memulai ulang dari ponsel.",
   "note": "Gratis untuk pemakaian pribadi. Berjalan di Ubuntu dan Debian.",
-  "ui": { "copy": "Salin", "copied": "Tersalin", "github": "Lihat di GitHub", "install": "Pasang", "docs": "Dokumentasi", "commands": "Perintah", "releases": "Rilis", "problem": "Laporkan masalah", "license": "Lisensi", "language": "Bahasa", "skip": "Lompat ke konten" },
+  "ui": { "demo": "Coba demo langsung", "docker": "Instal dengan Docker", "copy": "Salin", "copied": "Tersalin", "github": "Lihat di GitHub", "install": "Pasang", "docs": "Dokumentasi", "commands": "Perintah", "releases": "Rilis", "problem": "Laporkan masalah", "license": "Lisensi", "language": "Bahasa", "skip": "Lompat ke konten" },
   "shots": { "overview": "Ringkasan Nodrella: lima server, aplikasinya, insiden terbuka, dan pemakaian sumber daya", "logs": "Log dari semua server, langsung dan bisa dicari", "status": "Halaman status yang bisa dilihat pelanggan Anda" },
   "night": {
     "h": "Rusak pukul 03:12, pulih pukul 03:16",

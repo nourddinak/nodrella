@@ -5,7 +5,7 @@
   "h1": "Biết sự cố trước khách hàng của bạn",
   "sub": "Nodrella theo dõi ứng dụng trên tất cả máy chủ từ một bảng điều khiển do bạn tự vận hành. Nó tự tìm ứng dụng, báo cho bạn khi có lỗi và cho phép khởi động lại ngay từ điện thoại.",
   "note": "Miễn phí cho mục đích cá nhân. Chạy trên Ubuntu và Debian.",
-  "ui": { "copy": "Sao chép", "copied": "Đã sao chép", "github": "Xem trên GitHub", "install": "Cài đặt", "docs": "Tài liệu", "commands": "Lệnh", "releases": "Bản phát hành", "problem": "Báo lỗi", "license": "Giấy phép", "language": "Ngôn ngữ", "skip": "Chuyển đến nội dung" },
+  "ui": { "demo": "Dùng thử bản demo trực tiếp", "docker": "Cài đặt bằng Docker", "copy": "Sao chép", "copied": "Đã sao chép", "github": "Xem trên GitHub", "install": "Cài đặt", "docs": "Tài liệu", "commands": "Lệnh", "releases": "Bản phát hành", "problem": "Báo lỗi", "license": "Giấy phép", "language": "Ngôn ngữ", "skip": "Chuyển đến nội dung" },
   "shots": { "overview": "Tổng quan Nodrella: năm máy chủ, các ứng dụng, sự cố đang mở và mức dùng tài nguyên", "logs": "Log từ mọi máy chủ, trực tiếp và tìm kiếm được", "status": "Trang trạng thái để khách hàng của bạn theo dõi" },
   "night": {
     "h": "Sập lúc 03:12, khắc phục xong lúc 03:16",

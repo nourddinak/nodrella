@@ -8,9 +8,9 @@
 
 Nodrella는 모든 서버의 앱을 직접 호스팅하는 대시보드 하나에서 지켜봅니다. 앱을 자동으로 찾고, 문제가 생기면 알려 주며, 휴대폰에서 바로 재시작할 수 있습니다.
 
-[웹사이트](https://nodrella.bridgeapi.top/ko/) · [릴리스](https://github.com/nourddinak/nodrella/releases) · [문서](../install.md)
+[라이브 데모 체험하기](https://nodrella.bridgeapi.top/demo/) · [웹사이트](https://nodrella.bridgeapi.top/ko/) · [릴리스](https://github.com/nourddinak/nodrella/releases) · [문서](../install.md)
 
-![Nodrella 개요: 서버 5대와 앱, 진행 중인 인시던트, 리소스 사용량](../../site/img/overview.webp)
+[![Nodrella 개요: 서버 5대와 앱, 진행 중인 인시던트, 리소스 사용량](../../site/img/demo.gif)](https://nodrella.bridgeapi.top/demo/)
 
 ## 서버 한 대 설치, VPS마다 명령어 하나
 
@@ -116,6 +116,7 @@ Nodrella는 사용하는 사람들과 함께 성장합니다. 코드를 작성�
 전체 문서는 영어로 제공됩니다.
 
 - [설치](../install.md)
+- [Docker로 설치하기](../docker.md)
 - [문서](../operations.md)
 - [명령어](../../COMMANDS.md)
 - [라이선스](../../LICENSE)

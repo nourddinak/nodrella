@@ -8,9 +8,9 @@
 
 Nodrella überwacht die Apps auf all deinen Servern in einem Dashboard, das du selbst hostest. Es findet sie, meldet sich, wenn eine ausfällt, und du startest sie vom Handy aus neu.
 
-[Website](https://nodrella.bridgeapi.top/de/) · [Versionen](https://github.com/nourddinak/nodrella/releases) · [Dokumentation](../install.md)
+[Live-Demo ausprobieren](https://nodrella.bridgeapi.top/demo/) · [Website](https://nodrella.bridgeapi.top/de/) · [Versionen](https://github.com/nourddinak/nodrella/releases) · [Dokumentation](../install.md)
 
-![Nodrella-Übersicht: fünf Server, ihre Apps, offene Vorfälle und Auslastung](../../site/img/overview.webp)
+[![Nodrella-Übersicht: fünf Server, ihre Apps, offene Vorfälle und Auslastung](../../site/img/demo.gif)](https://nodrella.bridgeapi.top/demo/)
 
 ## Ein Server zum Installieren, ein Befehl pro VPS
 
@@ -116,6 +116,7 @@ Nodrella wächst mit den Menschen, die es nutzen. Zum Helfen musst du nicht prog
 Die vollständige Dokumentation ist auf Englisch.
 
 - [Installieren](../install.md)
+- [Mit Docker installieren](../docker.md)
 - [Dokumentation](../operations.md)
 - [Befehle](../../COMMANDS.md)
 - [Lizenz](../../LICENSE)

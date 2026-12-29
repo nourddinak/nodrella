@@ -10,9 +10,9 @@
 
 يراقب Nodrella التطبيقات على جميع خوادمك من لوحة واحدة تستضيفها بنفسك. يكتشفها تلقائيًا، وينبّهك عند تعطل أحدها، ويتيح لك إعادة تشغيله من هاتفك.
 
-[الموقع](https://nodrella.bridgeapi.top/ar/) · [الإصدارات](https://github.com/nourddinak/nodrella/releases) · [التوثيق](../install.md)
+[جرّب العرض المباشر](https://nodrella.bridgeapi.top/demo/) · [الموقع](https://nodrella.bridgeapi.top/ar/) · [الإصدارات](https://github.com/nourddinak/nodrella/releases) · [التوثيق](../install.md)
 
-![نظرة عامة في Nodrella: خمسة خوادم وتطبيقاتها والحوادث المفتوحة واستهلاك الموارد](../../site/img/overview.webp)
+[![نظرة عامة في Nodrella: خمسة خوادم وتطبيقاتها والحوادث المفتوحة واستهلاك الموارد](../../site/img/demo.gif)](https://nodrella.bridgeapi.top/demo/)
 
 ## خادم واحد للتثبيت، وأمر واحد لكل VPS
 
@@ -126,6 +126,7 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 التوثيق الكامل متوفر بالإنجليزية.
 
 - [التثبيت](../install.md)
+- [التثبيت باستخدام Docker](../docker.md)
 - [التوثيق](../operations.md)
 - [الأوامر](../../COMMANDS.md)
 - [الترخيص](../../LICENSE)

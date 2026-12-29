@@ -8,9 +8,9 @@
 
 Nodrella memantau aplikasi di semua server Anda dari satu dasbor yang Anda hosting sendiri. Ia menemukan aplikasi, memberi tahu saat ada yang rusak, dan memungkinkan Anda memulai ulang dari ponsel.
 
-[Situs web](https://nodrella.bridgeapi.top/id/) · [Rilis](https://github.com/nourddinak/nodrella/releases) · [Dokumentasi](../install.md)
+[Coba demo langsung](https://nodrella.bridgeapi.top/demo/) · [Situs web](https://nodrella.bridgeapi.top/id/) · [Rilis](https://github.com/nourddinak/nodrella/releases) · [Dokumentasi](../install.md)
 
-![Ringkasan Nodrella: lima server, aplikasinya, insiden terbuka, dan pemakaian sumber daya](../../site/img/overview.webp)
+[![Ringkasan Nodrella: lima server, aplikasinya, insiden terbuka, dan pemakaian sumber daya](../../site/img/demo.gif)](https://nodrella.bridgeapi.top/demo/)
 
 ## Satu server untuk dipasang, satu perintah per VPS
 
@@ -116,6 +116,7 @@ Nodrella berkembang bersama para penggunanya. Anda tidak perlu menulis kode untu
 Dokumentasi lengkap tersedia dalam bahasa Inggris.
 
 - [Pasang](../install.md)
+- [Instal dengan Docker](../docker.md)
 - [Dokumentasi](../operations.md)
 - [Perintah](../../COMMANDS.md)
 - [Lisensi](../../LICENSE)

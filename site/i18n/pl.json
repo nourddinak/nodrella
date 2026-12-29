@@ -5,7 +5,7 @@
   "h1": "Dowiedz się o awarii przed klientami",
   "sub": "Nodrella pilnuje aplikacji na wszystkich Twoich serwerach z jednego panelu, który hostujesz samodzielnie. Znajduje je, ostrzega o awarii i pozwala zrestartować aplikację z telefonu.",
   "note": "Za darmo do użytku osobistego. Działa na Ubuntu i Debianie.",
-  "ui": { "copy": "Kopiuj", "copied": "Skopiowano", "github": "Zobacz na GitHubie", "install": "Instalacja", "docs": "Dokumentacja", "commands": "Polecenia", "releases": "Wydania", "problem": "Zgłoś problem", "license": "Licencja", "language": "Język", "skip": "Przejdź do treści" },
+  "ui": { "demo": "Wypróbuj demo na żywo", "docker": "Zainstaluj przez Dockera", "copy": "Kopiuj", "copied": "Skopiowano", "github": "Zobacz na GitHubie", "install": "Instalacja", "docs": "Dokumentacja", "commands": "Polecenia", "releases": "Wydania", "problem": "Zgłoś problem", "license": "Licencja", "language": "Język", "skip": "Przejdź do treści" },
   "shots": { "overview": "Przegląd Nodrella: pięć serwerów, ich aplikacje, otwarte incydenty i zużycie zasobów", "logs": "Logi ze wszystkich serwerów, na żywo i z wyszukiwaniem", "status": "Strona statusu, na którą mogą zajrzeć Twoi klienci" },
   "night": {
     "h": "Awaria o 03:12, naprawiona o 03:16",

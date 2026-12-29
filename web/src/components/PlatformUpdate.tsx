@@ -114,6 +114,7 @@ export function UpdateDialog({ st, open, onClose }: { st: UpdateStatus; open: bo
               <code className="flex-1 break-all font-mono text-xs">{INSTALL_CMD}</code>
               <CopyButton text={INSTALL_CMD} />
             </div>
+            <p className="text-muted">Installed with Docker? Run <code className="font-mono text-xs">docker compose pull && docker compose up -d</code> instead.</p>
           </>
         ) : installing ? (
           <div className="flex items-center gap-3">

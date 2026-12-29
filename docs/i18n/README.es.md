@@ -8,9 +8,9 @@
 
 Nodrella vigila las aplicaciones de todos tus servidores desde un panel que alojas tú. Las encuentra, te avisa cuando una falla y te deja reiniciarla desde el móvil.
 
-[Sitio web](https://nodrella.bridgeapi.top/es/) · [Versiones](https://github.com/nourddinak/nodrella/releases) · [Documentación](../install.md)
+[Prueba la demo en vivo](https://nodrella.bridgeapi.top/demo/) · [Sitio web](https://nodrella.bridgeapi.top/es/) · [Versiones](https://github.com/nourddinak/nodrella/releases) · [Documentación](../install.md)
 
-![Resumen de Nodrella: cinco servidores, sus aplicaciones, los incidentes abiertos y el uso de recursos](../../site/img/overview.webp)
+[![Resumen de Nodrella: cinco servidores, sus aplicaciones, los incidentes abiertos y el uso de recursos](../../site/img/demo.gif)](https://nodrella.bridgeapi.top/demo/)
 
 ## Un servidor que instalar, un comando por VPS
 
@@ -116,6 +116,7 @@ Nodrella crece con quienes lo usan. No hace falta programar para ayudar.
 La documentación completa está en inglés.
 
 - [Instalar](../install.md)
+- [Instalar con Docker](../docker.md)
 - [Documentación](../operations.md)
 - [Comandos](../../COMMANDS.md)
 - [Licencia](../../LICENSE)

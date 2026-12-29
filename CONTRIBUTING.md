@@ -32,6 +32,9 @@ The website and the translated READMEs come from one file per language in `site/
 Then run `node site/build.mjs` and commit the files it changes in `docs/i18n/`. It stops if
 a text is missing. Do not edit `docs/i18n/` by hand.
 
+The guides on the website are plain Markdown in `site/guides/`. The live demo is the real dashboard
+with made-up data from `web/src/demo/`; build it with `npm run build:demo` in `web/`.
+
 ## Bigger ideas
 
 For a new feature or a large change, open an issue first to talk it through: it saves

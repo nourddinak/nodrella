@@ -8,9 +8,9 @@
 
 Nodrella theo dõi ứng dụng trên tất cả máy chủ từ một bảng điều khiển do bạn tự vận hành. Nó tự tìm ứng dụng, báo cho bạn khi có lỗi và cho phép khởi động lại ngay từ điện thoại.
 
-[Trang web](https://nodrella.bridgeapi.top/vi/) · [Bản phát hành](https://github.com/nourddinak/nodrella/releases) · [Tài liệu](../install.md)
+[Dùng thử bản demo trực tiếp](https://nodrella.bridgeapi.top/demo/) · [Trang web](https://nodrella.bridgeapi.top/vi/) · [Bản phát hành](https://github.com/nourddinak/nodrella/releases) · [Tài liệu](../install.md)
 
-![Tổng quan Nodrella: năm máy chủ, các ứng dụng, sự cố đang mở và mức dùng tài nguyên](../../site/img/overview.webp)
+[![Tổng quan Nodrella: năm máy chủ, các ứng dụng, sự cố đang mở và mức dùng tài nguyên](../../site/img/demo.gif)](https://nodrella.bridgeapi.top/demo/)
 
 ## Cài một máy chủ, mỗi VPS một lệnh
 
@@ -116,6 +116,7 @@ Nodrella phát triển nhờ những người sử dụng nó. Bạn không cầ
 Tài liệu đầy đủ có bằng tiếng Anh.
 
 - [Cài đặt](../install.md)
+- [Cài đặt bằng Docker](../docker.md)
 - [Tài liệu](../operations.md)
 - [Lệnh](../../COMMANDS.md)
 - [Giấy phép](../../LICENSE)

@@ -1,5 +1,7 @@
 # Install
 
+Prefer containers? See [Run the central server with Docker](docker.md).
+
 You need:
 
 - one host for the central server (any small Linux VPS works);

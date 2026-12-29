@@ -34,6 +34,7 @@
 </p>
 
 <p align="center">
+  <a href="https://nodrella.bridgeapi.top/demo/"><b>Live demo</b></a> ·
   <a href="https://nodrella.bridgeapi.top/">Website</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="docs/install.md">Install guide</a> ·
@@ -42,7 +43,9 @@
   <a href="https://github.com/nourddinak/nodrella/releases">Releases</a>
 </p>
 
-![Nodrella overview: five servers, their apps, open incidents and resource use](site/img/overview.webp)
+[![checkout-api is in a crash loop: its logs show why, one click restarts it, and the incident closes](site/img/demo.gif)](https://nodrella.bridgeapi.top/demo/)
+
+<p align="center"><a href="https://nodrella.bridgeapi.top/demo/">Try it yourself in the live demo</a>. No sign-up, and nothing to install.</p>
 
 Nodrella finds the apps running on your servers, watches them, wakes the right person when one breaks, and lets them fix it from a phone. You host it yourself: one small server for the dashboard and a light agent on each VPS.
 
@@ -75,6 +78,8 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 ```
 
 Your apps show up under Discoveries a few seconds later. Pick the ones to watch.
+
+**Prefer Docker?** The central server also runs from [`compose.yml`](compose.yml). See the [Docker guide](docs/docker.md).
 
 ## What it does
 
@@ -122,6 +127,12 @@ Your apps show up under Discoveries a few seconds later. Pick the ones to watch.
 - **API tokens and Prometheus:** read-only tokens for scripts and Grafana, and `/metrics`.
 
 <p align="center"><img src="site/img/status.webp" width="560" alt="A public status page with 90 days of uptime history"></p>
+
+## Guides
+
+- [Nodrella, Uptime Kuma or Beszel?](https://nodrella.bridgeapi.top/guides/nodrella-vs-uptime-kuma-vs-beszel/) What each one does, and when to pick another tool.
+- [Monitor PM2 apps on several servers](https://nodrella.bridgeapi.top/guides/monitor-pm2-on-multiple-servers/)
+- [Get a Telegram message when your website is down](https://nodrella.bridgeapi.top/guides/telegram-alert-when-website-is-down/)
 
 ## How it works
 

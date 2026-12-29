@@ -64,6 +64,7 @@ export function Setup() {
             <code className="flex-1 break-all font-mono text-xs">{LOG_CMD}</code>
             <CopyButton text={LOG_CMD} />
           </div>
+          <p className="text-xs text-muted">With Docker: <code className="font-mono">docker compose logs nodrella | grep setup</code></p>
           <Field label="Setup code">
             <Input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="XXXX-XXXX-XXXX-XXXX" autoComplete="off" spellCheck={false} className="text-center font-mono tracking-widest" autoFocus />
           </Field>

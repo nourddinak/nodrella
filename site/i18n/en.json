@@ -5,7 +5,7 @@
   "h1": "Know it’s down before your customers do",
   "sub": "Nodrella watches the apps on all your servers from one dashboard you host yourself. It finds them, alerts you when one breaks, and lets you restart it from your phone.",
   "note": "Free for personal use. Runs on Ubuntu and Debian.",
-  "ui": { "copy": "Copy", "copied": "Copied", "github": "View on GitHub", "install": "Install", "docs": "Documentation", "commands": "Commands", "releases": "Releases", "problem": "Report a problem", "license": "License", "language": "Language", "skip": "Skip to content" },
+  "ui": { "demo": "Try the live demo", "docker": "Install with Docker", "copy": "Copy", "copied": "Copied", "github": "View on GitHub", "install": "Install", "docs": "Documentation", "commands": "Commands", "releases": "Releases", "problem": "Report a problem", "license": "License", "language": "Language", "skip": "Skip to content" },
   "shots": { "overview": "Nodrella overview: five servers, their apps, open incidents and resource use", "logs": "Logs from every server, live and searchable", "status": "A status page your customers can check" },
   "night": {
     "h": "A crash at 03:12, fixed by 03:16",

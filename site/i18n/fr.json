@@ -5,7 +5,7 @@
   "h1": "Sachez que c’est en panne avant vos clients",
   "sub": "Nodrella surveille les applications de tous vos serveurs depuis un tableau de bord que vous hébergez vous-même. Il les détecte, vous alerte quand l’une tombe et vous permet de la redémarrer depuis votre téléphone.",
   "note": "Gratuit pour un usage personnel. Fonctionne sur Ubuntu et Debian.",
-  "ui": { "copy": "Copier", "copied": "Copié", "github": "Voir sur GitHub", "install": "Installer", "docs": "Documentation", "commands": "Commandes", "releases": "Versions", "problem": "Signaler un problème", "license": "Licence", "language": "Langue", "skip": "Aller au contenu" },
+  "ui": { "demo": "Essayer la démo en ligne", "docker": "Installer avec Docker", "copy": "Copier", "copied": "Copié", "github": "Voir sur GitHub", "install": "Installer", "docs": "Documentation", "commands": "Commandes", "releases": "Versions", "problem": "Signaler un problème", "license": "Licence", "language": "Langue", "skip": "Aller au contenu" },
   "shots": { "overview": "Vue d’ensemble de Nodrella : cinq serveurs, leurs applications, les incidents ouverts et les ressources utilisées", "logs": "Les logs de tous les serveurs, en direct et consultables", "status": "Une page de statut que vos clients peuvent consulter" },
   "night": {
     "h": "Une panne à 03:12, réparée à 03:16",

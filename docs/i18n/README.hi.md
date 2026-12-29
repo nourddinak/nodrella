@@ -8,9 +8,9 @@
 
 Nodrella आपके सभी सर्वरों के ऐप पर एक ही डैशबोर्ड से नज़र रखता है, जिसे आप खुद होस्ट करते हैं। यह ऐप को अपने आप ढूँढता है, खराबी होने पर बताता है और फ़ोन से रीस्टार्ट करने देता है।
 
-[वेबसाइट](https://nodrella.bridgeapi.top/hi/) · [रिलीज़](https://github.com/nourddinak/nodrella/releases) · [दस्तावेज़](../install.md)
+[लाइव डेमो आज़माएँ](https://nodrella.bridgeapi.top/demo/) · [वेबसाइट](https://nodrella.bridgeapi.top/hi/) · [रिलीज़](https://github.com/nourddinak/nodrella/releases) · [दस्तावेज़](../install.md)
 
-![Nodrella का ओवरव्यू: पाँच सर्वर, उनके ऐप, खुली घटनाएँ और संसाधनों का उपयोग](../../site/img/overview.webp)
+[![Nodrella का ओवरव्यू: पाँच सर्वर, उनके ऐप, खुली घटनाएँ और संसाधनों का उपयोग](../../site/img/demo.gif)](https://nodrella.bridgeapi.top/demo/)
 
 ## एक सर्वर इंस्टॉल करें, हर VPS पर एक कमांड
 
@@ -116,6 +116,7 @@ Nodrella इसे इस्तेमाल करने वालों के 
 पूरा दस्तावेज़ अंग्रेज़ी में है।
 
 - [इंस्टॉल](../install.md)
+- [Docker से इंस्टॉल करें](../docker.md)
 - [दस्तावेज़](../operations.md)
 - [कमांड](../../COMMANDS.md)
 - [लाइसेंस](../../LICENSE)

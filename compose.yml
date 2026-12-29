@@ -1,0 +1,32 @@
+# Nodrella with HTTPS. Put your own domain in a file named .env next to this one:
+#   DOMAIN=ops.example.com
+# then run: docker compose up -d
+# Guide: https://github.com/nourddinak/nodrella/blob/main/docs/docker.md
+name: nodrella
+services:
+  nodrella:
+    image: ghcr.io/nourddinak/nodrella:latest
+    restart: unless-stopped
+    # Host network on purpose: the server listens on 127.0.0.1 only, and trusts the visitor's
+    # address (login lockout, audit log) only from a proxy on the same machine.
+    network_mode: host
+    environment:
+      OPS_PUBLIC_URL: https://${DOMAIN:?put DOMAIN=your-own-domain in the .env file}
+    volumes:
+      - data:/data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Already have a proxy on this machine? Start only the server with: docker compose up -d nodrella
+  # and point the proxy at 127.0.0.1:8090.
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    network_mode: host
+    command: ["caddy", "reverse-proxy", "--from", "${DOMAIN}", "--to", "127.0.0.1:8090", "--header-down", "Strict-Transport-Security: max-age=31536000"]
+    volumes:
+      - caddy:/data
+
+volumes:
+  data:
+  caddy:

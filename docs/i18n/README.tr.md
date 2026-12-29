@@ -8,9 +8,9 @@
 
 Nodrella, tüm sunucularınızdaki uygulamaları kendi barındırdığınız tek bir panelden izler. Onları bulur, biri bozulduğunda sizi uyarır ve telefonunuzdan yeniden başlatmanızı sağlar.
 
-[Web sitesi](https://nodrella.bridgeapi.top/tr/) · [Sürümler](https://github.com/nourddinak/nodrella/releases) · [Belgeler](../install.md)
+[Canlı demoyu deneyin](https://nodrella.bridgeapi.top/demo/) · [Web sitesi](https://nodrella.bridgeapi.top/tr/) · [Sürümler](https://github.com/nourddinak/nodrella/releases) · [Belgeler](../install.md)
 
-![Nodrella genel bakış: beş sunucu, uygulamaları, açık olaylar ve kaynak kullanımı](../../site/img/overview.webp)
+[![Nodrella genel bakış: beş sunucu, uygulamaları, açık olaylar ve kaynak kullanımı](../../site/img/demo.gif)](https://nodrella.bridgeapi.top/demo/)
 
 ## Kurulacak tek sunucu, VPS başına tek komut
 
@@ -116,6 +116,7 @@ Nodrella, onu kullananlarla büyür. Yardım etmek için kod yazmanız gerekmez.
 Belgelerin tamamı İngilizcedir.
 
 - [Kurulum](../install.md)
+- [Docker ile kurun](../docker.md)
 - [Belgeler](../operations.md)
 - [Komutlar](../../COMMANDS.md)
 - [Lisans](../../LICENSE)

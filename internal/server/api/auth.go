@@ -159,7 +159,7 @@ func (s *server) setup(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, auth.ErrSetupDone):
 		writeError(w, http.StatusConflict, "setup_done", "Setup is already complete. Sign in instead.")
 	case errors.Is(err, auth.ErrBadSetupCode):
-		writeError(w, http.StatusForbidden, "bad_setup_code", "Wrong setup code. Find it in the server log: journalctl -u ops-server | grep 'setup code'")
+		writeError(w, http.StatusForbidden, "bad_setup_code", "Wrong setup code. Find it in the server log: journalctl -u ops-server | grep 'setup code' (with Docker: docker compose logs nodrella)")
 	case err != nil:
 		fail(w, err)
 	default:

@@ -10,6 +10,7 @@ const REPO = "https://github.com/nourddinak/nodrella";
 const INSTALL = "curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com";
 const AGENT = "curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>";
 const HELP = ["/issues/new", "/tree/main/site/i18n", "/blob/main/CONTRIBUTING.md"].map((x) => REPO + x);
+const DOCKER = REPO + "/blob/main/docs/docker.md";
 const TIMES = ["03:12", "03:13", "03:14", "03:15", "03:16"];
 
 // English first, then the others by code.
@@ -21,6 +22,56 @@ const shape = (v) => (typeof v === "string" ? (v.trim() ? "s" : "EMPTY") : Array
 for (const l of langs) if (JSON.stringify(shape(texts[l])) !== JSON.stringify(shape(texts.en))) throw new Error(`site/i18n/${l}.json does not have the same texts as en.json`);
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// The guides (site/guides/*.md, English only) become pages at /guides/<name>/.
+// shortcut: knows only the Markdown they use (h2, lists, tables, code, links, bold), extend it when one needs more.
+const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+const row = (line, tag) => `<tr>${line.split("|").slice(1, -1).map((c, i) => (i ? `<${tag}>${inline(c.trim())}</${tag}>` : `<th>${inline(c.trim())}</th>`)).join("")}</tr>`;
+const markdown = (md) => md.trim().split(/(```[^]*?```)|\n{2,}/).filter((b) => b?.trim()).map((b) => {
+  const lines = b.trim().split("\n");
+  const list = lines[0].match(/^(-|\d+\.) /);
+  if (lines[0].startsWith("```")) return `<div class="cmd"><pre tabindex="0"><code>${esc(lines.slice(1, -1).join("\n")).replace(/ops\.example\.com/g, "<mark>$&</mark>")}</code></pre></div>`;
+  if (lines[0].startsWith("## ")) return `<h2>${inline(lines[0].slice(3))}</h2>`;
+  if (lines[0].startsWith("|")) return `<div class="table" tabindex="0"><table><thead>${row(lines[0], "th")}</thead><tbody>${lines.slice(2).map((x) => row(x, "td")).join("")}</tbody></table></div>`;
+  if (list) return `<${list[1] === "-" ? "ul" : "ol"}>${lines.map((x) => `<li>${inline(x.replace(/^(-|\d+\.) /, ""))}</li>`).join("")}</${list[1] === "-" ? "ul" : "ol"}>`;
+  return `<p>${inline(lines.join(" "))}</p>`;
+}).join("\n");
+const guides = fs.readdirSync(here("guides")).map((f) => {
+  const [, title, desc, body] = fs.readFileSync(here("guides", f), "utf8").replace(/\r/g, "").match(/^# (.+)\n\n> (.+)\n\n([^]+)$/);
+  return { title, desc, body, slug: f.replace(".md", ""), url: `${SITE}guides/${f.replace(".md", "")}/` };
+});
+const css = fs.readFileSync(here("style.css"), "utf8").replace(/\n+/g, "\n");
+const guide = (g) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(g.title)} | Nodrella</title>
+<meta name="description" content="${esc(g.desc)}">
+<meta name="theme-color" content="#c9f31d">
+<link rel="canonical" href="${g.url}">
+<link rel="icon" href="../../img/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nodrella">
+<meta property="og:title" content="${esc(g.title)}">
+<meta property="og:description" content="${esc(g.desc)}">
+<meta property="og:url" content="${g.url}">
+<meta property="og:image" content="${SITE}img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>${css}</style>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="../../">${logo}Nodrella</a><a href="../../demo/">${esc(texts.en.ui.demo)}</a></div></header>
+<main id="main" class="wrap"><article>
+<h1>${esc(g.title)}</h1>
+<p class="lead">${esc(g.desc)}</p>
+${markdown(g.body)}
+</article></main>
+<footer class="wrap"><ul>${guides.map((x) => `<li><a href="../${x.slug}/"${x === g ? ' aria-current="page"' : ""}>${esc(x.title)}</a></li>`).join("")}</ul></footer>
+</body>
+</html>
+`;
+
 const url = (l) => SITE + (l === "en" ? "" : l + "/");
 const dir = (l) => (l === "ar" ? "rtl" : "ltr");
 const logo = `<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="12" fill="#0c0c0c"/><path d="M27 18h-3.6l-2.7 8.1L15.3 9.9 12.6 18H9" fill="none" stroke="#c9f31d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -68,7 +119,7 @@ ${langs.map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).jo
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(t.shots.overview)}">
 <meta name="twitter:card" content="summary_large_image">
-<style>${fs.readFileSync(here("style.css"), "utf8").replace(/\n+/g, "\n")}</style>
+<style>${css}</style>
 <script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
@@ -77,6 +128,7 @@ ${langs.map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).jo
 <div class="wrap">
 <nav class="nav">
 <a class="brand" href="${up || "./"}${l === "en" ? "" : l + "/"}">${logo}Nodrella</a>
+<a class="wide" href="${up}demo/">${esc(t.ui.demo)}</a>
 <a class="wide" href="#install">${esc(t.ui.install)}</a>
 <a class="wide" href="${REPO}/tree/main/docs">${esc(t.ui.docs)}</a>
 <a href="${REPO}">GitHub</a>
@@ -86,7 +138,7 @@ ${langs.map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).jo
 <h1>${esc(t.h1)}</h1>
 <div class="row">
 <p class="sub">${esc(t.sub)}</p>
-<div>${install}<p class="note">${esc(t.note)} <a href="${REPO}">${esc(t.ui.github)}</a></p></div>
+<div>${install}<p class="note">${esc(t.note)} <a href="${REPO}">${esc(t.ui.github)}</a></p><p class="try"><a class="go" href="${up}demo/">${esc(t.ui.demo)}</a><a href="${DOCKER}">${esc(t.ui.docker)}</a></p></div>
 </div>
 </div>
 <picture>
@@ -137,11 +189,13 @@ ${langs.map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).jo
 <ul>
 <li><a href="${REPO}">${esc(t.ui.github)}</a></li>
 <li><a href="${REPO}/blob/main/docs/install.md">${esc(t.ui.docs)}</a></li>
+<li><a href="${DOCKER}">${esc(t.ui.docker)}</a></li>
 <li><a href="${REPO}/blob/main/COMMANDS.md">${esc(t.ui.commands)}</a></li>
 <li><a href="${REPO}/releases">${esc(t.ui.releases)}</a></li>
 <li><a href="${REPO}/issues">${esc(t.ui.problem)}</a></li>
 <li><a href="${REPO}/blob/main/LICENSE">${esc(t.ui.license)}</a></li>
 </ul>
+<ul lang="en" dir="ltr">${guides.map((g) => `<li><a href="${up}guides/${g.slug}/">${esc(g.title)}</a></li>`).join("")}</ul>
 <ul aria-label="${esc(t.ui.language)}">${links}</ul>
 </footer>
 <script>
@@ -174,9 +228,9 @@ function readme(l) {
 
 ${t.sub}
 
-[${t.readme.website}](${url(l)}) · [${t.ui.releases}](${REPO}/releases) · [${t.ui.docs}](../install.md)
+[${t.ui.demo}](${SITE}demo/) · [${t.readme.website}](${url(l)}) · [${t.ui.releases}](${REPO}/releases) · [${t.ui.docs}](../install.md)
 
-![${t.shots.overview}](../../site/img/overview.webp)
+[![${t.shots.overview}](../../site/img/demo.gif)](${SITE}demo/)
 
 ## ${t.how.h}
 
@@ -207,6 +261,7 @@ ${t.help.items.map((x, i) => `- [${x}](${HELP[i]})`).join("\n")}
 ${t.readme.english}
 
 - [${t.ui.install}](../install.md)
+- [${t.ui.docker}](../docker.md)
 - [${t.ui.docs}](../operations.md)
 - [${t.ui.commands}](../../COMMANDS.md)
 - [${t.ui.license}](../../LICENSE)
@@ -221,6 +276,7 @@ for (const l of langs) {
   write(path.join(dist, l === "en" ? "" : l, "index.html"), page(l));
   if (l !== "en") write(path.join(root, "docs/i18n", `README.${l}.md`), readme(l));
 }
+for (const g of guides) write(path.join(dist, "guides", g.slug, "index.html"), guide(g));
 fs.cpSync(here("img"), path.join(dist, "img"), { recursive: true });
 fs.copyFileSync(path.join(root, "web/public/icon-192.png"), path.join(dist, "img/icon.png"));
 fs.copyFileSync(path.join(root, "web/public/apple-touch-icon.png"), path.join(dist, "img/apple-touch-icon.png"));
@@ -228,6 +284,7 @@ const alternates = [...langs.map((x) => [x, url(x)]), ["x-default", url("en")]].
 write(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${langs.map((l) => `<url><loc>${url(l)}</loc>${alternates}</url>`).join("\n")}
+${guides.map((g) => `<url><loc>${g.url}</loc></url>`).join("\n")}
 </urlset>
 `);
 // Proves to Google Search Console who owns the site; removing it loses access there.
