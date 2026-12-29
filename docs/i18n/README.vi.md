@@ -8,7 +8,7 @@
 
 Nodrella theo dõi ứng dụng trên tất cả máy chủ từ một bảng điều khiển do bạn tự vận hành. Nó tự tìm ứng dụng, báo cho bạn khi có lỗi và cho phép khởi động lại ngay từ điện thoại.
 
-[Trang web](https://nourddinak.github.io/nodrella/vi/) · [Bản phát hành](https://github.com/nourddinak/nodrella/releases) · [Tài liệu](../install.md)
+[Trang web](https://nodrella.bridgeapi.top/vi/) · [Bản phát hành](https://github.com/nourddinak/nodrella/releases) · [Tài liệu](../install.md)
 
 ![Tổng quan Nodrella: năm máy chủ, các ứng dụng, sự cố đang mở và mức dùng tài nguyên](../../site/img/overview.webp)
 

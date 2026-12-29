@@ -8,7 +8,7 @@
 
 Nodrella vigila las aplicaciones de todos tus servidores desde un panel que alojas tú. Las encuentra, te avisa cuando una falla y te deja reiniciarla desde el móvil.
 
-[Sitio web](https://nourddinak.github.io/nodrella/es/) · [Versiones](https://github.com/nourddinak/nodrella/releases) · [Documentación](../install.md)
+[Sitio web](https://nodrella.bridgeapi.top/es/) · [Versiones](https://github.com/nourddinak/nodrella/releases) · [Documentación](../install.md)
 
 ![Resumen de Nodrella: cinco servidores, sus aplicaciones, los incidentes abiertos y el uso de recursos](../../site/img/overview.webp)
 

@@ -8,7 +8,7 @@
 
 Nodrella tiene d’occhio le app su tutti i tuoi server da una dashboard che ospiti tu. Le trova, ti avvisa quando una si blocca e ti permette di riavviarla dal telefono.
 
-[Sito web](https://nourddinak.github.io/nodrella/it/) · [Versioni](https://github.com/nourddinak/nodrella/releases) · [Documentazione](../install.md)
+[Sito web](https://nodrella.bridgeapi.top/it/) · [Versioni](https://github.com/nourddinak/nodrella/releases) · [Documentazione](../install.md)
 
 ![Panoramica di Nodrella: cinque server, le loro app, gli incidenti aperti e l’uso delle risorse](../../site/img/overview.webp)
 

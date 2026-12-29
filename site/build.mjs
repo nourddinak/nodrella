@@ -5,7 +5,7 @@ import path from "node:path";
 
 const root = path.join(import.meta.dirname, "..");
 const here = (...p) => path.join(import.meta.dirname, ...p);
-const SITE = (process.env.SITE_URL || "https://nourddinak.github.io/nodrella/").replace(/\/*$/, "/");
+const SITE = (process.env.SITE_URL || "https://nodrella.bridgeapi.top/").replace(/\/*$/, "/");
 const REPO = "https://github.com/nourddinak/nodrella";
 const INSTALL = "curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com";
 const AGENT = "curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>";

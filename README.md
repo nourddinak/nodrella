@@ -34,7 +34,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nourddinak.github.io/nodrella/">Website</a> ·
+  <a href="https://nodrella.bridgeapi.top/">Website</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="docs/install.md">Install guide</a> ·
   <a href="docs/operations.md">Operations</a> ·

@@ -8,7 +8,7 @@
 
 Nodrellaは、すべてのサーバーのアプリを、自分でホストする1つのダッシュボードから見守ります。アプリを自動で見つけ、壊れたら知らせ、スマートフォンから再起動できます。
 
-[ウェブサイト](https://nourddinak.github.io/nodrella/ja/) · [リリース](https://github.com/nourddinak/nodrella/releases) · [ドキュメント](../install.md)
+[ウェブサイト](https://nodrella.bridgeapi.top/ja/) · [リリース](https://github.com/nourddinak/nodrella/releases) · [ドキュメント](../install.md)
 
 ![Nodrellaの概要画面：5台のサーバー、アプリ、対応中のインシデント、リソース使用状況](../../site/img/overview.webp)
 

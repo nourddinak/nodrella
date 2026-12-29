@@ -8,7 +8,7 @@
 
 Nodrella 用一个由你自己托管的面板，监控所有服务器上的应用。它会自动发现应用，在出故障时通知你，并让你用手机就能重启。
 
-[网站](https://nourddinak.github.io/nodrella/zh-CN/) · [版本发布](https://github.com/nourddinak/nodrella/releases) · [文档](../install.md)
+[网站](https://nodrella.bridgeapi.top/zh-CN/) · [版本发布](https://github.com/nourddinak/nodrella/releases) · [文档](../install.md)
 
 ![Nodrella 总览：五台服务器及其应用、未解决的事件和资源占用](../../site/img/overview.webp)
 

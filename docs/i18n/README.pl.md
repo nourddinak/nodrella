@@ -8,7 +8,7 @@
 
 Nodrella pilnuje aplikacji na wszystkich Twoich serwerach z jednego panelu, który hostujesz samodzielnie. Znajduje je, ostrzega o awarii i pozwala zrestartować aplikację z telefonu.
 
-[Strona](https://nourddinak.github.io/nodrella/pl/) · [Wydania](https://github.com/nourddinak/nodrella/releases) · [Dokumentacja](../install.md)
+[Strona](https://nodrella.bridgeapi.top/pl/) · [Wydania](https://github.com/nourddinak/nodrella/releases) · [Dokumentacja](../install.md)
 
 ![Przegląd Nodrella: pięć serwerów, ich aplikacje, otwarte incydenty i zużycie zasobów](../../site/img/overview.webp)
 

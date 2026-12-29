@@ -8,7 +8,7 @@
 
 Nodrella, tüm sunucularınızdaki uygulamaları kendi barındırdığınız tek bir panelden izler. Onları bulur, biri bozulduğunda sizi uyarır ve telefonunuzdan yeniden başlatmanızı sağlar.
 
-[Web sitesi](https://nourddinak.github.io/nodrella/tr/) · [Sürümler](https://github.com/nourddinak/nodrella/releases) · [Belgeler](../install.md)
+[Web sitesi](https://nodrella.bridgeapi.top/tr/) · [Sürümler](https://github.com/nourddinak/nodrella/releases) · [Belgeler](../install.md)
 
 ![Nodrella genel bakış: beş sunucu, uygulamaları, açık olaylar ve kaynak kullanımı](../../site/img/overview.webp)
 

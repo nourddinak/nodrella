@@ -8,7 +8,7 @@
 
 Nodrella memantau aplikasi di semua server Anda dari satu dasbor yang Anda hosting sendiri. Ia menemukan aplikasi, memberi tahu saat ada yang rusak, dan memungkinkan Anda memulai ulang dari ponsel.
 
-[Situs web](https://nourddinak.github.io/nodrella/id/) · [Rilis](https://github.com/nourddinak/nodrella/releases) · [Dokumentasi](../install.md)
+[Situs web](https://nodrella.bridgeapi.top/id/) · [Rilis](https://github.com/nourddinak/nodrella/releases) · [Dokumentasi](../install.md)
 
 ![Ringkasan Nodrella: lima server, aplikasinya, insiden terbuka, dan pemakaian sumber daya](../../site/img/overview.webp)
 

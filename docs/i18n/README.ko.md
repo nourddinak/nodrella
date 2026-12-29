@@ -8,7 +8,7 @@
 
 Nodrella는 모든 서버의 앱을 직접 호스팅하는 대시보드 하나에서 지켜봅니다. 앱을 자동으로 찾고, 문제가 생기면 알려 주며, 휴대폰에서 바로 재시작할 수 있습니다.
 
-[웹사이트](https://nourddinak.github.io/nodrella/ko/) · [릴리스](https://github.com/nourddinak/nodrella/releases) · [문서](../install.md)
+[웹사이트](https://nodrella.bridgeapi.top/ko/) · [릴리스](https://github.com/nourddinak/nodrella/releases) · [문서](../install.md)
 
 ![Nodrella 개요: 서버 5대와 앱, 진행 중인 인시던트, 리소스 사용량](../../site/img/overview.webp)
 

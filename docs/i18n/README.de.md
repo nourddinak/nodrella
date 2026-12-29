@@ -8,7 +8,7 @@
 
 Nodrella überwacht die Apps auf all deinen Servern in einem Dashboard, das du selbst hostest. Es findet sie, meldet sich, wenn eine ausfällt, und du startest sie vom Handy aus neu.
 
-[Website](https://nourddinak.github.io/nodrella/de/) · [Versionen](https://github.com/nourddinak/nodrella/releases) · [Dokumentation](../install.md)
+[Website](https://nodrella.bridgeapi.top/de/) · [Versionen](https://github.com/nourddinak/nodrella/releases) · [Dokumentation](../install.md)
 
 ![Nodrella-Übersicht: fünf Server, ihre Apps, offene Vorfälle und Auslastung](../../site/img/overview.webp)
 

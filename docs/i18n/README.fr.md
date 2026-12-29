@@ -8,7 +8,7 @@
 
 Nodrella surveille les applications de tous vos serveurs depuis un tableau de bord que vous hébergez vous-même. Il les détecte, vous alerte quand l’une tombe et vous permet de la redémarrer depuis votre téléphone.
 
-[Site web](https://nourddinak.github.io/nodrella/fr/) · [Versions](https://github.com/nourddinak/nodrella/releases) · [Documentation](../install.md)
+[Site web](https://nodrella.bridgeapi.top/fr/) · [Versions](https://github.com/nourddinak/nodrella/releases) · [Documentation](../install.md)
 
 ![Vue d’ensemble de Nodrella : cinq serveurs, leurs applications, les incidents ouverts et les ressources utilisées](../../site/img/overview.webp)
 

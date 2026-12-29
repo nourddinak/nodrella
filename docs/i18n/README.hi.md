@@ -8,7 +8,7 @@
 
 Nodrella आपके सभी सर्वरों के ऐप पर एक ही डैशबोर्ड से नज़र रखता है, जिसे आप खुद होस्ट करते हैं। यह ऐप को अपने आप ढूँढता है, खराबी होने पर बताता है और फ़ोन से रीस्टार्ट करने देता है।
 
-[वेबसाइट](https://nourddinak.github.io/nodrella/hi/) · [रिलीज़](https://github.com/nourddinak/nodrella/releases) · [दस्तावेज़](../install.md)
+[वेबसाइट](https://nodrella.bridgeapi.top/hi/) · [रिलीज़](https://github.com/nourddinak/nodrella/releases) · [दस्तावेज़](../install.md)
 
 ![Nodrella का ओवरव्यू: पाँच सर्वर, उनके ऐप, खुली घटनाएँ और संसाधनों का उपयोग](../../site/img/overview.webp)
 

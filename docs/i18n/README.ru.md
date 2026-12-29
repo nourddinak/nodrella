@@ -8,7 +8,7 @@
 
 Nodrella следит за приложениями на всех ваших серверах из одной панели, которую вы размещаете у себя. Она сама их находит, сообщает о сбое и позволяет перезапустить приложение с телефона.
 
-[Сайт](https://nourddinak.github.io/nodrella/ru/) · [Релизы](https://github.com/nourddinak/nodrella/releases) · [Документация](../install.md)
+[Сайт](https://nodrella.bridgeapi.top/ru/) · [Релизы](https://github.com/nourddinak/nodrella/releases) · [Документация](../install.md)
 
 ![Обзор Nodrella: пять серверов, их приложения, открытые инциденты и нагрузка](../../site/img/overview.webp)
 

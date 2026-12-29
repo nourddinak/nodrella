@@ -10,7 +10,7 @@
 
 يراقب Nodrella التطبيقات على جميع خوادمك من لوحة واحدة تستضيفها بنفسك. يكتشفها تلقائيًا، وينبّهك عند تعطل أحدها، ويتيح لك إعادة تشغيله من هاتفك.
 
-[الموقع](https://nourddinak.github.io/nodrella/ar/) · [الإصدارات](https://github.com/nourddinak/nodrella/releases) · [التوثيق](../install.md)
+[الموقع](https://nodrella.bridgeapi.top/ar/) · [الإصدارات](https://github.com/nourddinak/nodrella/releases) · [التوثيق](../install.md)
 
 ![نظرة عامة في Nodrella: خمسة خوادم وتطبيقاتها والحوادث المفتوحة واستهلاك الموارد](../../site/img/overview.webp)
 
