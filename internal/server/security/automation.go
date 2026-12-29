@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // Automated logins (CI deploys) are told apart from people: GitHub Actions runners by
@@ -60,7 +60,7 @@ func fetchActions(ctx context.Context) ([]netip.Prefix, error) {
 	defer cancel()
 	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, GitHubMeta, nil)
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "Fleetwatch")
+	req.Header.Set("User-Agent", "Nodrella")
 	res, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return nil, err

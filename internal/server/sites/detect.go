@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"fleetwatch/internal/server/github"
+	"nodrella/internal/server/github"
 )
 
 // Plan is how a repository becomes a site: published as is, built on GitHub Actions,
@@ -27,7 +27,7 @@ type Plan struct {
 	BasePath  string `json:"basePath,omitempty"` // build: served under this path (<dashboard>/sites/<name>/)
 	// docker: the compose file ("" = the Dockerfile), the port web traffic goes to (the
 	// app's port in the container; with compose, the host port it publishes), and the
-	// host port Fleetwatch picked for a Dockerfile app (127.0.0.1 only).
+	// host port Nodrella picked for a Dockerfile app (127.0.0.1 only).
 	Compose  string `json:"compose,omitempty"`
 	Port     int    `json:"port,omitempty"`
 	HostPort int    `json:"hostPort,omitempty"`
@@ -200,7 +200,7 @@ func (s *Service) hasIndex(ctx context.Context, repo, dir, branch string) bool {
 }
 
 // workflowFile is where the build workflow lives in the repository.
-const workflowFile = "fleetwatch.yml"
+const workflowFile = "fleetwatch.yml" // the old name, kept: it is how existing ones are found again
 
 // dockerWorkflowFile isolates each app's build and deploy status within a repository.
 func dockerWorkflowFile(name string) string { return "fleetwatch-docker-" + name + ".yml" }
@@ -226,10 +226,10 @@ func workflow(p Plan, branch string) string {
 	if strings.HasPrefix(p.Install, "pnpm") || strings.HasPrefix(p.Install, "yarn") {
 		corepack = "      - run: corepack enable\n"
 	}
-	return `# Added by Fleetwatch: builds this site on every push to ` + branch + ` and publishes the
+	return `# Added by Nodrella: builds this site on every push to ` + branch + ` and publishes the
 # result to the ` + BuildBranch + ` branch, which your server deploys from. Delete this file
-# (and the site in Fleetwatch) to stop.
-name: Fleetwatch build
+# (and the site in Nodrella) to stop.
+name: Nodrella build
 on:
   push:
     branches: [` + yamlQuote(branch) + `]
@@ -255,12 +255,12 @@ jobs:
 ` + baseEnv(p) + `      - name: Publish to ` + BuildBranch + `
         run: |
           out=` + shellQuote(p.Output) + `
-          test -f "$out/index.html" || { echo "::error::no index.html in $out: check the output folder in Fleetwatch"; exit 1; }
+          test -f "$out/index.html" || { echo "::error::no index.html in $out: check the output folder in Nodrella"; exit 1; }
           if [ -f Caddyfile ]; then cp Caddyfile "$out/.fleetwatch.Caddyfile"; fi
           cd "$out"
           git init -q -b ` + BuildBranch + `
-          git config user.name "Fleetwatch"
-          git config user.email "fleetwatch@users.noreply.github.com"
+          git config user.name "Nodrella"
+          git config user.email "nodrella@users.noreply.github.com"
           git add -A
           git commit -qm "Build of ${GITHUB_SHA}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ` + BuildBranch + `
@@ -286,28 +286,28 @@ func dockerWorkflow(p Plan, branch, name string) string {
         run: |
           set -euo pipefail
           IMAGE_BASE="$(printf '%s' "$IMAGE_BASE" | tr '[:upper:]' '[:lower:]')"
-          docker compose -f "$COMPOSE_FILE" config --format json > /tmp/fleetwatch-compose.json
+          docker compose -f "$COMPOSE_FILE" config --format json > /tmp/nodrella-compose.json
           python3 - <<'PY'
           import json, os
           import subprocess
 
-          with open("/tmp/fleetwatch-compose.json", encoding="utf-8") as f:
+          with open("/tmp/nodrella-compose.json", encoding="utf-8") as f:
               config = json.load(f)
           images = {}
           for name, service in config.get("services", {}).items():
               if service.get("build") is not None:
                   images[name] = f'{os.environ["IMAGE_BASE"]}:{os.environ["GITHUB_SHA"]}-{name}'
           if images:
-              with open("/tmp/fleetwatch-images.json", "w", encoding="utf-8") as f:
+              with open("/tmp/nodrella-images.json", "w", encoding="utf-8") as f:
                   json.dump({"services": {name: {"image": image, "build": {"platforms": ["linux/amd64", "linux/arm64"], "labels": {"org.opencontainers.image.source": "https://github.com/" + os.environ["GITHUB_REPOSITORY"]}}} for name, image in images.items()}}, f)
-              subprocess.run(["docker", "compose", "-f", os.environ["COMPOSE_FILE"], "-f", "/tmp/fleetwatch-images.json", "build", "--push", *images.keys()], check=True)
+              subprocess.run(["docker", "compose", "-f", os.environ["COMPOSE_FILE"], "-f", "/tmp/nodrella-images.json", "build", "--push", *images.keys()], check=True)
           PY
 `
 	}
-	return `# Added by Fleetwatch: builds Docker images on every push to ` + branch + `
+	return `# Added by Nodrella: builds Docker images on every push to ` + branch + `
 # and publishes commit-tagged images to GHCR. Delete this file (and the app in
-# Fleetwatch) to stop.
-name: Fleetwatch Docker build
+# Nodrella) to stop.
+name: Nodrella Docker build
 on:
   push:
     branches: [` + yamlQuote(branch) + `]

@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"strings"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/incidents"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/incidents"
 )
 
 // The client portal: what a client member may see of their own things, and nothing

@@ -3,7 +3,7 @@ package oncall
 import (
 	"time"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 // Cover requests: someone asks the team to cover their on-call for a while ("can

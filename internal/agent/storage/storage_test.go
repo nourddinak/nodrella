@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func TestMeasure(t *testing.T) {

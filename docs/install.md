@@ -13,7 +13,7 @@ The server and the agents run on Ubuntu 22.04+ or Debian 12+ with systemd, on am
 ### Quick install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
+curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
 Change `ops.example.com` to your own domain first: the installer stops if you leave the example in.
@@ -25,7 +25,7 @@ The installer:
 3. creates the `ops` system user, `/var/lib/ops-server` and `/etc/ops-server.env`;
 4. sets up the systemd unit shown below, plus `ops-server-update.path` and `ops-server-update.service` for one-click updates from the dashboard;
 5. installs Caddy from its official apt repository if it is missing;
-6. writes the Fleetwatch site to its own file, `/etc/caddy/fleetwatch.caddy` (from [`deploy/fleetwatch.caddy`](../deploy/fleetwatch.caddy)), and adds a single `import /etc/caddy/fleetwatch.caddy` line to `/etc/caddy/Caddyfile`. Your other sites in the Caddyfile are left alone. If the Caddyfile only holds Caddy's placeholder site, the placeholder is replaced.
+6. writes the Nodrella site to its own file, `/etc/caddy/nodrella.caddy` (from [`deploy/nodrella.caddy`](../deploy/nodrella.caddy)), and adds a single `import /etc/caddy/nodrella.caddy` line to `/etc/caddy/Caddyfile`. Your other sites in the Caddyfile are left alone. If the Caddyfile only holds Caddy's placeholder site, the placeholder is replaced.
 
 At the end it prints a one-time **setup code**. Open your domain, enter the code, and create the admin account in the setup wizard. If the code was not printed, find it with `journalctl -u ops-server | grep 'setup code'`. The code is printed again on every restart until the admin exists.
 
@@ -34,7 +34,7 @@ At the end it prints a one-time **setup code**. Open your domain, enter the code
 | `--domain NAME` | Public domain for HTTPS through Caddy. |
 | `--no-caddy` | Skip Caddy and use your own reverse proxy. It must run on the same host (see below). |
 | `--version vX.Y.Z` | Install a specific release instead of the latest. |
-| `--uninstall` | Stop and remove the server, `/etc/caddy/fleetwatch.caddy` and its import line. The database and `/etc/ops-server.env` are kept. |
+| `--uninstall` | Stop and remove the server, `/etc/caddy/nodrella.caddy` and its import line. The database and `/etc/ops-server.env` are kept. |
 | `--uninstall --purge` | Also delete the database, secret key, config and the `ops` user. |
 
 To upgrade, re-run the install command. Data and settings are kept.
@@ -49,7 +49,7 @@ sudo useradd --system --home /var/lib/ops-server --shell /usr/sbin/nologin ops
 sudo install -d -o ops -g ops -m 0700 /var/lib/ops-server
 ```
 
-Write `/etc/ops-server.env` (owner `root`, group `ops`, mode 0640, so `fleetwatch` commands can run as the `ops` user):
+Write `/etc/ops-server.env` (owner `root`, group `ops`, mode 0640, so `nodrella` commands can run as the `ops` user):
 
 ```bash
 OPS_DATA_DIR=/var/lib/ops-server
@@ -61,7 +61,7 @@ Create `/etc/systemd/system/ops-server.service`:
 
 ```ini
 [Unit]
-Description=Fleetwatch central server
+Description=Nodrella central server
 After=network-online.target
 Wants=network-online.target
 
@@ -97,7 +97,7 @@ For automated deployments, you can create the admin from the environment instead
 1. Run `ops-server hash-password`. It asks for the password twice and prints an argon2id hash.
 2. Add `ADMIN_USERNAME=admin` and `ADMIN_PASSWORD_HASH='<hash>'` to the env file. Use single quotes, because the hash contains `$`.
 
-These two variables are read on first start only. To change the password later, use the dashboard (Settings → Account) or `sudo fleetwatch reset-password` (see [Operations](operations.md#locked-out)).
+These two variables are read on first start only. To change the password later, use the dashboard (Settings → Account) or `sudo nodrella reset-password` (see [Operations](operations.md#locked-out)).
 
 ### Environment variables
 
@@ -107,7 +107,7 @@ These two variables are read on first start only. To change the password later, 
 | `OPS_DATA_DIR` | `./data` | Holds `ops.db` (SQLite, WAL mode) and `secret.key`. |
 | `OPS_SECRET_KEY` | — | Optional 32-byte key, base64 (`openssl rand -base64 32`). It encrypts the TOTP secret and notification secrets. If it is not set, the server generates `OPS_DATA_DIR/secret.key` (mode 0600) on first start. |
 | `OPS_PUBLIC_URL` | taken from the request | The URL that agents and notification links use. Set it. |
-| `OPS_UPDATE_SOURCE` | `https://github.com/nourddinak/fleetwatch/releases` | Where one-click updates come from. Point it at your fork's releases, or set it to `off` to disable update checks. |
+| `OPS_UPDATE_SOURCE` | `https://github.com/nourddinak/nodrella/releases` | Where one-click updates come from. Point it at your fork's releases, or set it to `off` to disable update checks. |
 | `ADMIN_USERNAME` | — | Optional. Admin username, read on first start only. Without it, the setup wizard creates the admin. |
 | `ADMIN_PASSWORD_HASH` | — | Optional. Output of `ops-server hash-password`, read on first start only. |
 
@@ -115,10 +115,10 @@ These two variables are read on first start only. To change the password later, 
 
 ## 2. Caddy
 
-The installer handles this. To do it by hand, write the site file, which is the same file as [`deploy/fleetwatch.caddy`](../deploy/fleetwatch.caddy) in this repo:
+The installer handles this. To do it by hand, write the site file, which is the same file as [`deploy/nodrella.caddy`](../deploy/nodrella.caddy) in this repo:
 
 ```bash
-sudo sh -c 'ops-server caddy-config ops.example.com > /etc/caddy/fleetwatch.caddy'
+sudo sh -c 'ops-server caddy-config ops.example.com > /etc/caddy/nodrella.caddy'
 ```
 
 That writes:
@@ -134,7 +134,7 @@ ops.example.com {
 Add one line to `/etc/caddy/Caddyfile`:
 
 ```caddyfile
-import /etc/caddy/fleetwatch.caddy
+import /etc/caddy/nodrella.caddy
 ```
 
 Then reload Caddy with `sudo systemctl reload caddy`.

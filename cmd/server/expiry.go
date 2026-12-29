@@ -8,11 +8,11 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/domains"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/oncall"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/whatsapp"
+	"nodrella/internal/server/domains"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/oncall"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/whatsapp"
 )
 
 // SSL certificates and domain registrations about to expire: a WhatsApp message to

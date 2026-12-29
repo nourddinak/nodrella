@@ -22,11 +22,11 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/agent/health"
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/agent/health"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/valid"
 )
 
 const (

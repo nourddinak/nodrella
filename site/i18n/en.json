@@ -1,12 +1,12 @@
 {
   "name": "English",
-  "title": "Fleetwatch: self-hosted server monitoring for your VPSs",
+  "title": "Nodrella: self-hosted server monitoring for your VPSs",
   "desc": "Monitor every VPS, app, log and website from one dashboard you host yourself. Alerts, on-call, status pages and one-click restarts. Free to use.",
   "h1": "Know it’s down before your customers do",
-  "sub": "Fleetwatch watches the apps on all your servers from one dashboard you host yourself. It finds them, alerts you when one breaks, and lets you restart it from your phone.",
+  "sub": "Nodrella watches the apps on all your servers from one dashboard you host yourself. It finds them, alerts you when one breaks, and lets you restart it from your phone.",
   "note": "Free to use at home and at work. Runs on Ubuntu and Debian.",
   "ui": { "copy": "Copy", "copied": "Copied", "github": "View on GitHub", "install": "Install", "docs": "Documentation", "commands": "Commands", "releases": "Releases", "problem": "Report a problem", "license": "License", "language": "Language", "skip": "Skip to content" },
-  "shots": { "overview": "Fleetwatch overview: five servers, their apps, open incidents and resource use", "logs": "Logs from every server, live and searchable", "status": "A status page your customers can check" },
+  "shots": { "overview": "Nodrella overview: five servers, their apps, open incidents and resource use", "logs": "Logs from every server, live and searchable", "status": "A status page your customers can check" },
   "night": {
     "h": "A crash at 03:12, fixed by 03:16",
     "p": "An example of what happens when an app breaks at night.",
@@ -43,16 +43,16 @@
   "faq": {
     "h": "Questions",
     "items": [
-      ["Is Fleetwatch free?", "Yes. You can use it for free, at home and at work, on as many servers as you like. You may not sell or share copies of it."],
+      ["Is Nodrella free?", "Yes. You can use it for free, at home and at work, on as many servers as you like. You may not sell or share copies of it."],
       ["Is it open source?", "It is source-available. You can read the code, change it for your own use and send improvements on GitHub, but the license does not allow publishing your own version."],
       ["What do I need to run it?", "A small VPS with Ubuntu 22.04 or Debian 12 or newer, and a domain name. The servers you monitor need the same systems, on Intel, AMD or ARM."],
       ["Which apps can it monitor?", "Anything that runs with PM2, systemd or Docker, static sites served by Caddy, and any website address. The programming language does not matter."],
-      ["What if the Fleetwatch server goes down?", "Your apps keep running, and the agents hold on to recent logs until it is back. You get no alerts in the meantime, so put it on a different VPS from your apps."],
+      ["What if the Nodrella server goes down?", "Your apps keep running, and the agents hold on to recent logs until it is back. You get no alerts in the meantime, so put it on a different VPS from your apps."],
       ["How do I update or remove it?", "Updates take one click in the dashboard. Removing it takes one command, and your apps are not touched."]
     ]
   },
   "change": "Change ops.example.com to your own domain before you run it.",
-  "help": { "h": "Help make it better", "p": "Fleetwatch grows with the people who use it. You do not need to write code to help.", "items": ["Report a problem or suggest an idea", "Fix or add a translation", "Send a code change"] },
+  "help": { "h": "Help make it better", "p": "Nodrella grows with the people who use it. You do not need to write code to help.", "items": ["Report a problem or suggest an idea", "Fix or add a translation", "Send a code change"] },
   "end": "Install it with one command",
   "readme": { "english": "The full documentation is in English.", "website": "Website" }
 }

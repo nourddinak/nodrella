@@ -12,7 +12,7 @@ import (
 
 	"golang.org/x/crypto/nacl/box"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 // What deploys need from a repository, as the app (installation tokens).
@@ -285,4 +285,4 @@ func missing(perms map[string]string) []string {
 }
 
 // BuildBranchName is the branch build workflows publish to (see internal/server/sites).
-const BuildBranchName = "fleetwatch-build"
+const BuildBranchName = "fleetwatch-build" // the old name, kept: it is how existing ones are found again

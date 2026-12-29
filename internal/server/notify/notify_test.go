@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/secret"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/secret"
 )
 
 type got struct {
@@ -199,7 +199,7 @@ func TestWebhook(t *testing.T) {
 	got := make(chan req, 4)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		b, _ := io.ReadAll(r.Body)
-		got <- req{r.Header.Get("X-Fleetwatch-Event"), r.Header.Get("X-Fleetwatch-Signature"), r.Header.Get("User-Agent"), b}
+		got <- req{r.Header.Get("X-Nodrella-Event"), r.Header.Get("X-Nodrella-Signature"), r.Header.Get("User-Agent"), b}
 	}))
 	defer srv.Close()
 
@@ -213,7 +213,7 @@ func TestWebhook(t *testing.T) {
 	if err := json.Unmarshal(r.body, &p); err != nil {
 		t.Fatal(err)
 	}
-	if p.Event != "incident.opened" || p.Type != "app_offline" || p.AppName != "API" || p.ServerName != "VPS-1" || p.Severity != "critical" || p.Title != "API is offline" || p.TS == 0 || r.event != "incident.opened" || r.ua != "Fleetwatch" {
+	if p.Event != "incident.opened" || p.Type != "app_offline" || p.AppName != "API" || p.ServerName != "VPS-1" || p.Severity != "critical" || p.Title != "API is offline" || p.TS == 0 || r.event != "incident.opened" || r.ua != "Nodrella" {
 		t.Fatalf("payload: %+v headers %+v", p, r)
 	}
 	mac := hmac.New(sha256.New, []byte("s3cret"))

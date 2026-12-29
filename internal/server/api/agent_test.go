@@ -12,7 +12,7 @@ import (
 
 	"github.com/coder/websocket"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func waitFor(t *testing.T, what string, cond func() bool) {

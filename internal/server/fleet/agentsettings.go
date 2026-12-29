@@ -3,7 +3,7 @@ package fleet
 import (
 	"database/sql"
 
-	"fleetwatch/internal/server/settings"
+	"nodrella/internal/server/settings"
 )
 
 // AgentSettings is the "agents" settings section.

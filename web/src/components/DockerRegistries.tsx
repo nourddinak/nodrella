@@ -77,7 +77,7 @@ export function DockerRegistries() {
           ))}
         </ul>
       )}
-      <ConfirmDialog open={!!del} danger title={`Delete the ${del?.host} login?`} confirmLabel="Delete" message="Servers can no longer pull private images from there through Fleetwatch (a docker login made on a server itself still works)."
+      <ConfirmDialog open={!!del} danger title={`Delete the ${del?.host} login?`} confirmLabel="Delete" message="Servers can no longer pull private images from there through Nodrella (a docker login made on a server itself still works)."
         onCancel={() => setDel(null)} onConfirm={async () => {
           const r = del!;
           setDel(null);

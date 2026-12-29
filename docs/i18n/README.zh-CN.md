@@ -2,22 +2,22 @@
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <b>简体中文</b></p>
 
-# Fleetwatch
+# Nodrella
 
 **比客户更早知道服务宕机**
 
-Fleetwatch 用一个由你自己托管的面板，监控所有服务器上的应用。它会自动发现应用，在出故障时通知你，并让你用手机就能重启。
+Nodrella 用一个由你自己托管的面板，监控所有服务器上的应用。它会自动发现应用，在出故障时通知你，并让你用手机就能重启。
 
-[网站](https://nourddinak.github.io/fleetwatch/zh-CN/) · [版本发布](https://github.com/nourddinak/fleetwatch/releases) · [文档](../install.md)
+[网站](https://nourddinak.github.io/nodrella/zh-CN/) · [版本发布](https://github.com/nourddinak/nodrella/releases) · [文档](../install.md)
 
-![Fleetwatch 总览：五台服务器及其应用、未解决的事件和资源占用](../../site/img/overview.webp)
+![Nodrella 总览：五台服务器及其应用、未解决的事件和资源占用](../../site/img/overview.webp)
 
 ## 安装一台服务器，每台 VPS 一条命令
 
 **1. 安装中心服务器.** 把域名指向一台小型 VPS，然后运行这条命令。它会配置好面板、HTTPS 和每日备份。
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
+curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
 > **运行前，请把 ops.example.com 换成你自己的域名。**
@@ -79,7 +79,7 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 ## 常见问题
 
-**Fleetwatch 免费吗？**
+**Nodrella 免费吗？**
 
 免费。无论在家还是在工作中，都可以在任意数量的服务器上免费使用。但不得出售或分享其副本。
 
@@ -95,7 +95,7 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 任何用 PM2、systemd 或 Docker 运行的程序、由 Caddy 提供的静态网站，以及任意网址。与编程语言无关。
 
-**如果 Fleetwatch 服务器自己宕机了呢？**
+**如果 Nodrella 服务器自己宕机了呢？**
 
 你的应用会继续运行，代理会保留近期日志直到它恢复。期间你收不到告警，所以请把它放在与应用不同的 VPS 上。
 
@@ -105,11 +105,11 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 ## 一起把它做得更好
 
-Fleetwatch 因使用者而不断进步。不会写代码也能帮忙。
+Nodrella 因使用者而不断进步。不会写代码也能帮忙。
 
-- [反馈问题或提出想法](https://github.com/nourddinak/fleetwatch/issues/new)
-- [修正或添加翻译](https://github.com/nourddinak/fleetwatch/tree/main/site/i18n)
-- [提交代码改动](https://github.com/nourddinak/fleetwatch/blob/main/CONTRIBUTING.md)
+- [反馈问题或提出想法](https://github.com/nourddinak/nodrella/issues/new)
+- [修正或添加翻译](https://github.com/nourddinak/nodrella/tree/main/site/i18n)
+- [提交代码改动](https://github.com/nourddinak/nodrella/blob/main/CONTRIBUTING.md)
 
 ## 文档
 

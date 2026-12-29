@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 // Personal channels: a team member's own Telegram, Discord, webhook or email for their
@@ -130,7 +130,7 @@ func (s *Service) TestPersonal(ctx context.Context, person, provider string) err
 	}
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()
-	return s.sendPersonal(ctx, provider, cfg, Message{Title: "Fleetwatch test", Body: "Your own " + provider + " alerts work.", Severity: "info", Details: Details{Event: "test"}})
+	return s.sendPersonal(ctx, provider, cfg, Message{Title: "Nodrella test", Body: "Your own " + provider + " alerts work.", Severity: "info", Details: Details{Event: "test"}})
 }
 
 // Personal sends an alert to everyone's own channels that Allows lets it reach.

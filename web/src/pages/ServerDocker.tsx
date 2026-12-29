@@ -134,7 +134,7 @@ export function ServerDocker({ serverId }: { serverId?: string } = {}) {
   if (engine) return <LoadingState label={`${VERB[engine.action]} on ${getServer(id)?.name ?? "the server"}: this takes a few minutes…`} />;
   if (!rep.available) {
     return (
-      <EmptyState icon={<Container size={20} />} title="Docker is not installed" desc={`No docker command on ${getServer(id)?.name ?? "this server"}. Fleetwatch can install it with Docker's own install script (Docker Engine and Compose).`}
+      <EmptyState icon={<Container size={20} />} title="Docker is not installed" desc={`No docker command on ${getServer(id)?.name ?? "this server"}. Nodrella can install it with Docker's own install script (Docker Engine and Compose).`}
         action={owner ? <Button onClick={() => act("engine", "", "install")}><Download size={15} /> Install Docker</Button> : undefined} />
     );
   }
@@ -356,7 +356,7 @@ function DomainDialog({ serverId, ip, container, ports, onClose, onDone }: { ser
       const cur = await api<{ content: string; error?: string }>("POST", `/api/servers/${serverId}/web`, { password, web: "caddy" });
       if (cur.error) throw new Error(cur.error);
       if (cur.content.split("\n").some((l) => l.trim().replace(/[{,]+$/, "").split(/[\s,]+/).includes(host))) throw new Error(`${host} is in the Caddyfile already: change it there.`);
-      const content = `${cur.content.replace(/\s*$/, "")}\n\n# ${container} (Docker), added by Fleetwatch\n${block}\n`;
+      const content = `${cur.content.replace(/\s*$/, "")}\n\n# ${container} (Docker), added by Nodrella\n${block}\n`;
       const res = await api<{ error?: string }>("PUT", `/api/servers/${serverId}/web`, { password, web: "caddy", content });
       if (res.error) throw new Error(res.error);
       api("POST", "/api/discoveries/scan", { serverId }).catch(() => {});

@@ -18,7 +18,7 @@ export interface UpdateStatus {
   lastResult?: { ts: number; version: string; ok: boolean; error?: string };
 }
 
-const INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain <your-domain>";
+const INSTALL_CMD = "curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain <your-domain>";
 const DISMISS_KEY = "fw.update.dismissed";
 const AGENTS_KEY = "fw.update.agents"; // version whose agents are being updated after the reload
 
@@ -94,7 +94,7 @@ export function UpdateDialog({ st, open, onClose }: { st: UpdateStatus; open: bo
     <Modal
       open={open}
       onClose={installing ? () => {} : onClose}
-      title={`Update Fleetwatch to ${st.latest}`}
+      title={`Update Nodrella to ${st.latest}`}
       footer={
         installing ? null : !st.canApply ? (
           <Button onClick={onClose}>Close</Button>
@@ -179,7 +179,7 @@ export function UpdateBanner() {
       <div className="mb-6 flex flex-wrap items-center gap-3 rounded-2xl border border-accent/40 bg-surface px-4 py-3 text-sm">
         <ArrowUpCircle size={18} className="shrink-0" />
         <span className="min-w-0 flex-1">
-          <b>Fleetwatch {st.latest}</b> is available. You run v{st.current}.{" "}
+          <b>Nodrella {st.latest}</b> is available. You run v{st.current}.{" "}
           {st.url && <a href={st.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">What's new</a>}
         </span>
         <Button size="sm" onClick={() => setOpen(true)}>Update now</Button>
@@ -217,7 +217,7 @@ function AgentsProgress() {
       {finished ? <ArrowUpCircle size={18} className="shrink-0 text-ok" /> : <Spinner size={16} />}
       <span className="min-w-0 flex-1">
         {finished ? (
-          <>Fleetwatch and {connected.length === 1 ? "its agent" : `all ${connected.length} agents`} now run <b>v{target}</b>.</>
+          <>Nodrella and {connected.length === 1 ? "its agent" : `all ${connected.length} agents`} now run <b>v{target}</b>.</>
         ) : (
           <>Updating agents to <b>v{target}</b>: {done} of {connected.length} done.</>
         )}

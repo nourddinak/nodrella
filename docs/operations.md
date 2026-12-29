@@ -4,15 +4,15 @@ The examples assume the layout from [Install](install.md): the data directory is
 
 ## Backups
 
-Everything lives in the data directory: `ops.db`, `whatsapp.db` and the secret key. The `fleetwatch` command backs it up while the server runs (databases are copied with SQLite's `VACUUM INTO`, so the copy is consistent):
+Everything lives in the data directory: `ops.db`, `whatsapp.db` and the secret key. The `nodrella` command backs it up while the server runs (databases are copied with SQLite's `VACUUM INTO`, so the copy is consistent):
 
 ```bash
-sudo fleetwatch backup                  # /var/lib/ops-server/backups/fleetwatch-backup-DATE.tar.gz
-sudo fleetwatch backups                 # list them
-sudo fleetwatch restore fleetwatch-backup-20261208-031500.tar.gz
+sudo nodrella backup                  # /var/lib/ops-server/backups/nodrella-backup-DATE.tar.gz
+sudo nodrella backups                 # list them
+sudo nodrella restore nodrella-backup-20261208-031500.tar.gz
 ```
 
-The installer turns on a daily backup at 03:15 that keeps the newest 14 (`sudo fleetwatch backup schedule`, `FLEETWATCH_BACKUP_KEEP`). `restore` backs up the current data first. Copy backups off the host too. They include `secret.key`, but not `/etc/ops-server.env`: if you set `OPS_SECRET_KEY` there, keep it safe, or use `sudo fleetwatch export FILE`, which includes the settings and moves to a new server with `sudo fleetwatch import FILE`.
+The installer turns on a daily backup at 03:15 that keeps the newest 14 (`sudo nodrella backup schedule`, `NODRELLA_BACKUP_KEEP`). `restore` backs up the current data first. Copy backups off the host too. They include `secret.key`, but not `/etc/ops-server.env`: if you set `OPS_SECRET_KEY` there, keep it safe, or use `sudo nodrella export FILE`, which includes the settings and moves to a new server with `sudo nodrella import FILE`.
 
 Never copy `ops.db` alone while the server runs. In WAL mode, recent writes live in `ops.db-wal`.
 
@@ -51,7 +51,7 @@ If anything fails, nothing is replaced and the error shows under Settings → Sy
 - **Older installs:** installs from before v0.9.3 lack the two helper units; re-run the install command once.
 - **Turning it off:** set `OPS_UPDATE_SOURCE=off` to stop the checks.
 
-**Central server, from the shell:** `sudo fleetwatch update` (or `update vX.Y.Z`) checks the SHA-256, backs up, swaps the binary and restarts. If the new version does not answer its health check within 30 s, the previous one is put back by itself. `sudo fleetwatch rollback` returns to the version before the last update, and `sudo fleetwatch autoupdate on` updates nightly. Re-running the [install command](install.md#quick-install) also upgrades. Database migrations run automatically on start.
+**Central server, from the shell:** `sudo nodrella update` (or `update vX.Y.Z`) checks the SHA-256, backs up, swaps the binary and restarts. If the new version does not answer its health check within 30 s, the previous one is put back by itself. `sudo nodrella rollback` returns to the version before the last update, and `sudo nodrella autoupdate on` updates nightly. Re-running the [install command](install.md#quick-install) also upgrades. Database migrations run automatically on start.
 
 **Agents:** each `ops-server` build carries the matching agent binaries.
 
@@ -70,7 +70,7 @@ If anything fails, nothing is replaced and the error shows under Settings → Sy
 - **Admin login:**
   - Passwords use argon2id. Sessions are random 32-byte cookies; only their SHA-256 is stored.
   - Cookies are HttpOnly, Secure and SameSite=Strict, with idle and absolute expiry (7 days).
-  - "Keep me signed in for 30 days" on the sign-in page makes that one session last 30 days with no idle timeout. Signing out, `sudo fleetwatch logout-all` and a password reset still end it.
+  - "Keep me signed in for 30 days" on the sign-in page makes that one session last 30 days with no idle timeout. Signing out, `sudo nodrella logout-all` and a password reset still end it.
   - Every state-changing request needs a matching `Origin`.
   - After 5 failed logins (configurable to 3–20), an IP is locked out for 15 minutes.
   - Optional TOTP 2FA with recovery codes.
@@ -97,11 +97,11 @@ If anything fails, nothing is replaced and the error shows under Settings → Sy
 **Lost the password or the 2FA device:**
 
 ```bash
-sudo fleetwatch reset-password          # the owner; add a username for a team member
-sudo fleetwatch reset-2fa               # lost the 2FA device
+sudo nodrella reset-password          # the owner; add a username for a team member
+sudo nodrella reset-2fa               # lost the 2FA device
 ```
 
-Both sign that person out. `sudo fleetwatch unlock NAME` re-enables a disabled team member; `sudo fleetwatch doctor` checks everything else.
+Both sign that person out. `sudo nodrella unlock NAME` re-enables a disabled team member; `sudo nodrella doctor` checks everything else.
 
 **TOTP codes are always rejected:** check the clock on the server and on the phone (`timedatectl`).
 
@@ -172,7 +172,7 @@ curl -H "Authorization: Bearer fwt_…" https://ops.example.com/api/servers
 
 ```yaml
 scrape_configs:
-  - job_name: fleetwatch
+  - job_name: nodrella
     scheme: https
     metrics_path: /metrics
     authorization:
@@ -183,15 +183,15 @@ scrape_configs:
 
 | Metric | Labels | Meaning |
 |---|---|---|
-| `fleetwatch_server_up` | server, name | 1 while the agent is connected |
-| `fleetwatch_server_cpu_percent`, `_memory_percent`, `_disk_percent`, `_load1`, `_network_receive_mbps`, `_network_transmit_mbps`, `_uptime_seconds` | server, name | latest sample |
-| `fleetwatch_app_up` | app, name, server | 1 while the app is online |
-| `fleetwatch_app_cpu_percent`, `fleetwatch_app_memory_bytes`, `fleetwatch_app_restarts_total` | app, name, server | process tree usage, restarts |
-| `fleetwatch_app_health_up` | app, name, server | 1 while the health check passes (only with a health check) |
-| `fleetwatch_incidents_open` | severity | open incidents |
-| `fleetwatch_certificate_expiry_timestamp_seconds` | domain, where (`public`/`origin`) | certificate expiry |
-| `fleetwatch_domain_expiry_timestamp_seconds` | domain | registration expiry |
-| `fleetwatch_info` | version | always 1 |
+| `nodrella_server_up` | server, name | 1 while the agent is connected |
+| `nodrella_server_cpu_percent`, `_memory_percent`, `_disk_percent`, `_load1`, `_network_receive_mbps`, `_network_transmit_mbps`, `_uptime_seconds` | server, name | latest sample |
+| `nodrella_app_up` | app, name, server | 1 while the app is online |
+| `nodrella_app_cpu_percent`, `nodrella_app_memory_bytes`, `nodrella_app_restarts_total` | app, name, server | process tree usage, restarts |
+| `nodrella_app_health_up` | app, name, server | 1 while the health check passes (only with a health check) |
+| `nodrella_incidents_open` | severity | open incidents |
+| `nodrella_certificate_expiry_timestamp_seconds` | domain, where (`public`/`origin`) | certificate expiry |
+| `nodrella_domain_expiry_timestamp_seconds` | domain | registration expiry |
+| `nodrella_info` | version | always 1 |
 
 ### Maintenance mode
 
@@ -213,7 +213,7 @@ On each platform:
 
 - **Android (Chrome, Edge, Firefox):** works in the browser. Installing the dashboard as an app (browser menu → **Install app**) gives it its own icon.
 - **Computers:** push is set up from phones only. On a computer the card lists your phones, and you can pause push or remove a phone there.
-- **iPhone and iPad (iOS 16.4+):** works only in the installed app. Tap Share → **Add to Home Screen**, open Fleetwatch from the home screen, then turn push on there.
+- **iPhone and iPad (iOS 16.4+):** works only in the installed app. Tap Share → **Add to Home Screen**, open Nodrella from the home screen, then turn push on there.
 
 How it behaves:
 
@@ -247,15 +247,15 @@ The body looks like this:
 }
 ```
 
-- **`event`** is `incident.opened`, `incident.resolved` or `test`. It is also sent in the `X-Fleetwatch-Event` header.
+- **`event`** is `incident.opened`, `incident.resolved` or `test`. It is also sent in the `X-Nodrella-Event` header.
 - **`severity`** is `critical`, `warning` or `info`, and `ok` for resolutions.
 - **Fields that don't apply are left out**, for example `appId` on server incidents.
-- **Signing secret:** if you set one, each request carries `X-Fleetwatch-Signature: sha256=<hex>`. That value is the HMAC-SHA256 of the raw request body, keyed by the secret. Check it before trusting the request. In Node.js:
+- **Signing secret:** if you set one, each request carries `X-Nodrella-Signature: sha256=<hex>`. That value is the HMAC-SHA256 of the raw request body, keyed by the secret. Check it before trusting the request. In Node.js:
 
 ```js
 const crypto = require("crypto");
 const expected = "sha256=" + crypto.createHmac("sha256", process.env.SECRET).update(rawBody).digest("hex");
-const got = Buffer.from(req.headers["x-fleetwatch-signature"] ?? "");
+const got = Buffer.from(req.headers["x-nodrella-signature"] ?? "");
 const want = Buffer.from(expected);
 const ok = got.length === want.length && crypto.timingSafeEqual(got, want); // timingSafeEqual throws on unequal lengths
 ```
@@ -272,4 +272,4 @@ The receiver should answer with a 2xx status; anything else counts as a failed d
 
 ### Disk use
 
-Settings → Logs and Settings → Metrics show the estimated storage. SQLite reuses freed pages, so the file does not shrink after pruning. Run `sudo fleetwatch db vacuum` to compact it.
+Settings → Logs and Settings → Metrics show the estimated storage. SQLite reuses freed pages, so the file does not shrink after pruning. Run `sudo nodrella db vacuum` to compact it.

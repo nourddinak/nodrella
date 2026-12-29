@@ -19,26 +19,26 @@ import (
 	"testing/fstest"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/commands"
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/dbtool"
-	"fleetwatch/internal/server/docker"
-	"fleetwatch/internal/server/fleet"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/logs"
-	"fleetwatch/internal/server/maintenance"
-	"fleetwatch/internal/server/metrics"
-	"fleetwatch/internal/server/notify"
-	"fleetwatch/internal/server/secret"
-	"fleetwatch/internal/server/tokens"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/commands"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/dbtool"
+	"nodrella/internal/server/docker"
+	"nodrella/internal/server/fleet"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/logs"
+	"nodrella/internal/server/maintenance"
+	"nodrella/internal/server/metrics"
+	"nodrella/internal/server/notify"
+	"nodrella/internal/server/secret"
+	"nodrella/internal/server/tokens"
 )
 
 var ui = fstest.MapFS{
-	"index.html":      {Data: []byte(`<html><title>Fleetwatch</title><div id="root"></div>ui</html>`)},
+	"index.html":      {Data: []byte(`<html><title>Nodrella</title><div id="root"></div>ui</html>`)},
 	"assets/app-1.js": {Data: []byte("js")},
 }
 

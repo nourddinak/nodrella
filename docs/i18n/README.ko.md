@@ -2,22 +2,22 @@
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-# Fleetwatch
+# Nodrella
 
 **고객보다 먼저 장애를 알아차리세요**
 
-Fleetwatch는 모든 서버의 앱을 직접 호스팅하는 대시보드 하나에서 지켜봅니다. 앱을 자동으로 찾고, 문제가 생기면 알려 주며, 휴대폰에서 바로 재시작할 수 있습니다.
+Nodrella는 모든 서버의 앱을 직접 호스팅하는 대시보드 하나에서 지켜봅니다. 앱을 자동으로 찾고, 문제가 생기면 알려 주며, 휴대폰에서 바로 재시작할 수 있습니다.
 
-[웹사이트](https://nourddinak.github.io/fleetwatch/ko/) · [릴리스](https://github.com/nourddinak/fleetwatch/releases) · [문서](../install.md)
+[웹사이트](https://nourddinak.github.io/nodrella/ko/) · [릴리스](https://github.com/nourddinak/nodrella/releases) · [문서](../install.md)
 
-![Fleetwatch 개요: 서버 5대와 앱, 진행 중인 인시던트, 리소스 사용량](../../site/img/overview.webp)
+![Nodrella 개요: 서버 5대와 앱, 진행 중인 인시던트, 리소스 사용량](../../site/img/overview.webp)
 
 ## 서버 한 대 설치, VPS마다 명령어 하나
 
 **1. 중앙 서버 설치.** 작은 VPS에 도메인을 연결하고 이 명령어를 실행하세요. 대시보드, HTTPS, 매일 백업이 설정됩니다.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
+curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
 > **실행하기 전에 ops.example.com을 내 도메인으로 바꾸세요.**
@@ -79,7 +79,7 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 ## 자주 묻는 질문
 
-**Fleetwatch는 무료인가요?**
+**Nodrella는 무료인가요?**
 
 네. 집에서도 회사에서도, 서버 수에 관계없이 무료로 쓸 수 있습니다. 단, 사본을 판매하거나 공유할 수는 없습니다.
 
@@ -95,7 +95,7 @@ Ubuntu 22.04 또는 Debian 12 이상이 설치된 작은 VPS와 도메인이 필
 
 PM2, systemd, Docker로 실행되는 모든 것, Caddy가 제공하는 정적 사이트, 그리고 모든 웹 주소입니다. 프로그래밍 언어는 상관없습니다.
 
-**Fleetwatch 서버가 멈추면 어떻게 되나요?**
+**Nodrella 서버가 멈추면 어떻게 되나요?**
 
 앱은 계속 실행되고, 에이전트는 서버가 돌아올 때까지 최근 로그를 보관합니다. 그동안 알림이 오지 않으므로 앱과 다른 VPS에 설치하세요.
 
@@ -105,11 +105,11 @@ PM2, systemd, Docker로 실행되는 모든 것, Caddy가 제공하는 정적 �
 
 ## 함께 더 좋게 만들어 주세요
 
-Fleetwatch는 사용하는 사람들과 함께 성장합니다. 코드를 작성하지 않아도 도울 수 있습니다.
+Nodrella는 사용하는 사람들과 함께 성장합니다. 코드를 작성하지 않아도 도울 수 있습니다.
 
-- [문제 신고 또는 아이디어 제안](https://github.com/nourddinak/fleetwatch/issues/new)
-- [번역 수정 또는 추가](https://github.com/nourddinak/fleetwatch/tree/main/site/i18n)
-- [코드 변경 보내기](https://github.com/nourddinak/fleetwatch/blob/main/CONTRIBUTING.md)
+- [문제 신고 또는 아이디어 제안](https://github.com/nourddinak/nodrella/issues/new)
+- [번역 수정 또는 추가](https://github.com/nourddinak/nodrella/tree/main/site/i18n)
+- [코드 변경 보내기](https://github.com/nourddinak/nodrella/blob/main/CONTRIBUTING.md)
 
 ## 문서
 

@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/auth"
+	"nodrella/internal/server/auth"
 )
 
 // The dashboard's own footprint: what it stores and what it uses to run.

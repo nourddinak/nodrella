@@ -48,7 +48,7 @@ func InstallCaddy(ctx context.Context, log io.Writer) error {
 	for _, port := range []string{":80", ":443"} {
 		l, err := net.Listen("tcp", port)
 		if err != nil {
-			return fmt.Errorf("Caddy was not installed: port %s is already used by another web server (nginx or Apache?), and Fleetwatch sites need Caddy there", port[1:])
+			return fmt.Errorf("Caddy was not installed: port %s is already used by another web server (nginx or Apache?), and Nodrella sites need Caddy there", port[1:])
 		}
 		l.Close()
 	}

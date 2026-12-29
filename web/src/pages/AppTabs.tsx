@@ -511,7 +511,7 @@ export function AppSettings() {
         </Card>
         <Card className="border-crit/30">
           <SectionTitle icon={<Trash2 size={15} />} title="Danger zone" />
-          <p className="mb-4 text-sm text-muted">Removing the monitoring entry only stops Fleetwatch from tracking it. The process, files and logs on the server are not touched.</p>
+          <p className="mb-4 text-sm text-muted">Removing the monitoring entry only stops Nodrella from tracking it. The process, files and logs on the server are not touched.</p>
           <Button variant="danger" onClick={() => setDel(true)}><Trash2 size={14} /> Delete monitoring entry</Button>
         </Card>
       </div>

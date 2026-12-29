@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/valid"
 	"github.com/coder/websocket"
+	"nodrella/internal/server/valid"
 )
 
 // A live conversation: the person's voice goes to Gemini as 16 kHz PCM, Gemini's 24 kHz

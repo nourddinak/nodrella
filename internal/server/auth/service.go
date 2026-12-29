@@ -16,10 +16,10 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/audit"
-	"fleetwatch/internal/server/secret"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/audit"
+	"nodrella/internal/server/secret"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 const (
@@ -690,7 +690,7 @@ func (s *Service) Begin2FAFor(c Client, member, password string) (secretB32, uri
 	if err := setFactor(s.db, member, `totp_pending_enc = ?`, s.box.Seal([]byte(secretB32), totpADFor(member))); err != nil {
 		return "", "", err
 	}
-	return secretB32, TOTPURI("Fleetwatch", f.username, secretB32), nil
+	return secretB32, TOTPURI("Nodrella", f.username, secretB32), nil
 }
 
 // Enable2FA activates the owner's pending secret once their app produces valid codes.

@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/auth"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/auth"
 )
 
 // dbUnlocked: sessions that entered their password for the databases, until when. Each

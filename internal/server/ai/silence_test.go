@@ -13,8 +13,8 @@ import (
 
 	"github.com/coder/websocket"
 
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/secret"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/secret"
 )
 
 // Someone who picks up and says nothing: the AI is asked to check they are there, then

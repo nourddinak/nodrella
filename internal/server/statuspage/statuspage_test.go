@@ -3,14 +3,14 @@ package statuspage
 import (
 	"path/filepath"
 
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/settings"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/settings"
 	"strings"
 	"testing"
 	"time"
 
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/live"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/live"
 )
 
 func TestHistory(t *testing.T) {

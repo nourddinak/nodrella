@@ -27,7 +27,7 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // Dir holds restic, rclone, the SFTP key and restored copies.
@@ -36,7 +36,7 @@ var Dir = "/var/lib/ops-agent"
 const (
 	resticVersion = "0.17.3"
 	rcloneVersion = "1.68.2"
-	tag           = "fleetwatch"
+	tag           = "fleetwatch" // the old name, kept: it is how existing ones are found again
 )
 
 var running sync.Mutex // one backup or restore at a time

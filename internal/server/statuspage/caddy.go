@@ -6,7 +6,7 @@ package statuspage
 //  1. The dashboard writes every page domain to DATA_DIR/status-domains and "caddy"
 //     to DATA_DIR/update-request.
 //  2. The helper (`ops-server self-update`, as root) sees "caddy" and runs CaddySync:
-//     it writes /etc/caddy/fleetwatch-status.caddy (one site for all those domains,
+//     it writes /etc/caddy/nodrella-status.caddy (one site for all those domains,
 //     proxied to this dashboard), adds its import line to the Caddyfile if missing,
 //     checks the result with `caddy validate`, and reloads Caddy. Caddy then gets the
 //     certificates by itself.
@@ -25,6 +25,8 @@ import (
 	"slices"
 	"strings"
 	"time"
+
+	"nodrella/internal/legacy"
 )
 
 const (
@@ -38,7 +40,7 @@ const (
 // Paths the root helper touches; tests point them elsewhere.
 var (
 	Caddyfile     = "/etc/caddy/Caddyfile"
-	caddySite     = "/etc/caddy/fleetwatch-status.caddy"
+	caddySite     = legacy.Path("/etc/caddy/fleetwatch-status.caddy", "/etc/caddy/nodrella-status.caddy")
 	caddyValidate = func(caddyfile string) ([]byte, error) {
 		return exec.Command("caddy", "validate", "--config", caddyfile, "--adapter", "caddyfile").CombinedOutput()
 	}
@@ -213,7 +215,7 @@ func caddySync(dataDir, listen string, res *CaddyResult) error {
 	}
 	oldSite, siteErr := os.ReadFile(caddySite)
 
-	site := "# Written by Fleetwatch for status pages with their own domain. Changes here are overwritten.\n"
+	site := "# Written by Nodrella for status pages with their own domain. Changes here are overwritten.\n"
 	if len(res.Domains) > 0 {
 		site += strings.Join(res.Domains, ", ") + " {\n\tencode zstd gzip\n\treverse_proxy " + listen + "\n}\n"
 	}

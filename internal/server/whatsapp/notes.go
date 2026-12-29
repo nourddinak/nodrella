@@ -3,7 +3,7 @@ package whatsapp
 import (
 	"time"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 // Messages team members pass on to each other through the AI (whatsapp_notes). One

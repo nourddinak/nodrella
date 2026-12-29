@@ -2,22 +2,22 @@
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <b>Español</b> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-# Fleetwatch
+# Nodrella
 
 **Entérate de la caída antes que tus clientes**
 
-Fleetwatch vigila las aplicaciones de todos tus servidores desde un panel que alojas tú. Las encuentra, te avisa cuando una falla y te deja reiniciarla desde el móvil.
+Nodrella vigila las aplicaciones de todos tus servidores desde un panel que alojas tú. Las encuentra, te avisa cuando una falla y te deja reiniciarla desde el móvil.
 
-[Sitio web](https://nourddinak.github.io/fleetwatch/es/) · [Versiones](https://github.com/nourddinak/fleetwatch/releases) · [Documentación](../install.md)
+[Sitio web](https://nourddinak.github.io/nodrella/es/) · [Versiones](https://github.com/nourddinak/nodrella/releases) · [Documentación](../install.md)
 
-![Resumen de Fleetwatch: cinco servidores, sus aplicaciones, los incidentes abiertos y el uso de recursos](../../site/img/overview.webp)
+![Resumen de Nodrella: cinco servidores, sus aplicaciones, los incidentes abiertos y el uso de recursos](../../site/img/overview.webp)
 
 ## Un servidor que instalar, un comando por VPS
 
 **1. Instala el servidor central.** Apunta un dominio a un VPS pequeño y ejecuta esto. Configura el panel, HTTPS y copias de seguridad diarias.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
+curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
 > **Cambia ops.example.com por tu propio dominio antes de ejecutarlo.**
@@ -79,7 +79,7 @@ Gratis en casa y en el trabajo. Funciona en Ubuntu y Debian.
 
 ## Preguntas
 
-**¿Fleetwatch es gratis?**
+**¿Nodrella es gratis?**
 
 Sí. Puedes usarlo gratis, en casa y en el trabajo, en todos los servidores que quieras. No puedes vender ni compartir copias.
 
@@ -95,7 +95,7 @@ Un VPS pequeño con Ubuntu 22.04 o Debian 12, o versiones posteriores, y un domi
 
 Todo lo que funcione con PM2, systemd o Docker, los sitios estáticos servidos por Caddy y cualquier dirección web. Da igual el lenguaje de programación.
 
-**¿Y si se cae el servidor de Fleetwatch?**
+**¿Y si se cae el servidor de Nodrella?**
 
 Tus aplicaciones siguen funcionando y los agentes guardan los logs recientes hasta que vuelva. Mientras tanto no recibes alertas, así que ponlo en un VPS distinto al de tus aplicaciones.
 
@@ -105,11 +105,11 @@ Se actualiza con un clic en el panel. Se elimina con un solo comando, sin tocar 
 
 ## Ayuda a mejorarlo
 
-Fleetwatch crece con quienes lo usan. No hace falta programar para ayudar.
+Nodrella crece con quienes lo usan. No hace falta programar para ayudar.
 
-- [Informar de un problema o proponer una idea](https://github.com/nourddinak/fleetwatch/issues/new)
-- [Corregir o añadir una traducción](https://github.com/nourddinak/fleetwatch/tree/main/site/i18n)
-- [Enviar un cambio de código](https://github.com/nourddinak/fleetwatch/blob/main/CONTRIBUTING.md)
+- [Informar de un problema o proponer una idea](https://github.com/nourddinak/nodrella/issues/new)
+- [Corregir o añadir una traducción](https://github.com/nourddinak/nodrella/tree/main/site/i18n)
+- [Enviar un cambio de código](https://github.com/nourddinak/nodrella/blob/main/CONTRIBUTING.md)
 
 ## Documentación
 

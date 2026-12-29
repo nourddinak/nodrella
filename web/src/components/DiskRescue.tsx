@@ -115,7 +115,7 @@ export function DiskRescue({ serverId, disk }: { serverId: string; disk: number 
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-muted">For information only: Fleetwatch never deletes these. Look inside before removing anything by hand.</p>
+            <p className="mt-3 text-xs text-muted">For information only: Nodrella never deletes these. Look inside before removing anything by hand.</p>
           </div>
         </div>
       )}

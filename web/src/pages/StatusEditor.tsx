@@ -372,7 +372,7 @@ export function StatusEditor() {
             </div>
             <ToggleRow label="Show uptime history" desc="Daily bars and the uptime percentage for each component." checked={c.showUptime} onChange={(v) => set({ showUptime: v })} />
             <ToggleRow label="Show response times" desc="A 24-hour chart for apps that have a health check." checked={c.showResponseTime} onChange={(v) => set({ showResponseTime: v })} />
-            <ToggleRow label='Show "Powered by Fleetwatch"' checked={c.poweredBy} onChange={(v) => set({ poweredBy: v })} />
+            <ToggleRow label='Show "Powered by Nodrella"' checked={c.poweredBy} onChange={(v) => set({ poweredBy: v })} />
           </Card>
         </div>
         )}
@@ -628,8 +628,8 @@ function DomainGuide({ domain, example, savedDomain, savedAt, onUse }: { domain:
           {!ws?.auto ? (
             <>
               <p>This server cannot set up Caddy by itself (it was installed without the one-click update helper, or without Caddy). Run this on the dashboard's server once:</p>
-              <CodeBlock>{`sudo ops-server caddy-config ${d} | sudo tee /etc/caddy/fleetwatch-status-${d}.caddy
-grep -qxF 'import /etc/caddy/fleetwatch-status-${d}.caddy' /etc/caddy/Caddyfile || echo 'import /etc/caddy/fleetwatch-status-${d}.caddy' | sudo tee -a /etc/caddy/Caddyfile
+              <CodeBlock>{`sudo ops-server caddy-config ${d} | sudo tee /etc/caddy/nodrella-status-${d}.caddy
+grep -qxF 'import /etc/caddy/nodrella-status-${d}.caddy' /etc/caddy/Caddyfile || echo 'import /etc/caddy/nodrella-status-${d}.caddy' | sudo tee -a /etc/caddy/Caddyfile
 sudo systemctl reload caddy`}</CodeBlock>
             </>
           ) : !saved ? (

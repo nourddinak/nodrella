@@ -13,12 +13,12 @@ import (
 
 	"github.com/coder/websocket"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/agentbin"
-	"fleetwatch/internal/server/audit"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/fleet"
-	"fleetwatch/internal/server/metrics"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/agentbin"
+	"nodrella/internal/server/audit"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/fleet"
+	"nodrella/internal/server/metrics"
 )
 
 func (s *server) serverRoutes(mux *http.ServeMux) {

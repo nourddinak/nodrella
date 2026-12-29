@@ -4,8 +4,8 @@ import (
 	"database/sql"
 	"slices"
 
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // Settings is the "metrics" settings section.

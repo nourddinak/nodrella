@@ -2,22 +2,22 @@
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Indonesia</a> · <a href="README.it.md">Italiano</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-# Fleetwatch
+# Nodrella
 
 **お客様より先に障害に気づく**
 
-Fleetwatchは、すべてのサーバーのアプリを、自分でホストする1つのダッシュボードから見守ります。アプリを自動で見つけ、壊れたら知らせ、スマートフォンから再起動できます。
+Nodrellaは、すべてのサーバーのアプリを、自分でホストする1つのダッシュボードから見守ります。アプリを自動で見つけ、壊れたら知らせ、スマートフォンから再起動できます。
 
-[ウェブサイト](https://nourddinak.github.io/fleetwatch/ja/) · [リリース](https://github.com/nourddinak/fleetwatch/releases) · [ドキュメント](../install.md)
+[ウェブサイト](https://nourddinak.github.io/nodrella/ja/) · [リリース](https://github.com/nourddinak/nodrella/releases) · [ドキュメント](../install.md)
 
-![Fleetwatchの概要画面：5台のサーバー、アプリ、対応中のインシデント、リソース使用状況](../../site/img/overview.webp)
+![Nodrellaの概要画面：5台のサーバー、アプリ、対応中のインシデント、リソース使用状況](../../site/img/overview.webp)
 
 ## 導入はサーバー1台、VPSごとにコマンド1つ
 
 **1. 中央サーバーをインストール.** 小さなVPSにドメインを向けて、これを実行します。ダッシュボード、HTTPS、毎日のバックアップが設定されます。
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
+curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
 > **実行する前に、ops.example.comを自分のドメインに変更してください。**
@@ -79,7 +79,7 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 ## よくある質問
 
-**Fleetwatchは無料ですか？**
+**Nodrellaは無料ですか？**
 
 はい。個人でも仕事でも、サーバー台数の制限なく無料で使えます。コピーの販売や共有はできません。
 
@@ -95,7 +95,7 @@ Ubuntu 22.04またはDebian 12以降の小さなVPSと、ドメイン名です�
 
 PM2、systemd、Dockerで動くものすべて、Caddyが配信する静的サイト、そして任意のWebアドレスです。プログラミング言語は問いません。
 
-**Fleetwatchのサーバーが落ちたら？**
+**Nodrellaのサーバーが落ちたら？**
 
 アプリは動き続け、エージェントは復旧まで最近のログを保持します。その間アラートは届かないため、アプリとは別のVPSに置いてください。
 
@@ -105,11 +105,11 @@ PM2、systemd、Dockerで動くものすべて、Caddyが配信する静的サ�
 
 ## 一緒に良くしていきませんか
 
-Fleetwatchは使う人とともに成長します。コードを書かなくても協力できます。
+Nodrellaは使う人とともに成長します。コードを書かなくても協力できます。
 
-- [問題を報告、アイデアを提案](https://github.com/nourddinak/fleetwatch/issues/new)
-- [翻訳を修正、追加](https://github.com/nourddinak/fleetwatch/tree/main/site/i18n)
-- [コードの変更を送る](https://github.com/nourddinak/fleetwatch/blob/main/CONTRIBUTING.md)
+- [問題を報告、アイデアを提案](https://github.com/nourddinak/nodrella/issues/new)
+- [翻訳を修正、追加](https://github.com/nourddinak/nodrella/tree/main/site/i18n)
+- [コードの変更を送る](https://github.com/nourddinak/nodrella/blob/main/CONTRIBUTING.md)
 
 ## ドキュメント
 

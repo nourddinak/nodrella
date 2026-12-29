@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func TestDeps(t *testing.T) {

@@ -11,9 +11,9 @@ import (
 
 	"github.com/coder/websocket"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/metrics"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/metrics"
 )
 
 const (

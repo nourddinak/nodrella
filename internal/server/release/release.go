@@ -29,12 +29,12 @@ import (
 	"sync/atomic"
 	"time"
 
-	"fleetwatch/internal/selfupdate"
+	"nodrella/internal/selfupdate"
 )
 
 // DefaultSource is where releases come from; OPS_UPDATE_SOURCE overrides it (forks,
 // mirrors) and "off" disables update checks.
-const DefaultSource = "https://github.com/nourddinak/fleetwatch/releases"
+const DefaultSource = "https://github.com/nourddinak/nodrella/releases"
 
 // HelperUnit exists when the installer set up one-click updates.
 const HelperUnit = "/etc/systemd/system/ops-server-update.path"

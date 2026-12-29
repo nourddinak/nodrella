@@ -3,7 +3,7 @@ package fleet
 import (
 	"math"
 
-	"fleetwatch/internal/server/metrics"
+	"nodrella/internal/server/metrics"
 )
 
 // View is a server as the UI shows it (field names match web/src/mock/types.ts Server).

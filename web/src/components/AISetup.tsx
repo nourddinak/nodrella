@@ -47,7 +47,7 @@ export function AISetup() {
     <div className="space-y-3">
       <ol className="list-decimal space-y-1.5 pl-5 text-sm text-muted">
         <li>Open <a className="inline-flex items-center gap-1 font-medium text-fg underline" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio → API keys <ExternalLink size={11} /></a> and create a key (the free tier is enough to start).</li>
-        <li>Paste it here: Fleetwatch checks it, picks the newest live voice model it can use, and keeps the key encrypted.</li>
+        <li>Paste it here: Nodrella checks it, picks the newest live voice model it can use, and keeps the key encrypted.</li>
       </ol>
       <div className="flex flex-col gap-2 sm:flex-row">
         <Input type="password" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Gemini API key" className="font-mono" autoComplete="off" />

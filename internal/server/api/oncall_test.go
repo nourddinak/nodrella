@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"testing"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/oncall"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/oncall"
 )
 
 func testOnCall(d *sql.DB, inc *incidents.Store, a *auth.Service) *oncall.Service {

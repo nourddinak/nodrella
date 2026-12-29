@@ -15,9 +15,9 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/valid"
 )
 
 var (

@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/release"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/release"
+	"nodrella/internal/server/valid"
 )
 
 // MinAgent is the first agent that answers TypeEnvFile; CaddyAgent the first that

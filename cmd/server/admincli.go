@@ -1,6 +1,6 @@
 package main
 
-// Admin commands for the server's own console (the `fleetwatch` helper runs them as the
+// Admin commands for the server's own console (the `nodrella` helper runs them as the
 // service user through `ops-server --env /etc/ops-server.env <command>`). They open the
 // database next to the running server; SQLite's WAL mode and busy timeout make that safe.
 
@@ -17,8 +17,8 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"fleetwatch/internal/server/audit"
-	"fleetwatch/internal/server/auth"
+	"nodrella/internal/server/audit"
+	"nodrella/internal/server/auth"
 )
 
 var adminCommands = map[string]func([]string) error{

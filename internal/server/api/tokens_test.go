@@ -52,7 +52,7 @@ func TestAPITokens(t *testing.T) {
 		t.Errorf("bad token: %d, want 401", st)
 	}
 	st, body := call("GET", "/metrics", token)
-	if st != 200 || !strings.Contains(body, `fleetwatch_info{version="test"} 1`) || !strings.Contains(body, "fleetwatch_server_up{") || !strings.Contains(body, "# TYPE fleetwatch_incidents_open gauge") {
+	if st != 200 || !strings.Contains(body, `nodrella_info{version="test"} 1`) || !strings.Contains(body, "nodrella_server_up{") || !strings.Contains(body, "# TYPE nodrella_incidents_open gauge") {
 		t.Fatalf("metrics: %d\n%s", st, body)
 	}
 	if st, _ := call("GET", "/metrics", ""); st != 401 {

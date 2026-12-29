@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/valid"
 )
 
 const EnrollTokenTTL = time.Hour

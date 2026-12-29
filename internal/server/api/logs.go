@@ -10,8 +10,8 @@ import (
 
 	"github.com/coder/websocket"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/logs"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/logs"
 )
 
 func (s *server) logRoutes(mux *http.ServeMux) {

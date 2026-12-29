@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/server/metrics"
+	"nodrella/internal/server/metrics"
 )
 
 func rows(n int, step time.Duration, v func(i int) float64) []metrics.Row {

@@ -13,10 +13,10 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/agent/procs"
-	"fleetwatch/internal/agent/projects"
-	"fleetwatch/internal/agent/sysexec"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/procs"
+	"nodrella/internal/agent/projects"
+	"nodrella/internal/agent/sysexec"
+	"nodrella/internal/proto"
 )
 
 // PM2 finds every running PM2 daemon (one per user) and lists its apps.

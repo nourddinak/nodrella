@@ -4,7 +4,7 @@ import (
 	"math"
 	"strings"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // View is an application as the UI sees it (field names match web/src/mock/types.ts App).

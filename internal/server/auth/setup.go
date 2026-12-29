@@ -8,7 +8,7 @@ import (
 	"regexp"
 	"strings"
 
-	"fleetwatch/internal/server/audit"
+	"nodrella/internal/server/audit"
 )
 
 // First-run setup: with no admin in the database and none configured through the

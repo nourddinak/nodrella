@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func TestCheckQuery(t *testing.T) {

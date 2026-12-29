@@ -5,14 +5,14 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/secret"
+	"nodrella/internal/server/secret"
 )
 
 // keep is how many versions of one file are kept; older ones go first.
 const keep = 100
 
-// OutsideFleetwatch is the author of a version found on the server before a save.
-const OutsideFleetwatch = "on the server"
+// OutsideNodrella is the author of a version found on the server before a save.
+const OutsideNodrella = "on the server"
 
 // Version is one saved state of an .env file.
 type Version struct {

@@ -18,7 +18,7 @@ import (
 	"syscall"
 	"time"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 const maxSubscribers = 10000
@@ -322,7 +322,7 @@ func (s *Service) postHook(ctx context.Context, sub Subscriber, payload any) err
 		return err
 	}
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("User-Agent", "Fleetwatch-Status/1")
+	req.Header.Set("User-Agent", "Nodrella-Status/1")
 	res, err := hookClient.Do(req)
 	if err != nil {
 		if errors.Is(err, errPrivate) {

@@ -494,7 +494,7 @@ interface WaGroup {
 /** The team's WhatsApp group: incidents posted there, the AI answering mentions. */
 function GroupCard({ group, people, onChange }: { group: WaGroup; people: number; onChange: () => void }) {
   const { toast } = useStore();
-  const [name, setName] = useState("Fleetwatch team");
+  const [name, setName] = useState("Nodrella team");
   const [busy, setBusy] = useState("");
   const [notAdded, setNotAdded] = useState<string[]>([]);
   const [leave, setLeave] = useState(false);

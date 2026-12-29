@@ -19,7 +19,7 @@
 
 <h1 align="center">
   <img src="web/public/icon-192.png" width="72" alt=""><br>
-  Fleetwatch
+  Nodrella
 </h1>
 
 <p align="center">
@@ -28,23 +28,23 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nourddinak/fleetwatch/actions/workflows/ci.yml"><img src="https://github.com/nourddinak/fleetwatch/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <a href="https://github.com/nourddinak/fleetwatch/releases/latest"><img src="https://img.shields.io/github/v/release/nourddinak/fleetwatch?label=release&color=15803d" alt="Latest release"></a>
+  <a href="https://github.com/nourddinak/nodrella/actions/workflows/ci.yml"><img src="https://github.com/nourddinak/nodrella/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/nourddinak/nodrella/releases/latest"><img src="https://img.shields.io/github/v/release/nourddinak/nodrella?label=release&color=15803d" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-free%20to%20use-0c0c0c" alt="License: free to use, source-available"></a>
 </p>
 
 <p align="center">
-  <a href="https://nourddinak.github.io/fleetwatch/">Website</a> ·
+  <a href="https://nourddinak.github.io/nodrella/">Website</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="docs/install.md">Install guide</a> ·
   <a href="docs/operations.md">Operations</a> ·
   <a href="COMMANDS.md">Commands</a> ·
-  <a href="https://github.com/nourddinak/fleetwatch/releases">Releases</a>
+  <a href="https://github.com/nourddinak/nodrella/releases">Releases</a>
 </p>
 
-![Fleetwatch overview: five servers, their apps, open incidents and resource use](site/img/overview.webp)
+![Nodrella overview: five servers, their apps, open incidents and resource use](site/img/overview.webp)
 
-Fleetwatch finds the apps running on your servers, watches them, wakes the right person when one breaks, and lets them fix it from a phone. You host it yourself: one small server for the dashboard and a light agent on each VPS.
+Nodrella finds the apps running on your servers, watches them, wakes the right person when one breaks, and lets them fix it from a phone. You host it yourself: one small server for the dashboard and a light agent on each VPS.
 
 - **One command to install**, one more for each VPS you add.
 - **No open ports on your servers.** The agents only connect out.
@@ -58,7 +58,7 @@ You need a small VPS with Ubuntu 22.04+ or Debian 12+ and a domain that points a
 **1. Install the central server:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
+curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
 > [!IMPORTANT]
@@ -98,7 +98,7 @@ Your apps show up under Discoveries a few seconds later. Pick the ones to watch.
 - **Voice calls (optional):** with your WhatsApp and Gemini API key connected, an AI voice explains the incident when you pick up, and can restart an app once you confirm.
 - **Maintenance mode:** pause alerts while you deploy, and get a summary if something is still broken afterwards.
 - **Postmortems:** a timeline built from the incident, deploys, alerts and actions.
-- **Phone app:** Fleetwatch Notifications for Android rings for alerts and on-call pages. Pair it with a QR code in Settings.
+- **Phone app (coming soon):** an Android app that rings for alerts and on-call pages.
 
 ### Control
 
@@ -148,13 +148,13 @@ Put the central server on a different VPS from your apps: if both go down togeth
 
 ## Manage, update, remove
 
-The installer adds a `fleetwatch` command on the central server:
+The installer adds a `nodrella` command on the central server:
 
 ```bash
-fleetwatch status            # is it running?
-sudo fleetwatch doctor       # find and explain problems
-sudo fleetwatch backup       # back up now
-sudo fleetwatch update       # update, and roll back if it does not start
+nodrella status            # is it running?
+sudo nodrella doctor       # find and explain problems
+sudo nodrella backup       # back up now
+sudo nodrella update       # update, and roll back if it does not start
 ```
 
 See every command in [COMMANDS.md](COMMANDS.md).
@@ -169,7 +169,7 @@ See every command in [COMMANDS.md](COMMANDS.md).
 - **Remove the central server** (add `--purge` to delete its data too):
 
   ```bash
-  curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --uninstall
+  curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --uninstall
   ```
 
 ## Questions
@@ -187,7 +187,7 @@ Anything that runs with PM2, systemd or Docker, static sites served by Caddy, an
 </details>
 
 <details>
-<summary><b>What happens if the Fleetwatch server goes down?</b></summary>
+<summary><b>What happens if the Nodrella server goes down?</b></summary>
 
 Your apps keep running, and the agents hold on to recent logs until it is back. You get no alerts in the meantime.
 </details>
@@ -223,7 +223,7 @@ cd web; npm run dev          # UI on Vite, proxies /api and /ws to an ops-server
 | `internal/agent/…` | discovery, process managers, log tailing, commands, health checks, storage, self-update |
 | `internal/proto` | the agent ↔ server protocol (JSON envelopes over WebSocket) |
 | `web/` | React dashboard, embedded into `ops-server` |
-| `scripts/` | build script, server installer and the `fleetwatch` command |
+| `scripts/` | build script, server installer and the `nodrella` command |
 | `deploy/` | the Caddy site file the installer uses, embedded into `ops-server` |
 | `site/` | the website and the translated READMEs: edit `site/i18n/`, then run `node site/build.mjs` |
 
@@ -231,15 +231,15 @@ cd web; npm run dev          # UI on Vite, proxies /api and /ws to an ops-server
 
 Everyone is welcome, and you do not need to write code to help:
 
-- **Found a bug or have an idea?** [Open an issue](https://github.com/nourddinak/fleetwatch/issues/new).
+- **Found a bug or have an idea?** [Open an issue](https://github.com/nourddinak/nodrella/issues/new).
 - **Speak another language?** Fix or add a translation in [`site/i18n/`](site/i18n).
 - **Want to change the code?** [CONTRIBUTING.md](CONTRIBUTING.md) explains how to send a pull request. Every change is reviewed before it is merged.
 - **Like it?** A star helps others find it.
 
-Thanks to [everyone who has contributed](https://github.com/nourddinak/fleetwatch/graphs/contributors).
+Thanks to [everyone who has contributed](https://github.com/nourddinak/nodrella/graphs/contributors).
 
 **Security issues:** report them privately through GitHub's "Report a vulnerability" button on this repository, not in public issues.
 
 ## License
 
-Source-available under the [PolyForm Internal Use License 1.0.0](LICENSE) with a few additions: you may use Fleetwatch and change it for yourself, at home or at work, for free. You may not publish, share or sell copies of it, changed or not.
+Source-available under the [PolyForm Internal Use License 1.0.0](LICENSE) with a few additions: you may use Nodrella and change it for yourself, at home or at work, for free. You may not publish, share or sell copies of it, changed or not.

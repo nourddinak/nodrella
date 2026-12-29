@@ -3,9 +3,9 @@ package api
 import (
 	"net/http"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/hostadmin"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/hostadmin"
 )
 
 // adminRoutes: fleet-wide IP blocking, firewalls, package updates and dependency vulnerabilities.

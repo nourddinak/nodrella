@@ -10,7 +10,7 @@ import (
 	"sync"
 	"text/template"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 //go:embed bin install.sh.tmpl uninstall.sh ops-agent.service

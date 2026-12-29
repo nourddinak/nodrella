@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/agent/docker"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/docker"
+	"nodrella/internal/proto"
 )
 
 // Docker apps: images are built by GitHub Actions and pulled onto this server.
@@ -122,7 +122,7 @@ func runDocker(ctx context.Context, req proto.SiteDeploy, rel string, log *bytes
 				}
 			}
 			if len(images) > 0 {
-				override, err := os.CreateTemp(rel, ".fleetwatch-compose-*.json")
+				override, err := os.CreateTemp(rel, ".nodrella-compose-*.json")
 				if err != nil {
 					return "", err
 				}

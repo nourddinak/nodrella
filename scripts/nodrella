@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# fleetwatch: run, check, fix, update and remove the Fleetwatch central server
-# (ops-server) on this machine. Installed as /usr/local/bin/fleetwatch by the installer.
+# nodrella: run, check, fix, update and remove the Nodrella central server
+# (ops-server) on this machine. Installed as /usr/local/bin/nodrella by the installer.
 #
-#   fleetwatch help            every command, grouped
-#   fleetwatch help <command>  details and examples
+#   nodrella help            every command, grouped
+#   nodrella help <command>  details and examples
 #
 # Everything is read from /etc/ops-server.env; nothing about the port or the paths is
 # hard-coded. The whole script sits in main(), so a partial download never runs.
@@ -11,123 +11,127 @@ set -euo pipefail
 
 FW_VERSION="dev" # set to the release version when a release is built
 
-APP=fleetwatch
+APP=nodrella
 SVC=ops-server
 SVC_USER=ops
 BIN=/usr/local/bin/ops-server
-HELPER=/usr/local/bin/fleetwatch
+HELPER=/usr/local/bin/nodrella
 ENV_FILE=/etc/ops-server.env
 UNIT_DIR=/etc/systemd/system
-COMPLETION=/etc/bash_completion.d/fleetwatch
+COMPLETION=/etc/bash_completion.d/nodrella
 CADDYFILE=/etc/caddy/Caddyfile
-SITE=/etc/caddy/fleetwatch.caddy
-STATUS_SITE=/etc/caddy/fleetwatch-status.caddy
-DEFAULT_SOURCE=https://github.com/nourddinak/fleetwatch/releases
-INSTALL_URL="https://github.com/nourddinak/fleetwatch/releases/latest/download/install.sh"
-LOCK=/run/fleetwatch.lock
+SITE=/etc/caddy/nodrella.caddy
+STATUS_SITE=/etc/caddy/nodrella-status.caddy
+# Before v0.10 this was called Fleetwatch: Caddy files with that name stay where they are.
+OLD_HELPER=/usr/local/bin/fleetwatch
+[ ! -f /etc/caddy/fleetwatch.caddy ] || SITE=/etc/caddy/fleetwatch.caddy
+[ ! -f /etc/caddy/fleetwatch-status.caddy ] || STATUS_SITE=/etc/caddy/fleetwatch-status.caddy
+DEFAULT_SOURCE=https://github.com/nourddinak/nodrella/releases
+INSTALL_URL="https://github.com/nourddinak/nodrella/releases/latest/download/install.sh"
+LOCK=/run/nodrella.lock
 REQUIRED_KEYS="OPS_DATA_DIR OPS_LISTEN OPS_PUBLIC_URL"
-KNOWN_KEYS="OPS_DATA_DIR OPS_LISTEN OPS_PUBLIC_URL OPS_SECRET_KEY OPS_UPDATE_SOURCE ADMIN_USERNAME ADMIN_PASSWORD_HASH FLEETWATCH_PROXY FLEETWATCH_DOMAIN_ALIASES FLEETWATCH_BACKUP_KEEP"
+KNOWN_KEYS="OPS_DATA_DIR OPS_LISTEN OPS_PUBLIC_URL OPS_SECRET_KEY OPS_UPDATE_SOURCE ADMIN_USERNAME ADMIN_PASSWORD_HASH NODRELLA_PROXY NODRELLA_DOMAIN_ALIASES NODRELLA_BACKUP_KEEP"
 # Files in the data directory that only root writes (the root helper's results); the
 # server reads them, so they stay root-owned and world-readable.
 ROOT_OWNED="update-status.json caddy-status.json ffmpeg-status.json"
 
 # ---------------------------------------------------------------- the command catalog
-# One block per command. `fleetwatch help`, `fleetwatch help <command>`, the bash
-# completion and COMMANDS.md (`fleetwatch help --markdown`) are all generated from it.
+# One block per command. `nodrella help`, `nodrella help <command>`, the bash
+# completion and COMMANDS.md (`nodrella help --markdown`) are all generated from it.
 catalog() {
 	cat <<'EOF'
 @group Help
 @cmd help [COMMAND]
 @sudo no
 @sum List every command, or show the details of one
-@desc Running fleetwatch with no command shows the same list.
+@desc Running nodrella with no command shows the same list.
 @opt COMMAND :: the command to explain, e.g. `update` or `config set`
-@ex fleetwatch help
-@ex fleetwatch help backup
+@ex nodrella help
+@ex nodrella help backup
 
 @cmd completion
 @sudo no
 @sum Print the bash completion script
-@desc The installer puts it in /etc/bash_completion.d/fleetwatch, so commands complete with Tab in new shells.
-@ex fleetwatch completion | sudo tee /etc/bash_completion.d/fleetwatch >/dev/null
+@desc The installer puts it in /etc/bash_completion.d/nodrella, so commands complete with Tab in new shells.
+@ex nodrella completion | sudo tee /etc/bash_completion.d/nodrella >/dev/null
 
 @group Info
 @cmd status
 @sudo no
 @sum Service state, health, URL, version, uptime, port and memory
 @desc Exits 0 when the server runs and answers its health check, 1 otherwise.
-@ex fleetwatch status
+@ex nodrella status
 
 @cmd status --json
 @sudo no
 @sum The same as status, as JSON for scripts
-@ex fleetwatch status --json
+@ex nodrella status --json
 
 @cmd health
 @sudo no
 @sum Only the health check: exit code 0 when healthy, 1 when not
 @desc Asks the server's own /api/health on its local port. Quiet with --quiet, for cron jobs and monitors.
 @opt --quiet :: print nothing, only set the exit code
-@ex fleetwatch health || echo "Fleetwatch is down"
+@ex nodrella health || echo "Nodrella is down"
 
 @cmd url
 @sudo no
 @sum The dashboard's public URL
-@ex fleetwatch url
+@ex nodrella url
 
 @cmd version
 @sudo no
 @sum The installed version, the newest release and this helper's version
-@ex fleetwatch version
+@ex nodrella version
 
 @cmd info
 @sudo no
 @sum Paths, service user, port, domain, settings file, data size and backups
 @desc Without sudo it shows what it can read; with sudo it shows everything.
-@ex sudo fleetwatch info
+@ex sudo nodrella info
 
 @cmd ports
 @sudo no
-@sum What Fleetwatch and Caddy listen on
+@sum What Nodrella and Caddy listen on
 @desc Process names show only with sudo.
-@ex sudo fleetwatch ports
+@ex sudo nodrella ports
 
 @cmd disk
 @sudo yes
 @sum Size of the data, backups and logs, and the free disk space
-@ex sudo fleetwatch disk
+@ex sudo nodrella disk
 
 @cmd doctor
 @sudo no
 @sum Check everything and print ✓ or ✗ with the fix for each problem
 @desc Checks the service, health, port, settings file (against the known settings), permissions, disk space, Caddy (validated as the caddy user), DNS, the HTTPS certificate and its days left, the firewall, the one-click update helper, the clock (2FA codes need it), recent backups and newer releases. Exits 1 when any check fails. Run it with sudo to get every check.
-@ex sudo fleetwatch doctor
+@ex sudo nodrella doctor
 
 @group Service
 @cmd start
 @sudo yes
 @sum Start the server and wait until it answers
-@ex sudo fleetwatch start
+@ex sudo nodrella start
 
 @cmd stop
 @sudo yes
 @sum Stop the server (agents buffer their logs until it is back)
-@ex sudo fleetwatch stop
+@ex sudo nodrella stop
 
 @cmd restart
 @sudo yes
 @sum Restart the server, wait up to 30 s for its health check and say OK or what to check
-@ex sudo fleetwatch restart
+@ex sudo nodrella restart
 
 @cmd enable
 @sudo yes
 @sum Start the server on boot
-@ex sudo fleetwatch enable
+@ex sudo nodrella enable
 
 @cmd disable
 @sudo yes
 @sum Do not start the server on boot (does not stop it now)
-@ex sudo fleetwatch disable
+@ex sudo nodrella disable
 
 @cmd logs [N]
 @sudo no
@@ -135,100 +139,100 @@ catalog() {
 @desc Needs sudo unless your user is in the adm or systemd-journal group. Stops following when the output is not a terminal.
 @opt N :: how many earlier lines to show first
 @opt --no-follow :: print and exit
-@ex fleetwatch logs 200
+@ex nodrella logs 200
 
 @cmd logs --since TIME
 @sudo no
 @sum The log from a point in time, without following
 @opt TIME :: anything journalctl understands: "1 hour ago", "today", "2026-12-08 09:00"
-@ex fleetwatch logs --since "1 hour ago"
+@ex nodrella logs --since "1 hour ago"
 
 @cmd logs --errors
 @sudo no
 @sum Only warnings and errors
 @desc Combines with N and --since.
-@ex fleetwatch logs --errors --since today
+@ex nodrella logs --errors --since today
 
 @cmd logs --export FILE
 @sudo yes
 @sum Save the whole log to FILE, secrets masked
 @desc Combines with --since. The file is created with mode 600.
-@ex sudo fleetwatch logs --export /root/fleetwatch.log --since "2 days ago"
+@ex sudo nodrella logs --export /root/nodrella.log --since "2 days ago"
 
 @group Config
 @cmd config
 @sudo yes
 @sum Open the settings file in $EDITOR, check it, then offer to restart
 @desc Edits a copy; a copy with mistakes is not saved.
-@ex sudo EDITOR=nano fleetwatch config
+@ex sudo EDITOR=nano nodrella config
 
 @cmd config show
 @sudo yes
 @sum Every setting, secrets masked (****)
-@ex sudo fleetwatch config show
+@ex sudo nodrella config show
 
 @cmd config get KEY
 @sudo yes
 @sum One setting's value (secrets too: it prints exactly what is stored)
-@ex sudo fleetwatch config get OPS_PUBLIC_URL
+@ex sudo nodrella config get OPS_PUBLIC_URL
 
 @cmd config set KEY VALUE
 @sudo yes
 @sum Check and save a setting, then restart the server
 @desc OPS_LISTEN goes through `port set` and OPS_PUBLIC_URL through `domain set`, so Caddy follows. Unknown keys need confirming.
-@opt KEY VALUE :: e.g. OPS_UPDATE_SOURCE off, FLEETWATCH_BACKUP_KEEP 30
-@ex sudo fleetwatch config set FLEETWATCH_BACKUP_KEEP 30
+@opt KEY VALUE :: e.g. OPS_UPDATE_SOURCE off, NODRELLA_BACKUP_KEEP 30
+@ex sudo nodrella config set NODRELLA_BACKUP_KEEP 30
 
 @cmd config unset KEY
 @sudo yes
 @sum Remove a setting (required settings cannot be removed), then restart
-@ex sudo fleetwatch config unset OPS_UPDATE_SOURCE
+@ex sudo nodrella config unset OPS_UPDATE_SOURCE
 
 @cmd config check
 @sudo yes
 @sum Missing, unknown and invalid settings, compared with the known settings
 @desc The known settings are listed in .env.example in the repository. Exits 1 when something is wrong.
-@ex sudo fleetwatch config check
+@ex sudo nodrella config check
 
 @group Domain and network
 @cmd domain
 @sudo no
 @sum The dashboard's domain
-@ex fleetwatch domain
+@ex nodrella domain
 
 @cmd domain set NEW
 @sudo yes
 @sum Move the dashboard to a new domain: OPS_PUBLIC_URL, the Caddy site and a safe Caddy reload
 @desc The old domain keeps working as an alias, because agents connect to the address they were installed with. Re-run the agent install command on each VPS, then drop the old domain with --only.
 @opt --only :: serve only NEW, without the old domain
-@ex sudo fleetwatch domain set ops.example.org
+@ex sudo nodrella domain set ops.example.org
 
 @cmd port
 @sudo no
 @sum The local port the server listens on
-@ex fleetwatch port
+@ex nodrella port
 
 @cmd port set N
 @sudo yes
 @sum Move the server to port N (checked free), update Caddy and restart
 @desc If the server or Caddy does not come up on the new port, the old port is put back.
-@ex sudo fleetwatch port set 24816
+@ex sudo nodrella port set 24816
 
 @cmd port random
 @sudo yes
 @sum Move the server to a random free port between 20000 and 39999
-@ex sudo fleetwatch port random
+@ex sudo nodrella port random
 
 @cmd https
 @sudo no
 @sum The HTTPS certificate Caddy serves: issuer, expiry, days left
-@ex fleetwatch https
+@ex nodrella https
 
 @cmd firewall
 @sudo yes
 @sum Open ports 80 and 443 in ufw, firewalld or iptables
 @desc The server's own port stays on loopback and is never opened.
-@ex sudo fleetwatch firewall
+@ex sudo nodrella firewall
 
 @group Updates
 @cmd update [vX.Y.Z]
@@ -237,194 +241,194 @@ catalog() {
 @desc Downloads the release, checks its SHA-256 and that it reports the right version, backs up, keeps the current binary as ops-server.prev, swaps it in atomically and restarts. If the new version does not answer its health check within 30 s, the previous one is put back by itself. Also updates this helper.
 @opt vX.Y.Z :: the release to install
 @opt --force :: reinstall the same version
-@ex sudo fleetwatch update
-@ex sudo fleetwatch update v0.9.160
+@ex sudo nodrella update
+@ex sudo nodrella update v0.9.160
 
 @cmd update --check
 @sudo no
 @sum Is there a newer release? Changes nothing
-@ex fleetwatch update --check
+@ex nodrella update --check
 
 @cmd releases [N]
 @sudo no
 @sum The newest N releases (default 10), the installed one marked
-@ex fleetwatch releases
+@ex nodrella releases
 
 @cmd changelog [vX.Y.Z]
 @sudo no
 @sum Release notes of the newest release, or of the one given
-@ex fleetwatch changelog v0.9.161
+@ex nodrella changelog v0.9.161
 
 @cmd rollback
 @sudo yes
 @sum Go back to the version that ran before the last update
 @desc Swaps ops-server and ops-server.prev, so a second rollback undoes the first.
-@ex sudo fleetwatch rollback
+@ex sudo nodrella rollback
 
 @cmd autoupdate on|off
 @sudo yes
 @sum Turn scheduled updates on or off (a systemd timer, daily around 04:30)
 @desc A release that failed and was rolled back is not tried again by the timer.
 @opt TIME :: with on: when to run, e.g. `autoupdate on 05:00`
-@ex sudo fleetwatch autoupdate on
+@ex sudo nodrella autoupdate on
 
 @cmd autoupdate status
 @sudo no
 @sum Whether scheduled updates are on, and the next run
-@ex fleetwatch autoupdate status
+@ex nodrella autoupdate status
 
 @group Data
 @cmd backup
 @sudo yes
 @sum Back up the data now, consistently while the server runs
-@desc Writes /var/lib/ops-server/backups/fleetwatch-backup-DATE.tar.gz (mode 600): the databases (copied with SQLite's VACUUM INTO), the secret key and the rest of the data directory. Settings are not in it; use export for that.
-@ex sudo fleetwatch backup
+@desc Writes /var/lib/ops-server/backups/nodrella-backup-DATE.tar.gz (mode 600): the databases (copied with SQLite's VACUUM INTO), the secret key and the rest of the data directory. Settings are not in it; use export for that.
+@ex sudo nodrella backup
 
 @cmd backups
 @sudo yes
 @sum List the backups with their size and date
-@ex sudo fleetwatch backups
+@ex sudo nodrella backups
 
 @cmd restore FILE
 @sudo yes
 @sum Restore a backup: asks first, backs up the current data, restores, restarts
-@opt FILE :: a path, or a name from `fleetwatch backups`
-@ex sudo fleetwatch restore fleetwatch-backup-20261208-031500.tar.gz
+@opt FILE :: a path, or a name from `nodrella backups`
+@ex sudo nodrella restore nodrella-backup-20261208-031500.tar.gz
 
 @cmd backup prune [KEEP]
 @sudo yes
-@sum Delete all but the newest KEEP backups (default FLEETWATCH_BACKUP_KEEP, else 14)
-@ex sudo fleetwatch backup prune 7
+@sum Delete all but the newest KEEP backups (default NODRELLA_BACKUP_KEEP, else 14)
+@ex sudo nodrella backup prune 7
 
 @cmd backup schedule [TIME|off]
 @sudo yes
 @sum Show or change the daily automatic backup (default 03:15), or turn it off
-@desc Each automatic backup also prunes old ones down to FLEETWATCH_BACKUP_KEEP.
+@desc Each automatic backup also prunes old ones down to NODRELLA_BACKUP_KEEP.
 @opt TIME :: HH:MM, or any systemd calendar expression, e.g. "Sun 02:00"
-@ex sudo fleetwatch backup schedule 02:30
+@ex sudo nodrella backup schedule 02:30
 
 @cmd export FILE
 @sudo yes
 @sum A full, portable export: data and settings
 @desc The export holds secrets (the secret key, password hashes, notification credentials): keep it safe. Bring it to a new server with import.
-@ex sudo fleetwatch export /root/fleetwatch-export.tar.gz
+@ex sudo nodrella export /root/nodrella-export.tar.gz
 
 @cmd import FILE
 @sudo yes
 @sum Import an export (or a backup), also on a new server
-@desc Install Fleetwatch on the new server first. The local port and data directory are kept; the domain comes from the export, and Caddy follows.
-@ex sudo fleetwatch import /root/fleetwatch-export.tar.gz
+@desc Install Nodrella on the new server first. The local port and data directory are kept; the domain comes from the export, and Caddy follows.
+@ex sudo nodrella import /root/nodrella-export.tar.gz
 
 @cmd db
 @sudo yes
 @sum Open an SQLite shell on the database, as the service user
 @desc Needs the sqlite3 package. Changes are live: take a backup first.
-@ex sudo fleetwatch db
+@ex sudo nodrella db
 
 @cmd db check
 @sudo yes
 @sum Integrity check of every database
-@ex sudo fleetwatch db check
+@ex sudo nodrella db check
 
 @cmd db vacuum
 @sudo yes
 @sum Compact every database (safe while the server runs)
-@ex sudo fleetwatch db vacuum
+@ex sudo nodrella db vacuum
 
 @cmd reset
 @sudo yes
 @sum Wipe all data and start over with the setup wizard (type the name to confirm; backs up first)
-@ex sudo fleetwatch reset
+@ex sudo nodrella reset
 
 @group Users and admin
 @cmd setup-code
 @sudo yes
 @sum Show the one-time setup code of a fresh install
-@ex sudo fleetwatch setup-code
+@ex sudo nodrella setup-code
 
 @cmd create-admin USERNAME
 @sudo yes
 @sum Create the owner account from the console instead of the setup wizard
-@ex sudo fleetwatch create-admin alice
+@ex sudo nodrella create-admin alice
 
 @cmd reset-password [USERNAME]
 @sudo yes
 @sum Set a new password for the owner (default) or a team member; signs them out
-@ex sudo fleetwatch reset-password
+@ex sudo nodrella reset-password
 
 @cmd reset-2fa [USERNAME]
 @sudo yes
 @sum Turn off 2FA for the owner (default) or a team member; signs them out
-@ex sudo fleetwatch reset-2fa bob
+@ex sudo nodrella reset-2fa bob
 
 @cmd unlock [USERNAME]
 @sudo yes
 @sum Re-enable a disabled team member, or without a name clear sign-in lockouts (restarts the server)
-@ex sudo fleetwatch unlock bob
+@ex sudo nodrella unlock bob
 
 @cmd users
 @sudo yes
 @sum The owner and team members: role, 2FA, state, last sign-in
-@ex sudo fleetwatch users
+@ex sudo nodrella users
 
 @cmd sessions
 @sudo yes
 @sum Who is signed in, from where
-@ex sudo fleetwatch sessions
+@ex sudo nodrella sessions
 
 @cmd logout-all
 @sudo yes
 @sum Sign out every session
-@ex sudo fleetwatch logout-all
+@ex sudo nodrella logout-all
 
 @cmd audit [N]
 @sudo yes
 @sum The N most recent security events (default 30)
-@ex sudo fleetwatch audit 100
+@ex sudo nodrella audit 100
 
 @group Maintenance
 @cmd cleanup
 @sudo yes
 @sum Remove backups beyond the ones kept, the rollback binary and leftover temp files
-@ex sudo fleetwatch cleanup
+@ex sudo nodrella cleanup
 
 @cmd fix-permissions
 @sudo yes
 @sum Reset owners and modes of the binary, data, backups, settings and Caddy site
-@ex sudo fleetwatch fix-permissions
+@ex sudo nodrella fix-permissions
 
 @cmd repair
 @sudo yes
 @sum Re-run the safe parts of the installer: service, update helper, timers, Caddy site, completion
-@ex sudo fleetwatch repair
+@ex sudo nodrella repair
 
 @cmd self-update
 @sudo yes
 @sum Update only this helper command, from the newest release
-@ex sudo fleetwatch self-update
+@ex sudo nodrella self-update
 
 @cmd support-bundle [FILE]
 @sudo yes
 @sum An archive with status, doctor, recent logs and settings, secrets masked
-@desc Look through it before sharing it. Default: /root/fleetwatch-support-DATE.
-@ex sudo fleetwatch support-bundle
+@desc Look through it before sharing it. Default: /root/nodrella-support-DATE.
+@ex sudo nodrella support-bundle
 
 @cmd exec -- ARGS
 @sudo yes
 @sum Run ops-server's own CLI as the service user, with the settings loaded
-@ex sudo fleetwatch exec -- version
+@ex sudo nodrella exec -- version
 
 @cmd uninstall
 @sudo yes
 @sum Remove the server, its service, Caddy site and this helper; keep the data and settings
-@ex sudo fleetwatch uninstall
+@ex sudo nodrella uninstall
 
 @cmd uninstall --purge
 @sudo yes
 @sum Remove everything, data and settings too (type the name to confirm)
 @desc A last export is written to /root first, unless --no-backup is given.
 @opt --no-backup :: do not write the last export
-@ex sudo fleetwatch uninstall --purge
+@ex sudo nodrella uninstall --purge
 EOF
 }
 
@@ -467,16 +471,16 @@ main() {
 	SELF="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "$0")"
 	# Temp dirs live under one per-run dir, removed on exit (tmpdir runs in $(...) subshells,
 	# so it cannot add to a list here).
-	FW_TMP="$(mktemp -d /tmp/fleetwatch.XXXXXX)"
+	FW_TMP="$(mktemp -d /tmp/nodrella.XXXXXX)"
 	TMPS=("$FW_TMP")
 	trap 'for t in "${TMPS[@]+"${TMPS[@]}"}"; do rm -rf "$t"; done' EXIT
 
 	need_root() { [ "$(id -u)" -eq 0 ] || die "Run with sudo: sudo $APP $CMDLINE"; }
-	need_installed() { [ -x "$BIN" ] || die "Fleetwatch is not installed here (no $BIN). Install it: curl -fsSL $INSTALL_URL | sudo bash -s -- --domain ops.example.com"; }
+	need_installed() { [ -x "$BIN" ] || die "Nodrella is not installed here (no $BIN). Install it: curl -fsSL $INSTALL_URL | sudo bash -s -- --domain ops.example.com"; }
 	tmpdir() { mktemp -d "$FW_TMP/t.XXXXXX"; }
 	lock() {
 		exec 9>"$LOCK"
-		flock -n 9 || die "Another fleetwatch update, backup or restore is running; try again when it is done."
+		flock -n 9 || die "Another nodrella update, backup or restore is running; try again when it is done."
 	}
 	confirm() {
 		[ "$YES" -eq 1 ] && return 0
@@ -537,8 +541,8 @@ main() {
 		[ "$SOURCE" = off ] && UPDATES_OFF=1
 		case "$SOURCE" in "" | off) SOURCE="$DEFAULT_SOURCE" ;; esac
 		SOURCE="${SOURCE%/}"
-		PROXY="$(envget FLEETWATCH_PROXY caddy)"
-		KEEP="$(envget FLEETWATCH_BACKUP_KEEP 14)"
+		PROXY="$(envget NODRELLA_PROXY caddy)"
+		KEEP="$(envget NODRELLA_BACKUP_KEEP 14)"
 		[[ "$KEEP" =~ ^[1-9][0-9]*$ ]] || KEEP=14
 	}
 	is_secret_key() { [[ "$1" =~ (SECRET|KEY|TOKEN|PASS|HASH|PRIVATE|CREDENTIAL) ]]; }
@@ -591,22 +595,22 @@ main() {
 			return 1
 		} ;;
 		ADMIN_PASSWORD_HASH) [[ "$v" == '$argon2id$'* ]] || {
-			echo "ADMIN_PASSWORD_HASH must be an argon2id hash (sudo fleetwatch exec -- hash-password)"
+			echo "ADMIN_PASSWORD_HASH must be an argon2id hash (sudo nodrella exec -- hash-password)"
 			return 1
 		} ;;
-		FLEETWATCH_PROXY) [[ "$v" == caddy || "$v" == none ]] || {
-			echo "FLEETWATCH_PROXY must be caddy or none"
+		NODRELLA_PROXY) [[ "$v" == caddy || "$v" == none ]] || {
+			echo "NODRELLA_PROXY must be caddy or none"
 			return 1
 		} ;;
-		FLEETWATCH_DOMAIN_ALIASES)
+		NODRELLA_DOMAIN_ALIASES)
 			local d
 			for d in ${v//,/ }; do is_domain "$d" || {
-				echo "FLEETWATCH_DOMAIN_ALIASES: $d is not a domain"
+				echo "NODRELLA_DOMAIN_ALIASES: $d is not a domain"
 				return 1
 			}; done
 			;;
-		FLEETWATCH_BACKUP_KEEP) [[ "$v" =~ ^[1-9][0-9]{0,3}$ ]] || {
-			echo "FLEETWATCH_BACKUP_KEEP must be a number from 1 to 9999"
+		NODRELLA_BACKUP_KEEP) [[ "$v" =~ ^[1-9][0-9]{0,3}$ ]] || {
+			echo "NODRELLA_BACKUP_KEEP must be a number from 1 to 9999"
 			return 1
 		} ;;
 		*) [[ "$k" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || {
@@ -692,11 +696,11 @@ main() {
 	restart_app() { # [VERSION]
 		systemctl restart "$SVC"
 		if wait_health 30 "${1:-}"; then
-			ok "Fleetwatch $(health_version) is up and healthy"
+			ok "Nodrella $(health_version) is up and healthy"
 			return 0
 		fi
-		bad "Fleetwatch did not answer its health check ($HEALTH_URL) within 30 s"
-		hint "check: fleetwatch logs 50   and   sudo fleetwatch doctor"
+		bad "Nodrella did not answer its health check ($HEALTH_URL) within 30 s"
+		hint "check: nodrella logs 50   and   sudo nodrella doctor"
 		return 1
 	}
 	latest_tag() {
@@ -816,7 +820,7 @@ main() {
 	site_render() { # OUT
 		"$BIN" caddy-config "$DOMAIN" "$LISTEN" >"$1"
 		local aliases
-		aliases="$(envget FLEETWATCH_DOMAIN_ALIASES)"
+		aliases="$(envget NODRELLA_DOMAIN_ALIASES)"
 		if [ -n "$aliases" ]; then
 			local esc="${DOMAIN//./\\.}"
 			sed -i "s/^$esc {\$/$DOMAIN, ${aliases//,/, } {/" "$1"
@@ -844,7 +848,7 @@ main() {
 	}
 
 	# ------------------------------------------------------------------------- backups
-	backup_files() { ls -1t "$BACKUPS"/fleetwatch-backup-*.tar.gz 2>/dev/null || true; }
+	backup_files() { ls -1t "$BACKUPS"/{nodrella,fleetwatch}-backup-*.tar.gz 2>/dev/null || true; }
 	# do_backup KIND [LABEL] [OUT]: KIND backup (data) or export (data + settings). Prints the file.
 	do_backup() {
 		local kind="$1" label="${2:-}" out="${3:-}" stage need avail
@@ -852,7 +856,7 @@ main() {
 		install -d -m 0700 -o root -g root "$BACKUPS"
 		need="$(dir_size --exclude=backups "$DATA")"
 		avail="$(df -PB1 "$BACKUPS" | awk 'NR == 2 { print $4 }')"
-		[ "$avail" -gt $((need + need / 5)) ] || die "Not enough free disk for a backup: need about $(human "$need"), $(human "$avail") free. Free space or run: sudo fleetwatch cleanup"
+		[ "$avail" -gt $((need + need / 5)) ] || die "Not enough free disk for a backup: need about $(human "$need"), $(human "$avail") free. Free space or run: sudo nodrella cleanup"
 		stage="$(cd / && runuser -u "$SVC_USER" -- mktemp -d "$DATA/.snapshot.XXXXXX")"
 		TMPS+=("$stage")
 		as_app snapshot "$stage/db" >/dev/null
@@ -861,14 +865,14 @@ main() {
 			--exclude='./*.db' --exclude='./*.db-wal' --exclude='./*.db-shm' --exclude=./update-request -cf - . | tar -C "$stage/data" -xpf -
 		mv "$stage"/db/* "$stage/data/"
 		rmdir "$stage/db"
-		printf 'kind=%s\nversion=%s\ncreated=%s\nhost=%s\n' "$kind" "$(installed_version)" "$(date -Is)" "$(hostname)" >"$stage/FLEETWATCH"
-		local parts=(FLEETWATCH data)
+		printf 'kind=%s\nversion=%s\ncreated=%s\nhost=%s\n' "$kind" "$(installed_version)" "$(date -Is)" "$(hostname)" >"$stage/NODRELLA"
+		local parts=(NODRELLA data)
 		if [ "$kind" = export ]; then
 			mkdir "$stage/settings"
 			install -m 0600 "$ENV_FILE" "$stage/settings/ops-server.env"
 			parts+=(settings)
 		fi
-		[ -n "$out" ] || out="$BACKUPS/fleetwatch-backup-$(date +%Y%m%d-%H%M%S)${label:+-$label}.tar.gz"
+		[ -n "$out" ] || out="$BACKUPS/nodrella-backup-$(date +%Y%m%d-%H%M%S)${label:+-$label}.tar.gz"
 		(umask 077 && tar -C "$stage" -czf "$out.part" "${parts[@]}")
 		tar -tzf "$out.part" >/dev/null || die "The backup could not be read back; it was not kept."
 		mv -f "$out.part" "$out"
@@ -879,14 +883,14 @@ main() {
 	resolve_archive() { # NAME → path
 		local f="$1"
 		[ -f "$f" ] || [ ! -f "$BACKUPS/$f" ] || f="$BACKUPS/$f"
-		[ -f "$f" ] || die "No such file: $1 (see: sudo fleetwatch backups)"
+		[ -f "$f" ] || die "No such file: $1 (see: sudo nodrella backups)"
 		f="$(readlink -f "$f")"
 		local list
 		list="$(tar -tzf "$f" 2>/dev/null)" || die "$1 is not a readable .tar.gz archive."
-		grep -qxE '(\./)?FLEETWATCH' <<<"$list" && grep -qE '^(\./)?data/ops\.db$' <<<"$list" || die "$1 is not a Fleetwatch backup or export."
+		grep -qxE '(\./)?(NODRELLA|FLEETWATCH)' <<<"$list" && grep -qE '^(\./)?data/ops\.db$' <<<"$list" || die "$1 is not a Nodrella backup or export."
 		printf '%s' "$f"
 	}
-	archive_meta() { tar -xzOf "$1" FLEETWATCH 2>/dev/null | sed -n "s/^$2=//p"; }
+	archive_meta() { { tar -xzOf "$1" NODRELLA 2>/dev/null || tar -xzOf "$1" FLEETWATCH 2>/dev/null; } | sed -n "s/^$2=//p"; }
 	# restore_data ARCHIVE: replace the data directory's contents (not backups) with the archive's. Leaves the server stopped.
 	restore_data() {
 		local ex x
@@ -913,8 +917,8 @@ main() {
 	service_unit() {
 		cat <<EOF
 [Unit]
-Description=Fleetwatch central server
-Documentation=https://github.com/nourddinak/fleetwatch
+Description=Nodrella central server
+Documentation=https://github.com/nourddinak/nodrella
 After=network-online.target
 Wants=network-online.target
 
@@ -1004,7 +1008,7 @@ WantedBy=timers.target"
 			[ "${sudos[$i]}" = yes ] && shown="sudo $APP $shown" || shown="$APP $shown"
 			[ ${#shown} -gt "$w" ] && w=${#shown}
 		done
-		printf '%sFleetwatch server command%s (helper %s)\n\n' "$C_B" "$C_0" "$FW_VERSION"
+		printf '%sNodrella server command%s (helper %s)\n\n' "$C_B" "$C_0" "$FW_VERSION"
 		printf 'Usage: %s <command> [options]    Add --yes to answer yes to questions (for scripts).\n' "$APP"
 		for i in "${!cmds[@]}"; do
 			if [ "${groups[$i]}" != "$last" ]; then
@@ -1055,11 +1059,11 @@ WantedBy=timers.target"
 	help_markdown() {
 		local cmd sudo sum desc opts exs group last="" o e
 		cat <<EOF
-# Fleetwatch server commands
+# Nodrella server commands
 
-\`fleetwatch\` runs, checks, fixes, updates and removes the Fleetwatch central server
+\`nodrella\` runs, checks, fixes, updates and removes the Nodrella central server
 (\`ops-server\`) on a Linux VPS with systemd. The installer puts it in
-\`/usr/local/bin/fleetwatch\`, with bash completion.
+\`/usr/local/bin/nodrella\`, with bash completion.
 
 - Commands marked **sudo: yes** change the system or read the settings file: run them
   with \`sudo\`. Without it they say so instead of failing halfway.
@@ -1068,8 +1072,8 @@ WantedBy=timers.target"
 - Settings are read from \`/etc/ops-server.env\`; the data lives in \`/var/lib/ops-server\`,
   backups in \`/var/lib/ops-server/backups\`.
 
-This file is generated from the helper itself (\`fleetwatch help --markdown\`), so it
-always lists exactly what \`fleetwatch help\` lists.
+This file is generated from the helper itself (\`nodrella help --markdown\`), so it
+always lists exactly what \`nodrella help\` lists.
 
 ## Contents
 
@@ -1104,8 +1108,8 @@ EOF
 		local words
 		words="$(catalog_records | cut -d $'\x1e' -f1 | awk '{ print $1 }' | sort -u | tr '\n' ' ')"
 		cat <<EOF
-# bash completion for fleetwatch (generated by: fleetwatch completion)
-_fleetwatch() {
+# bash completion for nodrella (generated by: nodrella completion)
+_nodrella() {
 	local cur="\${COMP_WORDS[COMP_CWORD]}" cmd="\${COMP_WORDS[1]:-}" sub="\${COMP_WORDS[2]:-}"
 	if [ "\$COMP_CWORD" -eq 1 ]; then
 		COMPREPLY=(\$(compgen -W "$words" -- "\$cur"))
@@ -1130,7 +1134,7 @@ _fleetwatch() {
 	uninstall) COMPREPLY=(\$(compgen -W "--purge --no-backup" -- "\$cur")) ;;
 	esac
 }
-complete -F _fleetwatch fleetwatch
+complete -F _nodrella nodrella
 EOF
 	}
 
@@ -1167,17 +1171,17 @@ EOF
 				"$(json_str "$PUBLIC_URL")" "$(json_str "$DOMAIN")" "$(json_str "$LISTEN")" "${PORT:-0}" "$(json_str "$since")" "$secs" "${mem:-null}" "${pid:-0}"
 		else
 			if [ "$state" = active ] && [ "$up" = true ]; then
-				ok "Fleetwatch is running and healthy"
+				ok "Nodrella is running and healthy"
 			elif [ "$state" = active ]; then
-				bad "Fleetwatch is running but does not answer its health check"
-				hint "fleetwatch logs 50"
+				bad "Nodrella is running but does not answer its health check"
+				hint "nodrella logs 50"
 			else
-				bad "Fleetwatch is $state"
-				hint "sudo fleetwatch start"
+				bad "Nodrella is $state"
+				hint "sudo nodrella start"
 			fi
 			printf '  %-9s %s\n' "URL" "${PUBLIC_URL:-unknown}"
 			if [ -n "$latest" ] && ver_gt "$latest" "$ver"; then
-				printf '  %-9s v%s  (%s is available: sudo fleetwatch update)\n' "Version" "$ver" "$latest"
+				printf '  %-9s v%s  (%s is available: sudo nodrella update)\n' "Version" "$ver" "$latest"
 			else
 				printf '  %-9s v%s\n' "Version" "$ver"
 			fi
@@ -1204,11 +1208,11 @@ EOF
 		local cur latest
 		cur="$(installed_version)"
 		echo "ops-server  v$cur"
-		echo "fleetwatch  ${FW_VERSION/#dev/dev (from the repository)}"
+		echo "nodrella  ${FW_VERSION/#dev/dev (from the repository)}"
 		if [ "$UPDATES_OFF" -eq 1 ]; then
 			echo "latest      (update checks are off: OPS_UPDATE_SOURCE=off)"
 		elif latest="$(latest_tag)"; then
-			if ver_gt "$latest" "$cur"; then echo "latest      $latest  (update with: sudo fleetwatch update)"; else echo "latest      $latest  (up to date)"; fi
+			if ver_gt "$latest" "$cur"; then echo "latest      $latest  (update with: sudo nodrella update)"; else echo "latest      $latest  (up to date)"; fi
 		else
 			echo "latest      unknown (could not reach $SOURCE)"
 		fi
@@ -1238,8 +1242,8 @@ EOF
 		else
 			printf '%-14s %s\n' "Backups" "$BACKUPS"
 		fi
-		printf '%-14s %s\n' "Auto backup" "$(unit_enabled fleetwatch-backup.timer && echo "on ($(timer_calendar fleetwatch-backup))" || echo off)"
-		printf '%-14s %s\n' "Auto update" "$(unit_enabled fleetwatch-autoupdate.timer && echo "on ($(timer_calendar fleetwatch-autoupdate))" || echo off)"
+		printf '%-14s %s\n' "Auto backup" "$(unit_enabled nodrella-backup.timer && echo "on ($(timer_calendar nodrella-backup))" || echo off)"
+		printf '%-14s %s\n' "Auto update" "$(unit_enabled nodrella-autoupdate.timer && echo "on ($(timer_calendar nodrella-autoupdate))" || echo off)"
 		printf '%-14s %s\n' "Proxy" "$([ "$PROXY" = caddy ] && echo "Caddy, site $SITE" || echo "none (your own)")"
 		printf '%-14s %s\n' "Releases" "$SOURCE$([ "$UPDATES_OFF" -eq 0 ] || echo ' (checks off)')"
 	}
@@ -1252,7 +1256,7 @@ EOF
 			addr="$(awk '{ print $4 }' <<<"$line")"
 			proc="$(grep -o 'users:(("[^"]*"' <<<"$line" | cut -d'"' -f2 || true)"
 			if [ "${addr##*:}" = "$PORT" ]; then
-				printf '%-10s %-24s %s\n' "Fleetwatch" "$addr" "${proc:-?}"
+				printf '%-10s %-24s %s\n' "Nodrella" "$addr" "${proc:-?}"
 			elif [ "$proc" = caddy ]; then
 				printf '%-10s %-24s %s\n' "Caddy" "$addr" "$proc"
 			fi
@@ -1287,40 +1291,40 @@ EOF
 			for x; do hint "$x"; done
 			warns=$((warns + 1))
 		}
-		[ "$root" -eq 1 ] || note "Not running as root: some checks are skipped" "sudo fleetwatch doctor"
+		[ "$root" -eq 1 ] || note "Not running as root: some checks are skipped" "sudo nodrella doctor"
 
-		v="$("$BIN" version 2>/dev/null)" && pass "ops-server v$v installed at $BIN" || fail "$BIN does not run" "sudo fleetwatch update --force"
-		if unit_active "$SVC"; then pass "service $SVC is running"; else fail "service $SVC is $(svc_state)" "sudo fleetwatch start" "fleetwatch logs 50"; fi
-		if unit_enabled "$SVC"; then pass "starts on boot"; else fail "does not start on boot" "sudo fleetwatch enable"; fi
-		if healthy; then pass "health check OK ($HEALTH_URL)"; else fail "health check fails ($HEALTH_URL)" "fleetwatch logs 50" "sudo fleetwatch restart"; fi
+		v="$("$BIN" version 2>/dev/null)" && pass "ops-server v$v installed at $BIN" || fail "$BIN does not run" "sudo nodrella update --force"
+		if unit_active "$SVC"; then pass "service $SVC is running"; else fail "service $SVC is $(svc_state)" "sudo nodrella start" "nodrella logs 50"; fi
+		if unit_enabled "$SVC"; then pass "starts on boot"; else fail "does not start on boot" "sudo nodrella enable"; fi
+		if healthy; then pass "health check OK ($HEALTH_URL)"; else fail "health check fails ($HEALTH_URL)" "nodrella logs 50" "sudo nodrella restart"; fi
 
 		local l
 		l="$(ss -ltnpH "sport = :$PORT" 2>/dev/null || true)"
 		if [ -z "$l" ]; then
-			fail "nothing listens on port $PORT" "sudo fleetwatch restart"
+			fail "nothing listens on port $PORT" "sudo nodrella restart"
 		elif [ "$root" -eq 1 ] && [[ "$l" != *'"ops-server"'* ]]; then
-			fail "port $PORT is taken by another program: $(grep -o 'users:(("[^"]*"' <<<"$l" | cut -d'"' -f2)" "sudo fleetwatch port random"
+			fail "port $PORT is taken by another program: $(grep -o 'users:(("[^"]*"' <<<"$l" | cut -d'"' -f2)" "sudo nodrella port random"
 		else
-			pass "port $PORT is Fleetwatch's"
+			pass "port $PORT is Nodrella's"
 		fi
 
 		if [ "$root" -eq 1 ]; then
 			if [ ! -f "$ENV_FILE" ]; then
-				fail "settings file $ENV_FILE is missing" "sudo fleetwatch repair"
+				fail "settings file $ENV_FILE is missing" "sudo nodrella repair"
 			else
 				local out
 				if out="$(check_env_file "$ENV_FILE" 2>&1)"; then
 					pass "settings file is complete and valid"
 					[ -z "$out" ] || printf '%s\n' "$out" | sed 's/^/  /'
 				else
-					fail "settings file has problems:" "sudo fleetwatch config check" "sudo fleetwatch config"
+					fail "settings file has problems:" "sudo nodrella config check" "sudo nodrella config"
 					printf '%s\n' "$out" | sed 's/^/      /'
 				fi
-				[ "$(stat -c '%U:%G %a' "$ENV_FILE")" = "root:$SVC_USER 640" ] && pass "settings file is root:$SVC_USER 640" || fail "settings file is $(stat -c '%U:%G %a' "$ENV_FILE"), should be root:$SVC_USER 640" "sudo fleetwatch fix-permissions"
+				[ "$(stat -c '%U:%G %a' "$ENV_FILE")" = "root:$SVC_USER 640" ] && pass "settings file is root:$SVC_USER 640" || fail "settings file is $(stat -c '%U:%G %a' "$ENV_FILE"), should be root:$SVC_USER 640" "sudo nodrella fix-permissions"
 			fi
-			if [ -d "$DATA" ] && [ "$(stat -c '%U %a' "$DATA")" = "$SVC_USER 700" ]; then pass "data directory $DATA is $SVC_USER, 700"; else fail "data directory $DATA has the wrong owner or mode" "sudo fleetwatch fix-permissions"; fi
+			if [ -d "$DATA" ] && [ "$(stat -c '%U %a' "$DATA")" = "$SVC_USER 700" ]; then pass "data directory $DATA is $SVC_USER, 700"; else fail "data directory $DATA has the wrong owner or mode" "sudo nodrella fix-permissions"; fi
 			if [ -z "$(envget OPS_SECRET_KEY)" ]; then
-				[ "$(stat -c '%U %a' "$DATA/secret.key" 2>/dev/null)" = "$SVC_USER 600" ] && pass "secret key is private (600)" || fail "secret key $DATA/secret.key is missing or readable by others" "sudo fleetwatch fix-permissions"
+				[ "$(stat -c '%U %a' "$DATA/secret.key" 2>/dev/null)" = "$SVC_USER 600" ] && pass "secret key is private (600)" || fail "secret key $DATA/secret.key is missing or readable by others" "sudo nodrella fix-permissions"
 			fi
 		fi
 
@@ -1330,26 +1334,26 @@ EOF
 		if [ -z "$avail" ]; then
 			note "cannot see the disk of $DATA"
 		elif [ "$avail" -lt 1048576 ] || [ "$pct" -ge 95 ]; then
-			fail "disk almost full: $(human $((avail * 1024))) free ($pct% used)" "sudo fleetwatch cleanup" "sudo fleetwatch disk"
+			fail "disk almost full: $(human $((avail * 1024))) free ($pct% used)" "sudo nodrella cleanup" "sudo nodrella disk"
 		elif [ "$pct" -ge 85 ]; then
-			note "disk is $pct% full ($(human $((avail * 1024))) free)" "sudo fleetwatch disk"
+			note "disk is $pct% full ($(human $((avail * 1024))) free)" "sudo nodrella disk"
 		else
 			pass "disk space OK ($(human $((avail * 1024))) free)"
 		fi
 
 		if [ "$PROXY" != caddy ]; then
-			pass "Caddy not managed (FLEETWATCH_PROXY=none): your own proxy must send $DOMAIN to $LISTEN"
+			pass "Caddy not managed (NODRELLA_PROXY=none): your own proxy must send $DOMAIN to $LISTEN"
 		elif ! command -v caddy >/dev/null; then
-			fail "Caddy is not installed" "re-run the install command, or: sudo fleetwatch config set FLEETWATCH_PROXY none"
+			fail "Caddy is not installed" "re-run the install command, or: sudo nodrella config set NODRELLA_PROXY none"
 		else
 			unit_active caddy && pass "Caddy is running" || fail "Caddy is not running" "sudo systemctl start caddy" "journalctl -u caddy -n 30"
 			if [ -f "$SITE" ]; then
-				[ "$(stat -c %a "$SITE")" = 644 ] && pass "Caddy site $SITE exists (644)" || fail "Caddy site $SITE is not 644" "sudo fleetwatch fix-permissions"
-				grep -qs "reverse_proxy $LISTEN" "$SITE" && pass "Caddy proxies to $LISTEN" || fail "Caddy site does not proxy to $LISTEN" "sudo fleetwatch repair"
+				[ "$(stat -c %a "$SITE")" = 644 ] && pass "Caddy site $SITE exists (644)" || fail "Caddy site $SITE is not 644" "sudo nodrella fix-permissions"
+				grep -qs "reverse_proxy $LISTEN" "$SITE" && pass "Caddy proxies to $LISTEN" || fail "Caddy site does not proxy to $LISTEN" "sudo nodrella repair"
 			else
-				fail "Caddy site $SITE is missing" "sudo fleetwatch repair"
+				fail "Caddy site $SITE is missing" "sudo nodrella repair"
 			fi
-			grep -qxsF "import $SITE" "$CADDYFILE" && pass "Caddyfile imports the site" || fail "$CADDYFILE has no 'import $SITE'" "sudo fleetwatch repair"
+			grep -qxsF "import $SITE" "$CADDYFILE" && pass "Caddyfile imports the site" || fail "$CADDYFILE has no 'import $SITE'" "sudo nodrella repair"
 			if [ "$root" -eq 1 ]; then
 				local vout
 				if vout="$(caddy_validate "$CADDYFILE" 2>&1)"; then pass "Caddy configuration is valid (checked as the caddy user)"; else
@@ -1375,7 +1379,7 @@ EOF
 			else
 				fail "DNS: $DOMAIN points to ${ips% }, not to this server" "point the A/AAAA record of $DOMAIN at this server"
 			fi
-			if [[ "$pub" == *'"status":"ok"'* ]]; then pass "https://$DOMAIN answers"; else fail "https://$DOMAIN does not answer" "fleetwatch https" "journalctl -u caddy -n 30"; fi
+			if [[ "$pub" == *'"status":"ok"'* ]]; then pass "https://$DOMAIN answers"; else fail "https://$DOMAIN does not answer" "nodrella https" "journalctl -u caddy -n 30"; fi
 			if cert_info "$DOMAIN"; then
 				if [ "$CERT_DAYS" -lt 7 ]; then
 					fail "HTTPS certificate expires in $CERT_DAYS days ($CERT_ISSUER)" "journalctl -u caddy | grep -i acme"
@@ -1385,10 +1389,10 @@ EOF
 					pass "HTTPS certificate valid for $CERT_DAYS more days ($CERT_ISSUER)"
 				fi
 			else
-				fail "no valid HTTPS certificate on port 443 for $DOMAIN" "make sure DNS points here and ports 80 and 443 are open: sudo fleetwatch firewall"
+				fail "no valid HTTPS certificate on port 443 for $DOMAIN" "make sure DNS points here and ports 80 and 443 are open: sudo nodrella firewall"
 			fi
 		else
-			note "no public domain set (OPS_PUBLIC_URL=$PUBLIC_URL)" "sudo fleetwatch domain set ops.example.com"
+			note "no public domain set (OPS_PUBLIC_URL=$PUBLIC_URL)" "sudo nodrella domain set ops.example.com"
 		fi
 
 		if [ "$root" -eq 1 ]; then
@@ -1397,29 +1401,29 @@ EOF
 			case "$fw" in
 			open) pass "firewall lets ports 80 and 443 in" ;;
 			none) pass "no firewall active on this machine (check your cloud provider's)" ;;
-			*) fail "firewall blocks $fw" "sudo fleetwatch firewall" ;;
+			*) fail "firewall blocks $fw" "sudo nodrella firewall" ;;
 			esac
 		fi
 
-		if [ -f "$UNIT_DIR/ops-server-update.path" ] && unit_active ops-server-update.path; then pass "one-click updates from the dashboard are set up"; else fail "one-click update helper (ops-server-update.path) is missing or stopped" "sudo fleetwatch repair"; fi
+		if [ -f "$UNIT_DIR/ops-server-update.path" ] && unit_active ops-server-update.path; then pass "one-click updates from the dashboard are set up"; else fail "one-click update helper (ops-server-update.path) is missing or stopped" "sudo nodrella repair"; fi
 		if [ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null || true)" = yes ]; then pass "clock is synchronized (2FA codes depend on it)"; else note "clock may not be synchronized; 2FA codes can fail" "sudo timedatectl set-ntp true"; fi
 
 		if [ "$root" -eq 1 ]; then
 			local newest age
 			newest="$(backup_files | head -n1 || true)"
 			if [ -z "$newest" ]; then
-				fail "no backups yet" "sudo fleetwatch backup" "sudo fleetwatch backup schedule 03:15"
+				fail "no backups yet" "sudo nodrella backup" "sudo nodrella backup schedule 03:15"
 			else
 				age=$((($(date +%s) - $(date -r "$newest" +%s)) / 3600))
-				if [ "$age" -le 36 ]; then pass "newest backup is ${age}h old"; else fail "newest backup is $((age / 24)) days old" "sudo fleetwatch backup" "sudo fleetwatch backup schedule"; fi
+				if [ "$age" -le 36 ]; then pass "newest backup is ${age}h old"; else fail "newest backup is $((age / 24)) days old" "sudo nodrella backup" "sudo nodrella backup schedule"; fi
 			fi
-			unit_enabled fleetwatch-backup.timer && pass "automatic backups are on ($(timer_calendar fleetwatch-backup))" || note "automatic backups are off" "sudo fleetwatch backup schedule 03:15"
+			unit_enabled nodrella-backup.timer && pass "automatic backups are on ($(timer_calendar nodrella-backup))" || note "automatic backups are off" "sudo nodrella backup schedule 03:15"
 		fi
 
 		if [ "$UPDATES_OFF" -eq 1 ]; then
 			note "update checks are off (OPS_UPDATE_SOURCE=off)"
 		elif latest="$(latest_tag)"; then
-			if ver_gt "$latest" "${v:-0}"; then note "a newer release is available: $latest (installed v$v)" "fleetwatch changelog $latest" "sudo fleetwatch update"; else pass "up to date (v$v is the newest release)"; fi
+			if ver_gt "$latest" "${v:-0}"; then note "a newer release is available: $latest (installed v$v)" "nodrella changelog $latest" "sudo nodrella update"; else pass "up to date (v$v is the newest release)"; fi
 		else
 			note "could not check for a newer release ($SOURCE)"
 		fi
@@ -1461,16 +1465,16 @@ EOF
 		need_root
 		need_installed
 		systemctl start "$SVC"
-		if wait_health 30; then ok "Fleetwatch $(health_version) started"; else
+		if wait_health 30; then ok "Nodrella $(health_version) started"; else
 			bad "Started, but no health answer within 30 s"
-			hint "fleetwatch logs 50"
+			hint "nodrella logs 50"
 			return 1
 		fi
 	}
 	cmd_stop() {
 		need_root
 		systemctl stop "$SVC"
-		ok "Fleetwatch stopped. Agents keep their logs until it is back: sudo fleetwatch start"
+		ok "Nodrella stopped. Agents keep their logs until it is back: sudo nodrella start"
 	}
 	cmd_restart() {
 		need_root
@@ -1480,12 +1484,12 @@ EOF
 	cmd_enable() {
 		need_root
 		systemctl enable "$SVC" >/dev/null 2>&1
-		ok "Fleetwatch starts on boot"
+		ok "Nodrella starts on boot"
 	}
 	cmd_disable() {
 		need_root
 		systemctl disable "$SVC" >/dev/null 2>&1
-		ok "Fleetwatch no longer starts on boot (it keeps running now; stop it with: sudo fleetwatch stop)"
+		ok "Nodrella no longer starts on boot (it keeps running now; stop it with: sudo nodrella stop)"
 	}
 	cmd_logs() {
 		local n=100 since="" errors=0 file="" follow=1
@@ -1502,14 +1506,14 @@ EOF
 				;;
 			--no-follow) follow=0 && shift ;;
 			*)
-				[[ "$1" =~ ^[0-9]+$ ]] || die "Unknown logs option $1 (see: fleetwatch help logs)"
+				[[ "$1" =~ ^[0-9]+$ ]] || die "Unknown logs option $1 (see: nodrella help logs)"
 				n="$1"
 				shift
 				;;
 			esac
 		done
 		if [ "$(id -u)" -ne 0 ] && ! id -nG | grep -qwE 'adm|systemd-journal|wheel'; then
-			warn "Your user may not see the system journal; if nothing shows, use: sudo fleetwatch $CMDLINE"
+			warn "Your user may not see the system journal; if nothing shows, use: sudo nodrella $CMDLINE"
 		fi
 		local j=(journalctl -u "$SVC" --no-pager)
 		local filter=' (WARN|ERROR) |level=(WARN|ERROR)|panic:|fatal'
@@ -1545,10 +1549,10 @@ EOF
 		case "$sub" in
 		edit)
 			need_root
-			[ -f "$ENV_FILE" ] || die "$ENV_FILE does not exist: sudo fleetwatch repair"
+			[ -f "$ENV_FILE" ] || die "$ENV_FILE does not exist: sudo nodrella repair"
 			local d ed="${VISUAL:-${EDITOR:-}}"
 			[ -n "$ed" ] || ed="$(command -v nano || command -v vim || command -v vi || true)"
-			[ -n "$ed" ] || die "No editor found: set EDITOR, e.g. sudo EDITOR=nano fleetwatch config"
+			[ -n "$ed" ] || die "No editor found: set EDITOR, e.g. sudo EDITOR=nano nodrella config"
 			d="$(tmpdir)"
 			cp -p "$ENV_FILE" "$d/ops-server.env"
 			while :; do
@@ -1566,9 +1570,9 @@ EOF
 			ok "Saved $ENV_FILE"
 			load_env
 			if [ "$LISTEN" != "$old_listen" ] || [ "$PUBLIC_URL" != "$old_url" ]; then
-				caddy_sync || warn "Caddy was not updated; fix it with: sudo fleetwatch repair"
+				caddy_sync || warn "Caddy was not updated; fix it with: sudo nodrella repair"
 			fi
-			if [ "$YES" -eq 1 ] || { [ -t 0 ] && read -r -p "Restart Fleetwatch now to apply? [Y/n] " a && [[ ! "$a" =~ ^[Nn] ]]; }; then restart_app; else echo "Apply later with: sudo fleetwatch restart"; fi
+			if [ "$YES" -eq 1 ] || { [ -t 0 ] && read -r -p "Restart Nodrella now to apply? [Y/n] " a && [[ ! "$a" =~ ^[Nn] ]]; }; then restart_app; else echo "Apply later with: sudo nodrella restart"; fi
 			;;
 		show)
 			need_root
@@ -1576,17 +1580,17 @@ EOF
 			;;
 		get)
 			need_root
-			[ $# -eq 1 ] || die "Usage: sudo fleetwatch config get KEY"
+			[ $# -eq 1 ] || die "Usage: sudo nodrella config get KEY"
 			grep -q "^$1=" "$ENV_FILE" || die "$1 is not set"
 			envget "$1"
 			echo
 			;;
 		set)
 			need_root
-			[ $# -eq 2 ] || die "Usage: sudo fleetwatch config set KEY VALUE"
+			[ $# -eq 2 ] || die "Usage: sudo nodrella config set KEY VALUE"
 			local k="$1" v="$2" msg
 			case "$k" in
-			OPS_LISTEN) die "Change the port with: sudo fleetwatch port set N (it also updates Caddy)" ;;
+			OPS_LISTEN) die "Change the port with: sudo nodrella port set N (it also updates Caddy)" ;;
 			OPS_PUBLIC_URL)
 				local h
 				h="$(url_host "$v")"
@@ -1595,22 +1599,22 @@ EOF
 					return
 				fi
 				;;
-			OPS_DATA_DIR) die "Moving the data directory is not supported here: stop, move it, then edit with: sudo fleetwatch config" ;;
+			OPS_DATA_DIR) die "Moving the data directory is not supported here: stop, move it, then edit with: sudo nodrella config" ;;
 			esac
 			msg="$(validate_kv "$k" "$v")" || die "$msg"
-			[[ " $KNOWN_KEYS " == *" $k "* ]] || confirm "$k is not a setting Fleetwatch knows. Save it anyway?"
+			[[ " $KNOWN_KEYS " == *" $k "* ]] || confirm "$k is not a setting Nodrella knows. Save it anyway?"
 			env_set "$k" "$v"
 			ok "Saved $k$(is_secret_key "$k" && echo ' (****)' || echo "=$v")"
 			load_env
 			case "$k" in
-			FLEETWATCH_*) [ "$k" != FLEETWATCH_PROXY ] && [ "$k" != FLEETWATCH_DOMAIN_ALIASES ] || caddy_sync ;;
+			NODRELLA_*) [ "$k" != NODRELLA_PROXY ] && [ "$k" != NODRELLA_DOMAIN_ALIASES ] || caddy_sync ;;
 			*) restart_app ;;
 			esac
 			;;
 		unset)
 			need_root
-			[ $# -eq 1 ] || die "Usage: sudo fleetwatch config unset KEY"
-			[[ " $REQUIRED_KEYS " != *" $1 "* ]] || die "$1 is required and cannot be removed; change it with: sudo fleetwatch config set $1 VALUE"
+			[ $# -eq 1 ] || die "Usage: sudo nodrella config unset KEY"
+			[[ " $REQUIRED_KEYS " != *" $1 "* ]] || die "$1 is required and cannot be removed; change it with: sudo nodrella config set $1 VALUE"
 			grep -q "^$1=" "$ENV_FILE" || {
 				ok "$1 was not set"
 				return 0
@@ -1618,7 +1622,7 @@ EOF
 			env_unset "$1"
 			ok "Removed $1"
 			load_env
-			case "$1" in FLEETWATCH_*) caddy_sync ;; *) restart_app ;; esac
+			case "$1" in NODRELLA_*) caddy_sync ;; *) restart_app ;; esac
 			;;
 		check)
 			need_root
@@ -1631,10 +1635,10 @@ EOF
 	# ---------------------------------------------------------------- domain / network
 	cmd_domain() {
 		if [ "${1:-}" != set ]; then
-			[ $# -eq 0 ] || die "Usage: fleetwatch domain   or   sudo fleetwatch domain set NEW"
+			[ $# -eq 0 ] || die "Usage: nodrella domain   or   sudo nodrella domain set NEW"
 			[ -n "$DOMAIN" ] && echo "$DOMAIN" || die "No domain set"
 			local al
-			al="$(envget FLEETWATCH_DOMAIN_ALIASES)"
+			al="$(envget NODRELLA_DOMAIN_ALIASES)"
 			[ -z "$al" ] || echo "(also served: ${al//,/, })"
 			return
 		fi
@@ -1651,7 +1655,7 @@ EOF
 		is_domain "$new" || die "Not a domain name: $new"
 		case "${new,,}" in example.com | *.example.com) die "$new is only an example: use your own domain" ;; esac
 		local old="$DOMAIN" aliases old_aliases
-		old_aliases="$(envget FLEETWATCH_DOMAIN_ALIASES)"
+		old_aliases="$(envget NODRELLA_DOMAIN_ALIASES)"
 		aliases="$old_aliases"
 		if [ "$only" -eq 1 ]; then
 			aliases=""
@@ -1669,18 +1673,18 @@ EOF
 		confirm "Serve the dashboard at https://$new${aliases:+ (still also at ${aliases//,/, })}?"
 		local old_url="$PUBLIC_URL"
 		env_set OPS_PUBLIC_URL "https://$new"
-		if [ -n "$aliases" ]; then env_set FLEETWATCH_DOMAIN_ALIASES "$aliases"; else env_unset FLEETWATCH_DOMAIN_ALIASES; fi
+		if [ -n "$aliases" ]; then env_set NODRELLA_DOMAIN_ALIASES "$aliases"; else env_unset NODRELLA_DOMAIN_ALIASES; fi
 		load_env
 		if ! caddy_sync; then
 			env_set OPS_PUBLIC_URL "$old_url"
-			if [ -n "$old_aliases" ]; then env_set FLEETWATCH_DOMAIN_ALIASES "$old_aliases"; else env_unset FLEETWATCH_DOMAIN_ALIASES; fi
+			if [ -n "$old_aliases" ]; then env_set NODRELLA_DOMAIN_ALIASES "$old_aliases"; else env_unset NODRELLA_DOMAIN_ALIASES; fi
 			die "Nothing changed: the settings were put back."
 		fi
 		restart_app || true
 		ok "The dashboard is at https://$new"
 		if [ -n "$aliases" ]; then
 			warn "Agents keep using the address they were installed with, so ${aliases//,/, } still works."
-			hint "re-run the agent install command (Servers → Add server) on each VPS, then: sudo fleetwatch domain set $new --only"
+			hint "re-run the agent install command (Servers → Add server) on each VPS, then: sudo nodrella domain set $new --only"
 		fi
 	}
 	port_free() { [ -z "$(ss -ltnH "sport = :$1" 2>/dev/null)" ]; }
@@ -1703,24 +1707,24 @@ EOF
 			return
 			;;
 		set)
-			[ $# -eq 2 ] || die "Usage: sudo fleetwatch port set N"
+			[ $# -eq 2 ] || die "Usage: sudo nodrella port set N"
 			n="$2"
 			;;
 		random)
 			need_root
 			n="$(random_port)" || die "No free port found between 20000 and 39999"
 			;;
-		*) die "Usage: fleetwatch port | sudo fleetwatch port set N | sudo fleetwatch port random" ;;
+		*) die "Usage: nodrella port | sudo nodrella port set N | sudo nodrella port random" ;;
 		esac
 		need_root
 		need_installed
 		[[ "$n" =~ ^[0-9]+$ ]] && [ "$n" -ge 1024 ] && [ "$n" -le 65535 ] || die "The port must be a number from 1024 to 65535"
 		if [ "$n" = "$PORT" ]; then
-			ok "Fleetwatch already uses port $n"
+			ok "Nodrella already uses port $n"
 			return
 		fi
 		port_free "$n" || die "Port $n is in use: $(ss -ltnpH "sport = :$n" | grep -o 'users:(("[^"]*"' | cut -d'"' -f2 | head -n1)"
-		confirm "Move Fleetwatch from port $PORT to $n? It restarts (a few seconds)."
+		confirm "Move Nodrella from port $PORT to $n? It restarts (a few seconds)."
 		local old="$LISTEN" new="${LISTEN%:*}:$n" d pairs=()
 		env_set OPS_LISTEN "$new"
 		load_env
@@ -1728,7 +1732,7 @@ EOF
 			env_set OPS_LISTEN "$old"
 			load_env
 			restart_app || true
-			die "Fleetwatch did not come up on port $n; it is back on ${old##*:}."
+			die "Nodrella did not come up on port $n; it is back on ${old##*:}."
 		fi
 		d="$(tmpdir)"
 		if status_site_for "$new" "$d/status"; then pairs+=("$STATUS_SITE=$d/status"); fi
@@ -1736,19 +1740,19 @@ EOF
 			env_set OPS_LISTEN "$old"
 			load_env
 			restart_app || true
-			die "Caddy could not be switched to port $n; Fleetwatch is back on ${old##*:}."
+			die "Caddy could not be switched to port $n; Nodrella is back on ${old##*:}."
 		fi
-		ok "Fleetwatch now listens on $new$(caddy_managed && echo ', and Caddy proxies to it')"
+		ok "Nodrella now listens on $new$(caddy_managed && echo ', and Caddy proxies to it')"
 	}
 	cmd_https() {
-		is_domain "$DOMAIN" || die "No domain set: sudo fleetwatch domain set ops.example.com"
+		is_domain "$DOMAIN" || die "No domain set: sudo nodrella domain set ops.example.com"
 		if cert_info "$DOMAIN"; then
 			ok "HTTPS certificate for $DOMAIN"
 			printf '  %-9s %s\n' "Issuer" "$CERT_ISSUER" "Subject" "$CERT_SUBJECT" "Expires" "$CERT_END ($CERT_DAYS days left)"
 			[ "$CERT_DAYS" -ge 20 ] || warn "Caddy renews certificates about 30 days before they expire; check: journalctl -u caddy | grep -i acme"
 		else
 			bad "No valid certificate for $DOMAIN on this machine's port 443"
-			hint "sudo fleetwatch doctor (DNS, Caddy and firewall)"
+			hint "sudo nodrella doctor (DNS, Caddy and firewall)"
 			hint "journalctl -u caddy -n 50 | grep -i -e acme -e tls"
 			return 1
 		fi
@@ -1778,7 +1782,7 @@ EOF
 			ok "iptables now accepts ports 80 and 443"
 			command -v netfilter-persistent >/dev/null && netfilter-persistent save >/dev/null 2>&1 && ok "saved with netfilter-persistent" || warn "These iptables rules are lost on reboot unless you save them (apt install iptables-persistent)"
 		fi
-		echo "Fleetwatch's own port ($PORT) stays on loopback and is never opened."
+		echo "Nodrella's own port ($PORT) stays on loopback and is never opened."
 	}
 
 	# ------------------------------------------------------------------------- updates
@@ -1790,7 +1794,7 @@ EOF
 			--force) force=1 ;;
 			v[0-9]*.[0-9]*.[0-9]*) want="$1" ;;
 			[0-9]*.[0-9]*.[0-9]*) want="v$1" ;;
-			*) die "Unknown update option $1 (see: fleetwatch help update)" ;;
+			*) die "Unknown update option $1 (see: nodrella help update)" ;;
 			esac
 			shift
 		done
@@ -1800,7 +1804,7 @@ EOF
 		if [ "$check" -eq 1 ]; then
 			latest="$(latest_tag)" || die "Could not reach $SOURCE"
 			if ver_gt "$latest" "$cur"; then
-				warn "$latest is available (installed v$cur): sudo fleetwatch update"
+				warn "$latest is available (installed v$cur): sudo nodrella update"
 			else
 				ok "v$cur is the newest release"
 			fi
@@ -1850,7 +1854,7 @@ EOF
 		echo "Restarting on $want…"
 		if restart_app "$want"; then
 			rm -f "$skip"
-			ok "Updated v$cur → $want (the previous version is kept for: sudo fleetwatch rollback)"
+			ok "Updated v$cur → $want (the previous version is kept for: sudo nodrella rollback)"
 			update_helper_from "$want" "$d" || true
 			return 0
 		fi
@@ -1862,25 +1866,25 @@ EOF
 		if restart_app "v$cur"; then
 			bad "$want did not become healthy within 30 s, so it was rolled back: v$cur is running again"
 		else
-			bad "$want failed and v$cur does not answer either. Restore the backup: sudo fleetwatch restore $(basename "$bk")"
+			bad "$want failed and v$cur does not answer either. Restore the backup: sudo nodrella restore $(basename "$bk")"
 		fi
-		hint "see what happened: fleetwatch logs --since \"10 minutes ago\""
+		hint "see what happened: nodrella logs --since \"10 minutes ago\""
 		return 1
 	}
-	update_helper_from() { # TAG DIR: install the release's fleetwatch helper, if it has one
-		download "$SOURCE/download/$1/fleetwatch" "$2/fleetwatch" 2>/dev/null || return 1
-		verify_sum "$2/fleetwatch" "$2/SHA256SUMS" fleetwatch >/dev/null || return 1
-		bash -n "$2/fleetwatch" || return 1
-		cmp -s "$2/fleetwatch" "$HELPER" && return 0
-		install -m 0755 -o root -g root "$2/fleetwatch" "$HELPER.fwnew"
+	update_helper_from() { # TAG DIR: install the release's nodrella helper, if it has one
+		download "$SOURCE/download/$1/nodrella" "$2/nodrella" 2>/dev/null || return 1
+		verify_sum "$2/nodrella" "$2/SHA256SUMS" nodrella >/dev/null || return 1
+		bash -n "$2/nodrella" || return 1
+		cmp -s "$2/nodrella" "$HELPER" && return 0
+		install -m 0755 -o root -g root "$2/nodrella" "$HELPER.fwnew"
 		mv -f "$HELPER.fwnew" "$HELPER"
 		"$HELPER" completion >"$COMPLETION" 2>/dev/null || true
-		ok "fleetwatch helper updated to $1"
+		ok "nodrella helper updated to $1"
 	}
 	gh_repo() { [[ "$SOURCE" =~ ^https://github\.com/([^/]+)/([^/]+)/releases$ ]] && printf '%s/%s' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"; }
 	cmd_releases() {
 		local n="${1:-10}" repo json cur tag date
-		[[ "$n" =~ ^[0-9]+$ ]] || die "Usage: fleetwatch releases [N]"
+		[[ "$n" =~ ^[0-9]+$ ]] || die "Usage: nodrella releases [N]"
 		repo="$(gh_repo)" || die "Releases can be listed only from GitHub (OPS_UPDATE_SOURCE is $SOURCE)"
 		json="$(curl -fsSL --max-time 15 -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$repo/releases?per_page=$n")" || die "Could not reach GitHub"
 		cur="v$(installed_version)"
@@ -1888,7 +1892,7 @@ EOF
 			[ -n "$tag" ] || continue
 			if [ "$tag" = "$cur" ]; then printf '%s* %-10s %s  (installed)%s\n' "$C_OK" "$tag" "$date" "$C_0"; else printf '  %-10s %s\n' "$tag" "$date"; fi
 		done < <(paste <(grep -o '"tag_name": *"[^"]*"' <<<"$json" | cut -d'"' -f4) <(grep -o '"published_at": *"[^"]*"' <<<"$json" | cut -d'"' -f4 | cut -c1-10))
-		echo "Install one with: sudo fleetwatch update vX.Y.Z"
+		echo "Install one with: sudo nodrella update vX.Y.Z"
 	}
 	cmd_changelog() {
 		local repo url json
@@ -1908,7 +1912,7 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 	cmd_rollback() {
 		need_root
 		need_installed
-		[ -x "$BIN.prev" ] || die "No previous version is kept ($BIN.prev). Install a specific one: sudo fleetwatch update vX.Y.Z"
+		[ -x "$BIN.prev" ] || die "No previous version is kept ($BIN.prev). Install a specific one: sudo nodrella update vX.Y.Z"
 		local cur prev
 		cur="$(installed_version)"
 		prev="$("$BIN.prev" version 2>/dev/null)" || die "$BIN.prev does not run"
@@ -1928,25 +1932,25 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 	cmd_autoupdate() {
 		case "${1:-status}" in
 		status)
-			if unit_enabled fleetwatch-autoupdate.timer; then
-				ok "Automatic updates are on ($(timer_calendar fleetwatch-autoupdate), next: $(next_run fleetwatch-autoupdate))"
+			if unit_enabled nodrella-autoupdate.timer; then
+				ok "Automatic updates are on ($(timer_calendar nodrella-autoupdate), next: $(next_run nodrella-autoupdate))"
 			else
-				echo "Automatic updates are off. Turn them on: sudo fleetwatch autoupdate on"
+				echo "Automatic updates are off. Turn them on: sudo nodrella autoupdate on"
 			fi
 			;;
 		on)
 			need_root
 			local cal
 			cal="$(calendar_of "${2:-04:30}")"
-			set_timer fleetwatch-autoupdate "Fleetwatch automatic update" "$HELPER update --yes --auto" "$cal" 1h
+			set_timer nodrella-autoupdate "Nodrella automatic update" "$HELPER update --yes --auto" "$cal" 1h
 			ok "Automatic updates are on ($cal, within an hour of it). A release that fails is rolled back and not retried."
 			;;
 		off)
 			need_root
-			systemctl disable --now fleetwatch-autoupdate.timer >/dev/null 2>&1 || true
+			systemctl disable --now nodrella-autoupdate.timer >/dev/null 2>&1 || true
 			ok "Automatic updates are off"
 			;;
-		*) die "Usage: fleetwatch autoupdate [on [TIME]|off|status]" ;;
+		*) die "Usage: nodrella autoupdate [on [TIME]|off|status]" ;;
 		esac
 	}
 
@@ -1964,7 +1968,7 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 			return
 			;;
 		"") ;;
-		*) die "Usage: sudo fleetwatch backup [prune [KEEP] | schedule [TIME|off]]" ;;
+		*) die "Usage: sudo nodrella backup [prune [KEEP] | schedule [TIME|off]]" ;;
 		esac
 		need_root
 		need_installed
@@ -1972,7 +1976,7 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 		local f
 		f="$(do_backup backup)"
 		[ "$QUIET" -eq 1 ] || ok "Backup written: $f ($(human "$(stat -c %s "$f")"))"
-		if [ -n "$(envget OPS_SECRET_KEY)" ]; then warn "OPS_SECRET_KEY is set in $ENV_FILE and is not in backups: keep it safe, or use: sudo fleetwatch export"; fi
+		if [ -n "$(envget OPS_SECRET_KEY)" ]; then warn "OPS_SECRET_KEY is set in $ENV_FILE and is not in backups: keep it safe, or use: sudo nodrella export"; fi
 		[ "$AUTO" -eq 0 ] || YES=1 cmd_backup_prune "$KEEP" >/dev/null
 	}
 	cmd_backups() {
@@ -1983,7 +1987,7 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 			any=1
 			printf '%-62s %9s  %s\n' "$(basename "$f")" "$(human "$(stat -c %s "$f")")" "$(date -r "$f" '+%Y-%m-%d %H:%M')"
 		done < <(backup_files)
-		[ "$any" -eq 1 ] || echo "No backups yet in $BACKUPS. Make one: sudo fleetwatch backup"
+		[ "$any" -eq 1 ] || echo "No backups yet in $BACKUPS. Make one: sudo nodrella backup"
 	}
 	cmd_backup_prune() {
 		need_root
@@ -2003,50 +2007,50 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 	cmd_backup_schedule() {
 		case "${1:-}" in
 		"")
-			if unit_enabled fleetwatch-backup.timer; then
-				ok "Automatic backup: $(timer_calendar fleetwatch-backup), keeping the newest $KEEP (next: $(next_run fleetwatch-backup))"
+			if unit_enabled nodrella-backup.timer; then
+				ok "Automatic backup: $(timer_calendar nodrella-backup), keeping the newest $KEEP (next: $(next_run nodrella-backup))"
 			else
-				echo "Automatic backups are off. Turn them on: sudo fleetwatch backup schedule 03:15"
+				echo "Automatic backups are off. Turn them on: sudo nodrella backup schedule 03:15"
 			fi
 			;;
 		off)
 			need_root
-			systemctl disable --now fleetwatch-backup.timer >/dev/null 2>&1 || true
+			systemctl disable --now nodrella-backup.timer >/dev/null 2>&1 || true
 			ok "Automatic backups are off"
 			;;
 		*)
 			need_root
 			local cal
 			cal="$(calendar_of "$1")"
-			set_timer fleetwatch-backup "Fleetwatch automatic backup" "$HELPER backup --yes --auto --quiet" "$cal" 10m
-			ok "Automatic backup at $cal, keeping the newest $KEEP (change: sudo fleetwatch config set FLEETWATCH_BACKUP_KEEP N)"
+			set_timer nodrella-backup "Nodrella automatic backup" "$HELPER backup --yes --auto --quiet" "$cal" 10m
+			ok "Automatic backup at $cal, keeping the newest $KEEP (change: sudo nodrella config set NODRELLA_BACKUP_KEEP N)"
 			;;
 		esac
 	}
 	cmd_restore() {
 		need_root
 		need_installed
-		[ $# -eq 1 ] || die "Usage: sudo fleetwatch restore FILE (see: sudo fleetwatch backups)"
+		[ $# -eq 1 ] || die "Usage: sudo nodrella restore FILE (see: sudo nodrella backups)"
 		local f v pre
 		f="$(resolve_archive "$1")"
 		v="$(archive_meta "$f" version)"
-		echo "Backup: $(basename "$f") (Fleetwatch v${v:-?}, $(archive_meta "$f" created))"
-		[ -z "$v" ] || ! ver_gt "$v" "$(installed_version)" || warn "It was made by a newer version (v$v) than the installed one; update first: sudo fleetwatch update v$v"
+		echo "Backup: $(basename "$f") (Nodrella v${v:-?}, $(archive_meta "$f" created))"
+		[ -z "$v" ] || ! ver_gt "$v" "$(installed_version)" || warn "It was made by a newer version (v$v) than the installed one; update first: sudo nodrella update v$v"
 		confirm "Replace the current data with this backup? The current data is backed up first."
 		lock
 		pre="$(do_backup backup pre-restore)"
 		ok "Current data saved: $pre"
 		restore_data "$f"
 		systemctl start "$SVC"
-		if wait_health 30; then ok "Restored $(basename "$f"); Fleetwatch $(health_version) is up"; else
-			bad "Restored, but Fleetwatch does not answer. Undo with: sudo fleetwatch restore $(basename "$pre")"
+		if wait_health 30; then ok "Restored $(basename "$f"); Nodrella $(health_version) is up"; else
+			bad "Restored, but Nodrella does not answer. Undo with: sudo nodrella restore $(basename "$pre")"
 			return 1
 		fi
 	}
 	cmd_export() {
 		need_root
 		need_installed
-		[ $# -eq 1 ] || die "Usage: sudo fleetwatch export FILE"
+		[ $# -eq 1 ] || die "Usage: sudo nodrella export FILE"
 		local out="$1"
 		[[ "$out" == /* ]] || out="$PWD/$out"
 		[[ "$out" == *.tar.gz ]] || out="$out.tar.gz"
@@ -2055,18 +2059,18 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 		do_backup export "" "$out" >/dev/null
 		ok "Exported data and settings to $out ($(human "$(stat -c %s "$out")"), mode 600)"
 		warn "It contains secrets (the secret key, password hashes, notification credentials): keep it safe."
-		echo "On the new server: install Fleetwatch, copy the file over, then: sudo fleetwatch import $(basename "$out")"
+		echo "On the new server: install Nodrella, copy the file over, then: sudo nodrella import $(basename "$out")"
 	}
 	cmd_import() {
 		need_root
 		need_installed
-		[ $# -eq 1 ] || die "Usage: sudo fleetwatch import FILE"
+		[ $# -eq 1 ] || die "Usage: sudo nodrella import FILE"
 		local f kind v line k val
 		f="$(resolve_archive "$1")"
 		kind="$(archive_meta "$f" kind)"
 		v="$(archive_meta "$f" version)"
-		echo "Import: $(basename "$f") ($kind from $(archive_meta "$f" host), Fleetwatch v${v:-?})"
-		[ -z "$v" ] || ! ver_gt "$v" "$(installed_version)" || die "It was made by v$v, newer than the installed v$(installed_version): update first: sudo fleetwatch update v$v"
+		echo "Import: $(basename "$f") ($kind from $(archive_meta "$f" host), Nodrella v${v:-?})"
+		[ -z "$v" ] || ! ver_gt "$v" "$(installed_version)" || die "It was made by v$v, newer than the installed v$(installed_version): update first: sudo nodrella update v$v"
 		confirm "Replace this server's data$([ "$kind" = export ] && echo ' and settings') with it?"
 		lock
 		if [ -f "$DATA/ops.db" ]; then ok "Current data saved: $(do_backup backup pre-import)"; fi
@@ -2084,11 +2088,11 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 			done <"$d/settings/ops-server.env"
 			ok "Settings imported (this server keeps its own port and data directory)"
 			load_env
-			caddy_sync || warn "Caddy was not updated; fix it with: sudo fleetwatch repair"
+			caddy_sync || warn "Caddy was not updated; fix it with: sudo nodrella repair"
 		fi
 		systemctl start "$SVC"
-		if wait_health 30; then ok "Imported; Fleetwatch $(health_version) is up at ${PUBLIC_URL:-$HEALTH_URL}"; else
-			bad "Imported, but Fleetwatch does not answer: fleetwatch logs 50"
+		if wait_health 30; then ok "Imported; Nodrella $(health_version) is up at ${PUBLIC_URL:-$HEALTH_URL}"; else
+			bad "Imported, but Nodrella does not answer: nodrella logs 50"
 			return 1
 		fi
 		[ "$kind" = export ] && is_domain "$DOMAIN" && echo "Point $DOMAIN's DNS at this server; agents reconnect by themselves once it does."
@@ -2100,18 +2104,18 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 		case "${1:-}" in
 		"")
 			command -v sqlite3 >/dev/null || die "The sqlite3 shell is not installed: sudo apt install sqlite3"
-			warn "Changes here are live. Back up first: sudo fleetwatch backup"
+			warn "Changes here are live. Back up first: sudo nodrella backup"
 			cd / && exec runuser -u "$SVC_USER" -- sqlite3 "$DATA/ops.db"
 			;;
 		check) as_app db-check && ok "Every database passed the integrity check" ;;
 		vacuum) as_app db-vacuum && ok "Databases compacted" ;;
-		*) die "Usage: sudo fleetwatch db [check|vacuum]" ;;
+		*) die "Usage: sudo nodrella db [check|vacuum]" ;;
 		esac
 	}
 	cmd_reset() {
 		need_root
 		need_installed
-		warn "This deletes ALL Fleetwatch data: accounts, servers, apps, logs, metrics, incidents, settings made in the dashboard."
+		warn "This deletes ALL Nodrella data: accounts, servers, apps, logs, metrics, incidents, settings made in the dashboard."
 		warn "Agents on your VPSs lose their pairing and must be installed again."
 		confirm_name
 		lock
@@ -2121,8 +2125,8 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 		local since
 		since="$(date '+%Y-%m-%d %H:%M:%S')"
 		systemctl start "$SVC"
-		wait_health 30 || die "Fleetwatch did not start after the reset: fleetwatch logs 50"
-		ok "All data deleted; Fleetwatch starts fresh"
+		wait_health 30 || die "Nodrella did not start after the reset: nodrella logs 50"
+		ok "All data deleted; Nodrella starts fresh"
 		show_setup_code "$since"
 	}
 
@@ -2136,7 +2140,7 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 		done
 		if [ -n "$code" ]; then
 			ok "Setup code: $code"
-			echo "  Open ${PUBLIC_URL:-the dashboard}, enter it and create the owner account (or: sudo fleetwatch create-admin NAME)."
+			echo "  Open ${PUBLIC_URL:-the dashboard}, enter it and create the owner account (or: sudo nodrella create-admin NAME)."
 		else
 			return 1
 		fi
@@ -2145,9 +2149,9 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 		need_root
 		need_installed
 		if as_app users 2>/dev/null | grep -q '(no owner yet)'; then
-			show_setup_code || die "No setup code in the log since the last start; restart to get a new one: sudo fleetwatch restart"
+			show_setup_code || die "No setup code in the log since the last start; restart to get a new one: sudo nodrella restart"
 		else
-			ok "Setup is done: an owner account exists. Lost the password? sudo fleetwatch reset-password"
+			ok "Setup is done: an owner account exists. Lost the password? sudo nodrella reset-password"
 		fi
 	}
 	cmd_unlock() {
@@ -2157,7 +2161,7 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 			as_app unlock "$1"
 		else
 			echo "Sign-in lockouts (after repeated failed sign-ins) are kept in memory per address for 15 minutes."
-			confirm "Restart Fleetwatch to clear them now?"
+			confirm "Restart Nodrella to clear them now?"
 			restart_app
 		fi
 	}
@@ -2214,14 +2218,14 @@ print((r.get("body") or "(no notes)").strip())' <<<"$json"
 		# One-click updates from the dashboard: the server drops DATA/update-request and this
 		# root unit installs that release (or syncs Caddy for status pages, or installs ffmpeg).
 		write_if_changed "$UNIT_DIR/ops-server-update.service" "[Unit]
-Description=Fleetwatch self-update (requested from the dashboard)
+Description=Nodrella self-update (requested from the dashboard)
 
 [Service]
 Type=oneshot
 EnvironmentFile=$ENV_FILE
 ExecStart=$BIN self-update" || true
 		write_if_changed "$UNIT_DIR/ops-server-update.path" "[Unit]
-Description=Watch for update requests from the Fleetwatch dashboard
+Description=Watch for update requests from the Nodrella dashboard
 
 [Path]
 PathExists=$DATA/update-request
@@ -2234,16 +2238,16 @@ WantedBy=multi-user.target" || true
 		ok "systemd units in place ($SVC.service, ops-server-update.path)"
 		# Timers keep their schedule; their service files follow this helper.
 		local cal
-		cal="$(timer_calendar fleetwatch-backup)"
+		cal="$(timer_calendar nodrella-backup)"
 		if [ -n "$cal" ]; then
-			set_timer fleetwatch-backup "Fleetwatch automatic backup" "$HELPER backup --yes --auto --quiet" "$cal" 10m
-			unit_enabled fleetwatch-backup.timer || true
+			set_timer nodrella-backup "Nodrella automatic backup" "$HELPER backup --yes --auto --quiet" "$cal" 10m
+			unit_enabled nodrella-backup.timer || true
 		elif [ "$install" -eq 1 ]; then
-			set_timer fleetwatch-backup "Fleetwatch automatic backup" "$HELPER backup --yes --auto --quiet" "*-*-* 03:15:00" 10m
-			ok "daily backup at 03:15 (change: sudo fleetwatch backup schedule)"
+			set_timer nodrella-backup "Nodrella automatic backup" "$HELPER backup --yes --auto --quiet" "*-*-* 03:15:00" 10m
+			ok "daily backup at 03:15 (change: sudo nodrella backup schedule)"
 		fi
-		cal="$(timer_calendar fleetwatch-autoupdate)"
-		[ -z "$cal" ] || set_timer fleetwatch-autoupdate "Fleetwatch automatic update" "$HELPER update --yes --auto" "$cal" 1h
+		cal="$(timer_calendar nodrella-autoupdate)"
+		[ -z "$cal" ] || set_timer nodrella-autoupdate "Nodrella automatic update" "$HELPER update --yes --auto" "$cal" 1h
 		if [ -d /etc/bash_completion.d ]; then
 			cmd_completion >"$COMPLETION.fwnew" && chmod 644 "$COMPLETION.fwnew" && mv -f "$COMPLETION.fwnew" "$COMPLETION"
 			ok "bash completion in $COMPLETION"
@@ -2258,7 +2262,7 @@ WantedBy=multi-user.target" || true
 		if [ "$install" -eq 1 ] || [ "$changed" -eq 1 ] || ! unit_active "$SVC"; then
 			restart_app
 		else
-			ok "Fleetwatch is running"
+			ok "Nodrella is running"
 		fi
 	}
 	cmd_self_update() {
@@ -2267,11 +2271,11 @@ WantedBy=multi-user.target" || true
 		tag="$(latest_tag)" || die "Could not find the newest release at $SOURCE"
 		d="$(tmpdir)"
 		download "$SOURCE/download/$tag/SHA256SUMS" "$d/SHA256SUMS" || die "Could not download the release's checksums"
-		if ! download "$SOURCE/download/$tag/fleetwatch" "$d/fleetwatch" 2>/dev/null; then die "$tag has no fleetwatch helper attached"; fi
-		verify_sum "$d/fleetwatch" "$d/SHA256SUMS" fleetwatch || exit 1
-		bash -n "$d/fleetwatch" || die "The downloaded helper does not parse; not installed"
-		if cmp -s "$d/fleetwatch" "$HELPER"; then
-			ok "The fleetwatch helper is up to date ($tag)"
+		if ! download "$SOURCE/download/$tag/nodrella" "$d/nodrella" 2>/dev/null; then die "$tag has no nodrella helper attached"; fi
+		verify_sum "$d/nodrella" "$d/SHA256SUMS" nodrella || exit 1
+		bash -n "$d/nodrella" || die "The downloaded helper does not parse; not installed"
+		if cmp -s "$d/nodrella" "$HELPER"; then
+			ok "The nodrella helper is up to date ($tag)"
 			return
 		fi
 		update_helper_from "$tag" "$d"
@@ -2282,7 +2286,7 @@ WantedBy=multi-user.target" || true
 		old="$(backup_files | tail -n +$((KEEP + 1)))"
 		while IFS= read -r f; do [ -z "$f" ] || items+=("$f"); done <<<"$old"
 		[ ! -f "$BIN.prev" ] || items+=("$BIN.prev")
-		for f in "$DATA"/.snapshot.* "$DATA"/.restore.* "$BACKUPS"/*.part /tmp/fleetwatch.*; do [ ! -e "$f" ] || [ "$f" = "$FW_TMP" ] || items+=("$f"); done
+		for f in "$DATA"/.snapshot.* "$DATA"/.restore.* "$BACKUPS"/*.part /tmp/nodrella.*; do [ ! -e "$f" ] || [ "$f" = "$FW_TMP" ] || items+=("$f"); done
 		if [ "${#items[@]}" -eq 0 ]; then
 			ok "Nothing to clean up"
 			return
@@ -2300,10 +2304,10 @@ WantedBy=multi-user.target" || true
 	cmd_support_bundle() {
 		need_root
 		need_installed
-		local out="${1:-/root/fleetwatch-support-$(date +%Y%m%d-%H%M%S)}" d run
+		local out="${1:-/root/nodrella-support-$(date +%Y%m%d-%H%M%S)}" d run
 		out="${out%.zip}"
 		out="${out%.tar.gz}"
-		d="$(tmpdir)/fleetwatch-support"
+		d="$(tmpdir)/nodrella-support"
 		mkdir -p "$d"
 		run() { NO_COLOR=1 bash "$SELF" --no-color "$@" 2>&1 | mask_text || true; }
 		run status >"$d/status.txt"
@@ -2318,7 +2322,7 @@ WantedBy=multi-user.target" || true
 		journalctl -u caddy -n 300 --no-pager 2>&1 | mask_text >"$d/caddy.log" || true
 		{
 			systemctl cat "$SVC" ops-server-update.path 2>&1 || true
-			systemctl list-timers 'fleetwatch-*' --no-pager 2>&1 || true
+			systemctl list-timers 'nodrella-*' --no-pager 2>&1 || true
 		} >"$d/units.txt"
 		{
 			echo "# $SITE"
@@ -2335,10 +2339,10 @@ WantedBy=multi-user.target" || true
 			uptime
 		} >"$d/system.txt" 2>&1
 		if command -v zip >/dev/null; then
-			(cd "$(dirname "$d")" && zip -qr "$out.zip" fleetwatch-support)
+			(cd "$(dirname "$d")" && zip -qr "$out.zip" nodrella-support)
 			out="$out.zip"
 		else
-			tar -C "$(dirname "$d")" -czf "$out.tar.gz" fleetwatch-support
+			tar -C "$(dirname "$d")" -czf "$out.tar.gz" nodrella-support
 			out="$out.tar.gz"
 		fi
 		chmod 600 "$out"
@@ -2349,7 +2353,7 @@ WantedBy=multi-user.target" || true
 		need_root
 		need_installed
 		[ "${1:-}" != -- ] || shift
-		[ $# -gt 0 ] || die "Usage: sudo fleetwatch exec -- ARGS (e.g. exec -- version)"
+		[ $# -gt 0 ] || die "Usage: sudo nodrella exec -- ARGS (e.g. exec -- version)"
 		as_app "$@"
 	}
 	cmd_uninstall() {
@@ -2363,17 +2367,17 @@ WantedBy=multi-user.target" || true
 			esac
 		done
 		if [ "$purge" -eq 1 ]; then
-			warn "This removes Fleetwatch completely: the server, its data ($DATA), settings ($ENV_FILE), backups and the $SVC_USER user."
+			warn "This removes Nodrella completely: the server, its data ($DATA), settings ($ENV_FILE), backups and the $SVC_USER user."
 			[ "$nobackup" -eq 1 ] || echo "  A last export (data + settings) is written to /root first."
 			confirm_name
 		else
-			confirm "Remove Fleetwatch from this machine? Data ($DATA) and settings ($ENV_FILE) are kept."
+			confirm "Remove Nodrella from this machine? Data ($DATA) and settings ($ENV_FILE) are kept."
 		fi
 		lock
 		local final=""
 		if [ -f "$DATA/ops.db" ] && [ -x "$BIN" ] && [ "$nobackup" -eq 0 ]; then
 			if [ "$purge" -eq 1 ]; then
-				final="/root/fleetwatch-final-export-$(date +%Y%m%d-%H%M%S).tar.gz"
+				final="/root/nodrella-final-export-$(date +%Y%m%d-%H%M%S).tar.gz"
 				do_backup export "" "$final" >/dev/null
 				ok "Last export: $final"
 			else
@@ -2381,10 +2385,10 @@ WantedBy=multi-user.target" || true
 			fi
 		fi
 		local u
-		for u in fleetwatch-autoupdate.timer fleetwatch-backup.timer ops-server-update.path "$SVC"; do systemctl disable --now "$u" >/dev/null 2>&1 || true; done
-		for u in "$SVC.service" ops-server-update.service ops-server-update.path fleetwatch-backup.service fleetwatch-backup.timer fleetwatch-autoupdate.service fleetwatch-autoupdate.timer; do rm -f "$UNIT_DIR/$u"; done
+		for u in nodrella-autoupdate.timer nodrella-backup.timer ops-server-update.path "$SVC"; do systemctl disable --now "$u" >/dev/null 2>&1 || true; done
+		for u in "$SVC.service" ops-server-update.service ops-server-update.path nodrella-backup.service nodrella-backup.timer nodrella-autoupdate.service nodrella-autoupdate.timer; do rm -f "$UNIT_DIR/$u"; done
 		systemctl daemon-reload
-		systemctl reset-failed "$SVC" ops-server-update.service fleetwatch-backup.service fleetwatch-autoupdate.service >/dev/null 2>&1 || true
+		systemctl reset-failed "$SVC" ops-server-update.service nodrella-backup.service nodrella-autoupdate.service >/dev/null 2>&1 || true
 		ok "Service and timers removed"
 		if [ -f "$SITE" ] || [ -f "$STATUS_SITE" ] || grep -qsE "^import ($SITE|$STATUS_SITE)\$|^# >>> fleetwatch" "$CADDYFILE"; then
 			if command -v caddy >/dev/null; then
@@ -2397,20 +2401,59 @@ WantedBy=multi-user.target" || true
 			fi
 		fi
 		rm -f "$BIN" "$BIN.prev" "$BIN.fwnew" "$COMPLETION" "$LOCK"
+		[ ! -L "$OLD_HELPER" ] || rm -f "$OLD_HELPER"
 		if [ "$purge" -eq 1 ]; then
 			rm -rf "$DATA" "$ENV_FILE"
 			if id "$SVC_USER" >/dev/null 2>&1; then userdel "$SVC_USER" 2>/dev/null || true; fi
 			if getent group "$SVC_USER" >/dev/null; then groupdel "$SVC_USER" 2>/dev/null || true; fi
 			rm -f "$HELPER"
-			ok "Fleetwatch is removed completely${final:+ (the last export is $final)}"
+			ok "Nodrella is removed completely${final:+ (the last export is $final)}"
 		else
 			rm -f "$HELPER"
-			ok "Fleetwatch is removed. Kept: $DATA and $ENV_FILE (reinstall to use them again, or remove them: install.sh --uninstall --purge)"
+			ok "Nodrella is removed. Kept: $DATA and $ENV_FILE (reinstall to use them again, or remove them: install.sh --uninstall --purge)"
 		fi
 		echo "Agents on your VPSs are separate: remove each with  curl -fsSL https://<your-domain>/uninstall.sh | sudo bash"
 	}
 
+	# migrate_old_name: move an install from when this was called Fleetwatch to the new
+	# names. The fleetwatch command stays as a link. Runs once, on the first root command.
+	migrate_old_name() {
+		[ "$(id -u)" -eq 0 ] && [ -f "$OLD_HELPER" ] && [ ! -L "$OLD_HELPER" ] || return 0
+		local n cal tmp
+		if [ "$SELF" = "$OLD_HELPER" ]; then # an update by the old helper put this one at the old path
+			install -m 0755 -o root -g root "$SELF" "$HELPER.fwnew" && mv -f "$HELPER.fwnew" "$HELPER"
+		fi
+		[ -x "$HELPER" ] || return 0
+		if grep -qs '^FLEETWATCH_' "$ENV_FILE"; then
+			tmp="$(mktemp "$ENV_FILE.XXXXXX")"
+			sed 's/^FLEETWATCH_/NODRELLA_/' "$ENV_FILE" >"$tmp"
+			env_perms "$tmp"
+			mv -f "$tmp" "$ENV_FILE"
+		fi
+		for n in backup autoupdate; do
+			[ -f "$UNIT_DIR/fleetwatch-$n.timer" ] || continue
+			cal="$(timer_calendar "fleetwatch-$n")"
+			if [ -n "$cal" ] && unit_enabled "fleetwatch-$n.timer"; then
+				case "$n" in
+				backup) set_timer nodrella-backup "Nodrella automatic backup" "$HELPER backup --yes --auto --quiet" "$cal" 10m ;;
+				autoupdate) set_timer nodrella-autoupdate "Nodrella automatic update" "$HELPER update --yes --auto" "$cal" 1h ;;
+				esac
+			fi
+			systemctl disable --now "fleetwatch-$n.timer" >/dev/null 2>&1 || true
+			rm -f "$UNIT_DIR/fleetwatch-$n.timer" "$UNIT_DIR/fleetwatch-$n.service"
+		done
+		systemctl daemon-reload
+		if [ -d "${COMPLETION%/*}" ]; then
+			rm -f "${COMPLETION%/*}/fleetwatch"
+			cmd_completion >"$COMPLETION"
+			chmod 644 "$COMPLETION"
+		fi
+		ln -s "$HELPER" "$OLD_HELPER.fwnew" && mv -fT "$OLD_HELPER.fwnew" "$OLD_HELPER" # last: a run that stops early starts again
+		echo "Fleetwatch is now called Nodrella: use the nodrella command (fleetwatch still works)." >&2
+	}
+
 	# ------------------------------------------------------------------------ dispatch
+	migrate_old_name
 	load_env
 	local cmd="${1:-help}"
 	[ $# -eq 0 ] || shift

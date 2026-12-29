@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // JournalEntry is the subset of `journalctl -o json` fields we use.

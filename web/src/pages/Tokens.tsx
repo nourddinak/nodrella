@@ -103,7 +103,7 @@ export function TokenSettings() {
           <p className="text-muted">Uptime checks and their state:</p>
           <Snippet text={`curl -H "Authorization: Bearer fwt_…" ${origin}/api/uptime`} />
           <p className="text-muted">Prometheus (prometheus.yml):</p>
-          <Snippet text={`scrape_configs:\n  - job_name: fleetwatch\n    scheme: ${origin.startsWith("https") ? "https" : "http"}\n    metrics_path: /metrics\n    authorization:\n      credentials: fwt_…\n    static_configs:\n      - targets: ["${location.host}"]`} />
+          <Snippet text={`scrape_configs:\n  - job_name: nodrella\n    scheme: ${origin.startsWith("https") ? "https" : "http"}\n    metrics_path: /metrics\n    authorization:\n      credentials: fwt_…\n    static_configs:\n      - targets: ["${location.host}"]`} />
         </div>
       </Card>
 

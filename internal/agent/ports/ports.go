@@ -6,8 +6,8 @@ import (
 
 	gonet "github.com/shirou/gopsutil/v4/net"
 
-	"fleetwatch/internal/agent/procs"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/procs"
+	"nodrella/internal/proto"
 )
 
 // List returns TCP listeners and bound, unconnected UDP sockets.

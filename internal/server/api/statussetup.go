@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/net/publicsuffix"
 
-	"fleetwatch/internal/server/auth"
+	"nodrella/internal/server/auth"
 )
 
 // statusSetup tells the admin exactly which DNS record a page's own domain needs,

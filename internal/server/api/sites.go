@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/dns"
-	"fleetwatch/internal/server/sites"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/dns"
+	"nodrella/internal/server/sites"
 )
 
 func (s *server) siteRoutes(mux *http.ServeMux) {

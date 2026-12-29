@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 // AnalyticsScope lets a sign-in read traffic stats. A client made before it existed may

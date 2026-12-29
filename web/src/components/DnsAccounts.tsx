@@ -230,7 +230,7 @@ export function CloudflareSetup({ clientId, redirectUri, scopes, noAnalytics, on
             <ol className="list-decimal space-y-1.5 pl-5 text-sm text-muted">
               <li>Open <a className="font-medium text-fg underline" href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noreferrer">Cloudflare → API tokens</a> → <b className="text-fg">Create token</b> → <b className="text-fg">Create Custom Token</b>.</li>
               <li>Give it one permission: <b className="text-fg">Account → OAuth Clients → Edit</b> (or Write), for your account. Adding <b className="text-fg">Account → Account Settings → Read</b> too saves you pasting your Account ID. Create it and copy it.</li>
-              <li>Paste it here. Fleetwatch makes the sign-in app with every field and scope filled in. The token is used once and never kept: delete it in Cloudflare afterwards.</li>
+              <li>Paste it here. Nodrella makes the sign-in app with every field and scope filled in. The token is used once and never kept: delete it in Cloudflare afterwards.</li>
             </ol>
             {askAccount && (
               <Field label="Account ID" hint="Cloudflare shows it on any domain's Overview page (bottom right, under API), and in the address bar: dash.cloudflare.com/<Account ID>/…">
@@ -251,7 +251,7 @@ export function CloudflareSetup({ clientId, redirectUri, scopes, noAnalytics, on
             <li>
               Fill in the form:
               <ul className="mt-1.5 space-y-1 text-xs">
-                <li><b className="text-fg">Client Name</b>: Fleetwatch</li>
+                <li><b className="text-fg">Client Name</b>: Nodrella</li>
                 <li><b className="text-fg">Response Type</b>: code</li>
                 <li><b className="text-fg">Grant Type</b>: Authorization Code <i>and</i> Refresh Token</li>
                 <li><b className="text-fg">Token Authentication Method</b>: Client Secret Basic</li>

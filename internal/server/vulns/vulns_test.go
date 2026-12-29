@@ -10,9 +10,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/live"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/live"
 )
 
 func TestLookup(t *testing.T) {

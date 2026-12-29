@@ -14,7 +14,7 @@ import (
 
 	"github.com/coder/websocket"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 // Speak turns text into speech in the calls' voice: 16-bit mono PCM and its sample

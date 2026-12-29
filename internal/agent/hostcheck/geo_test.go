@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func TestGeoScript(t *testing.T) {

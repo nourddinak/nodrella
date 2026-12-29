@@ -11,9 +11,9 @@ import (
 	"regexp"
 	"sync"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/release"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/release"
+	"nodrella/internal/server/valid"
 )
 
 // Agent is the first agent version with the database tool.

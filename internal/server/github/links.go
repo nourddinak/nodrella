@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 // Link is a dashboard user's own GitHub account: who they are there and which of the

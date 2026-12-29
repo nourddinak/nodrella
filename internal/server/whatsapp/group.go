@@ -11,8 +11,8 @@ import (
 	"go.mau.fi/whatsmeow/types"
 	"google.golang.org/protobuf/proto"
 
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // The team group: a WhatsApp group the dashboard made with the team. Incidents are

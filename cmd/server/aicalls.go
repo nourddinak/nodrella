@@ -12,28 +12,28 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/ai"
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/audit"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/commands"
-	"fleetwatch/internal/server/disk"
-	"fleetwatch/internal/server/dns"
-	"fleetwatch/internal/server/docker"
-	"fleetwatch/internal/server/domains"
-	"fleetwatch/internal/server/fleet"
-	"fleetwatch/internal/server/hostadmin"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/logs"
-	"fleetwatch/internal/server/maintenance"
-	"fleetwatch/internal/server/oncall"
-	"fleetwatch/internal/server/security"
-	"fleetwatch/internal/server/sites"
-	"fleetwatch/internal/server/statuspage"
-	"fleetwatch/internal/server/uptime"
-	"fleetwatch/internal/server/valid"
-	"fleetwatch/internal/server/whatsapp"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/ai"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/audit"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/commands"
+	"nodrella/internal/server/disk"
+	"nodrella/internal/server/dns"
+	"nodrella/internal/server/docker"
+	"nodrella/internal/server/domains"
+	"nodrella/internal/server/fleet"
+	"nodrella/internal/server/hostadmin"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/logs"
+	"nodrella/internal/server/maintenance"
+	"nodrella/internal/server/oncall"
+	"nodrella/internal/server/security"
+	"nodrella/internal/server/sites"
+	"nodrella/internal/server/statuspage"
+	"nodrella/internal/server/uptime"
+	"nodrella/internal/server/valid"
+	"nodrella/internal/server/whatsapp"
 )
 
 // The AI on WhatsApp calls: on-call calls about an incident, and calls the team makes
@@ -125,20 +125,20 @@ func (d callDeps) sessionOpening(person, incidentID string, inbound bool, openin
 		notes := d.wa.Waiting(person)
 		switch {
 		case inbound:
-			talk.Instructions = "You are Fleetwatch's voice assistant. " + name + " is calling the dashboard's WhatsApp number to ask about their servers, apps, sites, incidents, logs, uptime or security, or to have an app restarted.\n" + rules
+			talk.Instructions = "You are Nodrella's voice assistant. " + name + " is calling the dashboard's WhatsApp number to ask about their servers, apps, sites, incidents, logs, uptime or security, or to have an app restarted.\n" + rules
 			talk.Tools = kit
 			talk.Opening = name + " is calling. Greet them by name, briefly mention anything urgent (call list_incidents first), and ask what they need."
 		case incidentID == "" && opening != "":
-			talk.Instructions = "You are Fleetwatch's voice assistant, calling " + name + " on WhatsApp for the reason in your first message (a teammate's message, a reminder they asked for). After that they may ask anything about their servers.\n" + rules
+			talk.Instructions = "You are Nodrella's voice assistant, calling " + name + " on WhatsApp for the reason in your first message (a teammate's message, a reminder they asked for). After that they may ask anything about their servers.\n" + rules
 			talk.Tools = kit
 		case incidentID == "":
-			talk.Instructions = "You are Fleetwatch's on-call voice assistant, on a WhatsApp test call with " + name +
-				". Say this is a test call from Fleetwatch to check that calls and the AI work; they may ask anything about their servers to try it.\n" + rules
+			talk.Instructions = "You are Nodrella's on-call voice assistant, on a WhatsApp test call with " + name +
+				". Say this is a test call from Nodrella to check that calls and the AI work; they may ask anything about their servers to try it.\n" + rules
 			talk.Tools = kit
 			talk.Opening = "The test call just connected."
 		default:
 			x, _ := d.incidents.Get(incidentID)
-			talk.Instructions = fmt.Sprintf("You are Fleetwatch's on-call voice assistant, calling %s on WhatsApp about an incident: %q (%s, severity %s) on the server %s, first seen %s ago. get_incident has its details and acknowledge (without an id) acknowledges it.\n%s\n%s",
+			talk.Instructions = fmt.Sprintf("You are Nodrella's on-call voice assistant, calling %s on WhatsApp about an incident: %q (%s, severity %s) on the server %s, first seen %s ago. get_incident has its details and acknowledge (without an id) acknowledges it.\n%s\n%s",
 				name, x.Title, x.Type, x.Severity, d.serverName(x.ServerID), time.Since(time.UnixMilli(x.FirstAt)).Round(time.Minute), d.recentLogs(x)+d.history(x), rules)
 			talk.Tools = kit
 			talk.ProtectOpening = true
@@ -200,7 +200,7 @@ func (d callDeps) afterCall(person, name, how, incidentID string, lines []ai.Lin
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
-	summary, err := d.ai.Summarize(ctx, "phone call between Fleetwatch's on-call AI and "+name, b.String())
+	summary, err := d.ai.Summarize(ctx, "phone call between Nodrella's on-call AI and "+name, b.String())
 	if err != nil {
 		slog.Warn("ai call summary", "err", err)
 	}
@@ -1069,7 +1069,7 @@ func (d *callDeps) message(ctx context.Context, person, text string, audio []byt
 		if n, ok := whatsapp.LanguageNames[wp.Language]; ok {
 			lang = "Answer in " + n + ", or in the language they write in if it is another."
 		}
-		c = &ai.Chat{Tools: d.toolkit(person, name, ""), Instructions: "You are Fleetwatch's assistant on WhatsApp, chatting with " + name +
+		c = &ai.Chat{Tools: d.toolkit(person, name, ""), Instructions: "You are Nodrella's assistant on WhatsApp, chatting with " + name +
 			" about their servers, apps, sites, incidents, logs, uptime and security. They may also send voice notes: answer what they say.\n" +
 			`- This is a chat: short, plain answers; a few short lines or a small list is fine, no markdown headings or tables.
 - Use the tools for every fact. Never invent numbers or events; if a tool has nothing, say so.

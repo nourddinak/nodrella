@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/ai"
-	"fleetwatch/internal/server/statuspage"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/ai"
+	"nodrella/internal/server/statuspage"
+	"nodrella/internal/server/valid"
 )
 
 // Status page updates from WhatsApp ("tell customers we're fixing it"): the AI gets the

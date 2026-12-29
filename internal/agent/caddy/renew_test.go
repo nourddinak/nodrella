@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func testCert(t *testing.T, until time.Time) *tls.Certificate {
@@ -82,7 +82,7 @@ func TestRenew(t *testing.T) {
 	if !res.OK || res.NotAfter != leaf.NotAfter.UnixMilli() {
 		t.Fatal("renewed", res)
 	}
-	if left, _ := filepath.Glob(filepath.Join(root, "certificates", "*", "*.fleetwatch-renew-*")); len(left) != 0 {
+	if left, _ := filepath.Glob(filepath.Join(root, "certificates", "*", "*.nodrella-renew-*")); len(left) != 0 {
 		t.Fatal("the set-aside copy is cleaned up", left)
 	}
 	if r := Renew(context.Background(), proto.CertRenew{RunID: "r3", Host: "other.org"}); r.OK || !strings.Contains(r.Error, "no stored certificate") {

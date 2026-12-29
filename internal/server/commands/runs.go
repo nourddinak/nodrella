@@ -5,9 +5,9 @@ import (
 	"errors"
 	"strings"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/logs"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/logs"
+	"nodrella/internal/server/valid"
 )
 
 const runCols = `id, app_id, command_id, name, preview, cwd, run_as, started_at, COALESCE(finished_at, 0), status, exit_code, stdout, stderr, error, initiated_by`

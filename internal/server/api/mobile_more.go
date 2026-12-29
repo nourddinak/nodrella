@@ -5,11 +5,11 @@ import (
 	"slices"
 	"time"
 
-	"fleetwatch/internal/server/audit"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/metrics"
-	"fleetwatch/internal/server/mobile"
-	"fleetwatch/internal/server/oncall"
+	"nodrella/internal/server/audit"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/metrics"
+	"nodrella/internal/server/mobile"
+	"nodrella/internal/server/oncall"
 )
 
 // mobileMoreRoutes: what the phone app shows besides alerts: the fleet at a glance (also

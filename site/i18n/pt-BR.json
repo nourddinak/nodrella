@@ -1,12 +1,12 @@
 {
   "name": "Português",
-  "title": "Fleetwatch: monitoramento auto-hospedado para seus servidores VPS",
+  "title": "Nodrella: monitoramento auto-hospedado para seus servidores VPS",
   "desc": "Monitore todos os seus VPS, apps, logs e sites em um painel hospedado por você. Alertas, plantão, páginas de status e reinício com um clique. Grátis.",
   "h1": "Saiba que caiu antes dos seus clientes",
-  "sub": "O Fleetwatch monitora os apps de todos os seus servidores em um painel que você mesmo hospeda. Ele encontra os apps, avisa quando um deles falha e permite reiniciá-lo pelo celular.",
+  "sub": "O Nodrella monitora os apps de todos os seus servidores em um painel que você mesmo hospeda. Ele encontra os apps, avisa quando um deles falha e permite reiniciá-lo pelo celular.",
   "note": "Grátis em casa e no trabalho. Funciona no Ubuntu e no Debian.",
   "ui": { "copy": "Copiar", "copied": "Copiado", "github": "Ver no GitHub", "install": "Instalar", "docs": "Documentação", "commands": "Comandos", "releases": "Versões", "problem": "Relatar um problema", "license": "Licença", "language": "Idioma", "skip": "Ir para o conteúdo" },
-  "shots": { "overview": "Visão geral do Fleetwatch: cinco servidores, seus apps, incidentes abertos e uso de recursos", "logs": "Logs de todos os servidores, ao vivo e com busca", "status": "Uma página de status que seus clientes podem consultar" },
+  "shots": { "overview": "Visão geral do Nodrella: cinco servidores, seus apps, incidentes abertos e uso de recursos", "logs": "Logs de todos os servidores, ao vivo e com busca", "status": "Uma página de status que seus clientes podem consultar" },
   "night": {
     "h": "Uma queda às 03:12, resolvida às 03:16",
     "p": "Um exemplo do que acontece quando um app falha de madrugada.",
@@ -43,16 +43,16 @@
   "faq": {
     "h": "Perguntas",
     "items": [
-      ["O Fleetwatch é gratuito?", "Sim. Você pode usá-lo de graça, em casa e no trabalho, em quantos servidores quiser. Não é permitido vender nem compartilhar cópias."],
+      ["O Nodrella é gratuito?", "Sim. Você pode usá-lo de graça, em casa e no trabalho, em quantos servidores quiser. Não é permitido vender nem compartilhar cópias."],
       ["É código aberto?", "O código-fonte está disponível. Você pode ler, alterar para uso próprio e enviar melhorias no GitHub, mas a licença não permite publicar sua própria versão."],
       ["Do que eu preciso?", "Um VPS pequeno com Ubuntu 22.04 ou Debian 12, ou mais recente, e um domínio. Os servidores monitorados precisam dos mesmos sistemas, em Intel, AMD ou ARM."],
       ["Quais apps ele monitora?", "Tudo o que roda com PM2, systemd ou Docker, sites estáticos servidos pelo Caddy e qualquer endereço web. A linguagem de programação não importa."],
-      ["E se o servidor do Fleetwatch cair?", "Seus apps continuam rodando e os agentes guardam os logs recentes até ele voltar. Enquanto isso você não recebe alertas, então use um VPS diferente do dos seus apps."],
+      ["E se o servidor do Nodrella cair?", "Seus apps continuam rodando e os agentes guardam os logs recentes até ele voltar. Enquanto isso você não recebe alertas, então use um VPS diferente do dos seus apps."],
       ["Como atualizar ou remover?", "A atualização leva um clique no painel. A remoção leva um comando, e seus apps não são alterados."]
     ]
   },
   "change": "Troque ops.example.com pelo seu próprio domínio antes de executar.",
-  "help": { "h": "Ajude a melhorar", "p": "O Fleetwatch cresce com quem o usa. Não é preciso programar para ajudar.", "items": ["Relatar um problema ou sugerir uma ideia", "Corrigir ou adicionar uma tradução", "Enviar uma alteração de código"] },
+  "help": { "h": "Ajude a melhorar", "p": "O Nodrella cresce com quem o usa. Não é preciso programar para ajudar.", "items": ["Relatar um problema ou sugerir uma ideia", "Corrigir ou adicionar uma tradução", "Enviar uma alteração de código"] },
   "end": "Instale com um único comando",
   "readme": { "english": "A documentação completa está em inglês.", "website": "Site" }
 }

@@ -1,4 +1,4 @@
-// Command ops-server is the central Fleetwatch server: API, WebSockets and the embedded UI.
+// Command ops-server is the central Nodrella server: API, WebSockets and the embedded UI.
 package main
 
 import (
@@ -24,48 +24,48 @@ import (
 
 	"golang.org/x/term"
 
-	"fleetwatch/deploy"
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/agentbin"
-	"fleetwatch/internal/server/ai"
-	"fleetwatch/internal/server/anomaly"
-	"fleetwatch/internal/server/api"
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/audit"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/backups"
-	"fleetwatch/internal/server/commands"
-	"fleetwatch/internal/server/cron"
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/dbtool"
-	"fleetwatch/internal/server/disk"
-	"fleetwatch/internal/server/dns"
-	"fleetwatch/internal/server/docker"
-	"fleetwatch/internal/server/domains"
-	"fleetwatch/internal/server/envfile"
-	"fleetwatch/internal/server/fleet"
-	"fleetwatch/internal/server/forecast"
-	"fleetwatch/internal/server/geo"
-	"fleetwatch/internal/server/github"
-	"fleetwatch/internal/server/hostadmin"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/logs"
-	"fleetwatch/internal/server/maintenance"
-	"fleetwatch/internal/server/metrics"
-	"fleetwatch/internal/server/mobile"
-	"fleetwatch/internal/server/notify"
-	"fleetwatch/internal/server/oncall"
-	"fleetwatch/internal/server/release"
-	"fleetwatch/internal/server/secret"
-	"fleetwatch/internal/server/security"
-	"fleetwatch/internal/server/sites"
-	"fleetwatch/internal/server/statuspage"
-	"fleetwatch/internal/server/tokens"
-	"fleetwatch/internal/server/uptime"
-	"fleetwatch/internal/server/vulns"
-	"fleetwatch/internal/server/whatsapp"
-	"fleetwatch/web"
+	"nodrella/deploy"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/agentbin"
+	"nodrella/internal/server/ai"
+	"nodrella/internal/server/anomaly"
+	"nodrella/internal/server/api"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/audit"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/backups"
+	"nodrella/internal/server/commands"
+	"nodrella/internal/server/cron"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/dbtool"
+	"nodrella/internal/server/disk"
+	"nodrella/internal/server/dns"
+	"nodrella/internal/server/docker"
+	"nodrella/internal/server/domains"
+	"nodrella/internal/server/envfile"
+	"nodrella/internal/server/fleet"
+	"nodrella/internal/server/forecast"
+	"nodrella/internal/server/geo"
+	"nodrella/internal/server/github"
+	"nodrella/internal/server/hostadmin"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/logs"
+	"nodrella/internal/server/maintenance"
+	"nodrella/internal/server/metrics"
+	"nodrella/internal/server/mobile"
+	"nodrella/internal/server/notify"
+	"nodrella/internal/server/oncall"
+	"nodrella/internal/server/release"
+	"nodrella/internal/server/secret"
+	"nodrella/internal/server/security"
+	"nodrella/internal/server/sites"
+	"nodrella/internal/server/statuspage"
+	"nodrella/internal/server/tokens"
+	"nodrella/internal/server/uptime"
+	"nodrella/internal/server/vulns"
+	"nodrella/internal/server/whatsapp"
+	"nodrella/web"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".
@@ -82,7 +82,7 @@ commands:
   reset-admin     set a new admin password, disable 2FA, sign out all sessions
   backup FILE     write a consistent copy of the database to FILE (safe while serving)
   snapshot DIR    write consistent copies of every database in the data directory to DIR
-  caddy-config DOMAIN [UPSTREAM]  print the Caddy site block (deploy/fleetwatch.caddy)
+  caddy-config DOMAIN [UPSTREAM]  print the Caddy site block (deploy/nodrella.caddy)
                   for DOMAIN, proxying to UPSTREAM (default OPS_LISTEN)
   self-update     install the release requested from the dashboard (run by
                   ops-server-update.service as root; not meant to be run by hand)
@@ -105,7 +105,7 @@ environment:
   OPS_DATA_DIR         database and key directory (default ./data)
   OPS_SECRET_KEY       optional base64 32-byte key; default is DATA_DIR/secret.key
   OPS_UPDATE_SOURCE    where releases come from (default the GitHub releases of
-                       nourddinak/fleetwatch); "off" disables update checks
+                       nourddinak/nodrella); "off" disables update checks
   OPS_PUBLIC_URL       URL agents use to reach this server, e.g. https://ops.example.com
                        (default: derived from each request's Host header)
   ADMIN_USERNAME       optional: create the admin from env on first start

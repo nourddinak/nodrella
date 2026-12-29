@@ -58,7 +58,7 @@ export function Setup() {
       {step === 0 && (
         <form onSubmit={(e) => { e.preventDefault(); setErr(""); setStep(1); }} className="space-y-4">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface2"><Sparkles size={20} /></div>
-          <h1 className="text-2xl font-semibold tracking-tight">Welcome to Fleetwatch</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Welcome to Nodrella</h1>
           <p className="text-sm text-muted">This server has no admin yet. To prove you installed it, enter the one-time setup code from the server log:</p>
           <div className="flex items-center gap-2 rounded-2xl bg-surface2 px-4 py-3">
             <code className="flex-1 break-all font-mono text-xs">{LOG_CMD}</code>

@@ -13,9 +13,9 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/secret"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/secret"
+	"nodrella/internal/server/valid"
 )
 
 // Account is one person's DNS account. Owner is the dashboard user it belongs to
@@ -38,7 +38,7 @@ type State struct {
 	Zone     string `json:"zone"`
 	Account  string `json:"account"`
 	RecordID string `json:"recordId,omitempty"`
-	Created  bool   `json:"created,omitempty"` // Fleetwatch made the record, so it may remove it
+	Created  bool   `json:"created,omitempty"` // Nodrella made the record, so it may remove it
 	Proxied  bool   `json:"proxied,omitempty"`
 	Status   string `json:"status"` // pointed | updated | error
 	Error    string `json:"error,omitempty"`
@@ -204,7 +204,7 @@ func (s *Service) Point(ctx context.Context, owner, ip string, domains []string)
 	return out
 }
 
-// Forget removes the records Fleetwatch itself made for domains a site no longer has.
+// Forget removes the records Nodrella itself made for domains a site no longer has.
 func (s *Service) Forget(ctx context.Context, owner string, states map[string]State) {
 	for d, st := range states {
 		if !st.Created || st.RecordID == "" {
@@ -357,7 +357,7 @@ func (s *Service) CountryRule(ctx context.Context, owner, accountID, zone, mode 
 	}
 	if err := cdn.CountryRule(ctx, z, expr); err != nil {
 		if strings.Contains(strings.ToLower(err.Error()), "auth") || strings.Contains(err.Error(), "permission") {
-			return valid.Error("Cloudflare refused the firewall rule: sign in to Cloudflare again (Integrations → Cloudflare) so Fleetwatch may edit firewall rules")
+			return valid.Error("Cloudflare refused the firewall rule: sign in to Cloudflare again (Integrations → Cloudflare) so Nodrella may edit firewall rules")
 		}
 		return err
 	}

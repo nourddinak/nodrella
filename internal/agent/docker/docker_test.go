@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func TestSize(t *testing.T) {

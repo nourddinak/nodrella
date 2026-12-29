@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/geo"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/geo"
 )
 
 // Country rules: owner only (/api/geo is in ownerOnly).

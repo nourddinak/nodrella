@@ -15,10 +15,10 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/metrics"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/metrics"
+	"nodrella/internal/server/valid"
 )
 
 var ErrNotFound = errors.New("application not found")
@@ -51,7 +51,7 @@ type Service struct {
 	OnChange   func(serverID string)               // apps of a server were added, edited or removed
 	ErrorCount func(appID string) int              // error/critical log lines in the last 24 hours
 	OnViews    func(serverID string, views []View) // fresh views of a server's apps (incident detection)
-	IsSite     func(serverID, path string) bool    // a folder Fleetwatch Sites publishes: listed under Sites, never discovered
+	IsSite     func(serverID, path string) bool    // a folder Nodrella Sites publishes: listed under Sites, never discovered
 
 	mu      sync.Mutex
 	inv     map[string]*proto.Inventory // latest inventory per server

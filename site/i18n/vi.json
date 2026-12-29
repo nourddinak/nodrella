@@ -1,12 +1,12 @@
 {
   "name": "Tiếng Việt",
-  "title": "Fleetwatch: giám sát máy chủ VPS trên máy chủ của chính bạn",
+  "title": "Nodrella: giám sát máy chủ VPS trên máy chủ của chính bạn",
   "desc": "Theo dõi mọi VPS, ứng dụng, log và trang web từ một bảng điều khiển do bạn tự vận hành. Cảnh báo, lịch trực, trang trạng thái. Miễn phí.",
   "h1": "Biết sự cố trước khách hàng của bạn",
-  "sub": "Fleetwatch theo dõi ứng dụng trên tất cả máy chủ từ một bảng điều khiển do bạn tự vận hành. Nó tự tìm ứng dụng, báo cho bạn khi có lỗi và cho phép khởi động lại ngay từ điện thoại.",
+  "sub": "Nodrella theo dõi ứng dụng trên tất cả máy chủ từ một bảng điều khiển do bạn tự vận hành. Nó tự tìm ứng dụng, báo cho bạn khi có lỗi và cho phép khởi động lại ngay từ điện thoại.",
   "note": "Miễn phí ở nhà và ở nơi làm việc. Chạy trên Ubuntu và Debian.",
   "ui": { "copy": "Sao chép", "copied": "Đã sao chép", "github": "Xem trên GitHub", "install": "Cài đặt", "docs": "Tài liệu", "commands": "Lệnh", "releases": "Bản phát hành", "problem": "Báo lỗi", "license": "Giấy phép", "language": "Ngôn ngữ", "skip": "Chuyển đến nội dung" },
-  "shots": { "overview": "Tổng quan Fleetwatch: năm máy chủ, các ứng dụng, sự cố đang mở và mức dùng tài nguyên", "logs": "Log từ mọi máy chủ, trực tiếp và tìm kiếm được", "status": "Trang trạng thái để khách hàng của bạn theo dõi" },
+  "shots": { "overview": "Tổng quan Nodrella: năm máy chủ, các ứng dụng, sự cố đang mở và mức dùng tài nguyên", "logs": "Log từ mọi máy chủ, trực tiếp và tìm kiếm được", "status": "Trang trạng thái để khách hàng của bạn theo dõi" },
   "night": {
     "h": "Sập lúc 03:12, khắc phục xong lúc 03:16",
     "p": "Một ví dụ về những gì xảy ra khi ứng dụng gặp lỗi vào ban đêm.",
@@ -43,16 +43,16 @@
   "faq": {
     "h": "Câu hỏi",
     "items": [
-      ["Fleetwatch có miễn phí không?", "Có. Bạn có thể dùng miễn phí ở nhà và ở nơi làm việc, trên bao nhiêu máy chủ tùy thích. Bạn không được bán hoặc chia sẻ bản sao."],
+      ["Nodrella có miễn phí không?", "Có. Bạn có thể dùng miễn phí ở nhà và ở nơi làm việc, trên bao nhiêu máy chủ tùy thích. Bạn không được bán hoặc chia sẻ bản sao."],
       ["Đây có phải mã nguồn mở không?", "Mã nguồn được công khai. Bạn có thể đọc, sửa cho nhu cầu riêng và gửi cải tiến trên GitHub, nhưng giấy phép không cho phép phát hành phiên bản của riêng bạn."],
       ["Tôi cần gì để chạy?", "Một VPS nhỏ chạy Ubuntu 22.04 hoặc Debian 12 trở lên và một tên miền. Các máy chủ được giám sát cần hệ điều hành tương tự, trên Intel, AMD hoặc ARM."],
       ["Có thể giám sát những ứng dụng nào?", "Mọi thứ chạy bằng PM2, systemd hoặc Docker, trang tĩnh do Caddy phục vụ và bất kỳ địa chỉ web nào. Ngôn ngữ lập trình không quan trọng."],
-      ["Nếu máy chủ Fleetwatch bị sập thì sao?", "Ứng dụng của bạn vẫn chạy, và tác nhân giữ các log gần đây cho đến khi máy chủ trở lại. Trong lúc đó bạn không nhận được cảnh báo, vì vậy hãy đặt nó trên VPS khác với ứng dụng."],
+      ["Nếu máy chủ Nodrella bị sập thì sao?", "Ứng dụng của bạn vẫn chạy, và tác nhân giữ các log gần đây cho đến khi máy chủ trở lại. Trong lúc đó bạn không nhận được cảnh báo, vì vậy hãy đặt nó trên VPS khác với ứng dụng."],
       ["Cập nhật hoặc gỡ bỏ thế nào?", "Cập nhật bằng một cú nhấp trong bảng điều khiển. Gỡ bỏ bằng một lệnh, ứng dụng của bạn không bị ảnh hưởng."]
     ]
   },
   "change": "Hãy đổi ops.example.com thành tên miền của bạn trước khi chạy.",
-  "help": { "h": "Cùng cải thiện Fleetwatch", "p": "Fleetwatch phát triển nhờ những người sử dụng nó. Bạn không cần viết mã để giúp đỡ.", "items": ["Báo lỗi hoặc đề xuất ý tưởng", "Sửa hoặc thêm bản dịch", "Gửi thay đổi mã nguồn"] },
+  "help": { "h": "Cùng cải thiện Nodrella", "p": "Nodrella phát triển nhờ những người sử dụng nó. Bạn không cần viết mã để giúp đỡ.", "items": ["Báo lỗi hoặc đề xuất ý tưởng", "Sửa hoặc thêm bản dịch", "Gửi thay đổi mã nguồn"] },
   "end": "Cài đặt bằng một lệnh",
   "readme": { "english": "Tài liệu đầy đủ có bằng tiếng Anh.", "website": "Trang web" }
 }

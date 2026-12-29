@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"net/http"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/maintenance"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/maintenance"
 )
 
 func (s *server) maintenanceList(w http.ResponseWriter, r *http.Request, _ auth.Session) {

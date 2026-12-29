@@ -11,7 +11,7 @@ import (
 
 	"github.com/coder/websocket"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func TestHubConcurrentSend(t *testing.T) {

@@ -1,6 +1,6 @@
-# Contributing to Fleetwatch
+# Contributing to Nodrella
 
-Thanks for helping! Fleetwatch is source-available: anyone can read the code, use it
+Thanks for helping! Nodrella is source-available: anyone can read the code, use it
 and suggest changes, but copies may not be published or shared (see [LICENSE](LICENSE)). Changes reach this repository only through pull requests that the
 maintainer reviews and merges; nobody else can push to it.
 

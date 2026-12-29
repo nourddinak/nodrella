@@ -4,10 +4,10 @@ import (
 	"net/http"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/metrics"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/metrics"
 )
 
 func (s *server) appRoutes(mux *http.ServeMux) {

@@ -6,8 +6,8 @@ import (
 	"net/url"
 	"time"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/github"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/github"
 )
 
 // linkKey is whose GitHub link a session uses: the owner's or the member's.

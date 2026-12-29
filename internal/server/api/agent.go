@@ -10,9 +10,9 @@ import (
 
 	"github.com/coder/websocket"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/agentbin"
-	"fleetwatch/internal/server/fleet"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/agentbin"
+	"nodrella/internal/server/fleet"
 )
 
 // Agent-facing routes. They are outside /api: agents authenticate with their own

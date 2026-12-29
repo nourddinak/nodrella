@@ -14,11 +14,11 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/release"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/release"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // MinAgent is the first agent version that can block, edit the firewall and update packages.

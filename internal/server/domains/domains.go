@@ -29,13 +29,13 @@ import (
 
 	"golang.org/x/net/publicsuffix"
 
-	"fleetwatch/internal/agent/caddy"
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/release"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/agent/caddy"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/release"
+	"nodrella/internal/server/valid"
 )
 
 const (
@@ -466,7 +466,7 @@ func (c *Checker) Renew(host, by string) (Renewal, error) {
 	case d == nil:
 		return Renewal{}, valid.Error("this domain is not checked here")
 	case d.ServerID == "" || c.Send == nil:
-		return Renewal{}, valid.Error("Fleetwatch does not know which server serves " + host)
+		return Renewal{}, valid.Error("Nodrella does not know which server serves " + host)
 	case c.AgentVersion != nil && release.Newer(RenewAgent, c.AgentVersion(d.ServerID)):
 		return Renewal{}, valid.Error("the agent on that server is too old to renew certificates: update it first")
 	}

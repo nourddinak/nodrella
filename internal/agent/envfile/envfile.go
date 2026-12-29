@@ -13,9 +13,9 @@ import (
 	"sort"
 	"strings"
 
-	"fleetwatch/internal/agent/sites"
-	"fleetwatch/internal/agent/sysexec"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/sites"
+	"nodrella/internal/agent/sysexec"
+	"nodrella/internal/proto"
 )
 
 const maxSize = 256 << 10

@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/agent/sysexec"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/sysexec"
+	"nodrella/internal/proto"
 )
 
 // cli is the docker binary, or "" when Docker is not installed (looked up each time:

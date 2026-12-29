@@ -11,10 +11,10 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/secret"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/secret"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // Logins for private registries (GHCR, Docker Hub, GitLab…): agents get them for pulls

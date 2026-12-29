@@ -265,7 +265,7 @@ export function NotFoundPage() {
       <EmptyState
         icon={<Compass size={22} />}
         title="Page not found (404)"
-        desc="The address you opened does not match any page in Fleetwatch. It may have been moved or removed."
+        desc="The address you opened does not match any page in Nodrella. It may have been moved or removed."
         action={
           <div className="flex flex-wrap justify-center gap-2">
             <Link to="/">

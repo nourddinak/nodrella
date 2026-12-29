@@ -3,7 +3,7 @@ package apps
 import (
 	"strings"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // DomainRef is a site domain the dashboard knows about and where it is served.

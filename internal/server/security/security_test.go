@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/db"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/db"
 )
 
 type sent struct {

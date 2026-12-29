@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/live"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/live"
 )
 
 func TestRotationAndOverrides(t *testing.T) {

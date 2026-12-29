@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/valid"
 )
 
 // recordPage remembers who was paged for what, for the on-call report.

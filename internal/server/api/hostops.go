@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"strconv"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/disk"
-	"fleetwatch/internal/server/fleet"
-	"fleetwatch/internal/server/security"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/disk"
+	"nodrella/internal/server/fleet"
+	"nodrella/internal/server/security"
 )
 
 // hostRoutes: disk rescue and forecasts.

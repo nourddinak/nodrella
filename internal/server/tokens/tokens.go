@@ -13,10 +13,10 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
-// Prefix marks Fleetwatch tokens, so they are easy to spot in configs and leaks.
+// Prefix marks Nodrella tokens, so they are easy to spot in configs and leaks.
 const Prefix = "fwt_"
 
 var ErrNotFound = errors.New("token not found")

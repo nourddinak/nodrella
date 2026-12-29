@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/db"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/db"
 )
 
 func TestUsage(t *testing.T) {

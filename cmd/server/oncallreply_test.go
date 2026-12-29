@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/server/ai"
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/oncall"
-	"fleetwatch/internal/server/whatsapp"
+	"nodrella/internal/server/ai"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/oncall"
+	"nodrella/internal/server/whatsapp"
 )
 
 // "Call Nour and tell him…" while Nour is still on his own call with the AI: he is told

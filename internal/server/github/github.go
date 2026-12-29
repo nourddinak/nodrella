@@ -32,9 +32,9 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/secret"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/secret"
+	"nodrella/internal/server/valid"
 )
 
 const secretAD = "integration.github"
@@ -222,7 +222,7 @@ func (s *Service) Manifest(publicURL, org, by string) (action, manifest string, 
 		host = host[:18]
 	}
 	m := map[string]any{
-		"name":            fmt.Sprintf("Fleetwatch %s %s", host, st[:4]),
+		"name":            fmt.Sprintf("Nodrella %s %s", host, st[:4]),
 		"url":             publicURL,
 		"redirect_url":    publicURL + "/api/integrations/github/created",
 		"setup_url":       publicURL + "/api/integrations/github/installed",
@@ -230,7 +230,7 @@ func (s *Service) Manifest(publicURL, org, by string) (action, manifest string, 
 		// Public: team members install it on their own GitHub accounts.
 		"public":        true,
 		"callback_urls": []string{publicURL + CallbackPath},
-		"description":   "Fleetwatch dashboard at " + publicURL,
+		"description":   "Nodrella dashboard at " + publicURL,
 		// contents/workflows/secrets: deploys add a build workflow and its .env secret;
 		// actions: they follow the builds.
 		"default_permissions": map[string]string{
@@ -523,7 +523,7 @@ func (s *Service) call(ctx context.Context, method, path, auth string, body, out
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
 	req.Header.Set("X-GitHub-Api-Version", "2022-11-28")
-	req.Header.Set("User-Agent", "fleetwatch")
+	req.Header.Set("User-Agent", "nodrella")
 	if auth != "" {
 		req.Header.Set("Authorization", auth)
 	}

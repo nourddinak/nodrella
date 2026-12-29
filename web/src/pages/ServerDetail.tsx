@@ -231,7 +231,7 @@ export function ServerPorts() {
     <Card pad={false}>
       <div className="p-5 pb-2">
         <SectionTitle icon={<EthernetPort size={15} />} title="Listening ports" sub={`${rows.length} sockets from the latest agent scan · ${pub} publicly exposed`} action={<Button size="sm" variant="ghost" onClick={reload}>Refresh</Button>} />
-        {unexpected > 0 && <p className="text-sm text-warn">{unexpected} application socket{unexpected === 1 ? " listens" : "s listen"} on all interfaces. If the app sits behind Caddy, bind it to 127.0.0.1 instead. Fleetwatch never changes bind or firewall settings.</p>}
+        {unexpected > 0 && <p className="text-sm text-warn">{unexpected} application socket{unexpected === 1 ? " listens" : "s listen"} on all interfaces. If the app sits behind Caddy, bind it to 127.0.0.1 instead. Nodrella never changes bind or firewall settings.</p>}
       </div>
       {rows.length ? <PortTable rows={rows} /> : <div className="p-5"><EmptyState title="No listening sockets reported" desc="Ports appear after the agent's first scan." /></div>}
     </Card>

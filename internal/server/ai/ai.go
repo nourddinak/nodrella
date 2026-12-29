@@ -16,9 +16,9 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/secret"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/secret"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // API is Gemini's address; tests point it at a fake.

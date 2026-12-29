@@ -4,10 +4,10 @@ import (
 	"log/slog"
 	"net/http"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/envfile"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/envfile"
+	"nodrella/internal/server/valid"
 )
 
 type envIn struct {
@@ -89,9 +89,9 @@ func (s *server) appEnvRoutes(mux *http.ServeMux) {
 				t.req.Name, in.Name = ".env", ".env"
 			}
 			if write && t.hist != nil {
-				// What is on the server now, in case it was changed outside Fleetwatch.
+				// What is on the server now, in case it was changed outside Nodrella.
 				if cur, err := s.EnvFiles.Do(r.Context(), t.serverID, t.req); err == nil && cur.Exists {
-					t.hist.Add(t.id, in.Name, envfile.OutsideFleetwatch, cur.Content)
+					t.hist.Add(t.id, in.Name, envfile.OutsideNodrella, cur.Content)
 				}
 			}
 			t.req.Write, t.req.Content = write, in.Content

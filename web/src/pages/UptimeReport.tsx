@@ -141,7 +141,7 @@ export function UptimeReport() {
 
         <footer style={{ marginTop: 40, paddingTop: 12, borderTop: `1px solid ${t.line}`, display: "flex", justifyContent: "space-between", fontSize: 11, color: t.muted }}>
           <span>{p.homeUrl || ""}</span>
-          <span>Generated {new Date().toLocaleDateString()} · Fleetwatch</span>
+          <span>Generated {new Date().toLocaleDateString()} · Nodrella</span>
         </footer>
       </div>
     </div>

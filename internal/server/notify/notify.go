@@ -12,11 +12,11 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/secret"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/secret"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // Providers lists the supported provider names, in display order.
@@ -373,7 +373,7 @@ func (s *Service) Test(ctx context.Context, provider string) (HistoryItem, error
 	if !s.configured(provider, cfg) {
 		return HistoryItem{}, valid.Error("save the " + provider + " settings first")
 	}
-	return s.deliver(ctx, provider, cfg, job{event: "Test", msg: Message{Title: "Fleetwatch test notification", Body: "If you can read this, " + provider + " notifications work.", Severity: "info", Details: Details{Event: "test"}}}), nil
+	return s.deliver(ctx, provider, cfg, job{event: "Test", msg: Message{Title: "Nodrella test notification", Body: "If you can read this, " + provider + " notifications work.", Severity: "info", Details: Details{Event: "test"}}}), nil
 }
 
 // Run delivers queued notifications until ctx ends.

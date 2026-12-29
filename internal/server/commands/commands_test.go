@@ -6,12 +6,12 @@ import (
 	"strings"
 	"testing"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/metrics"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/metrics"
+	"nodrella/internal/server/valid"
 )
 
 type sent struct {

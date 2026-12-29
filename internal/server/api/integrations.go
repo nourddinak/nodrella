@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/audit"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/dns"
+	"nodrella/internal/server/audit"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/dns"
 )
 
 // integrationRoutes: connecting GitHub (owner only, under /api/integrations), plus the

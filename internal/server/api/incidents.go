@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"strconv"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/notify"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/notify"
 )
 
 func (s *server) incidentRoutes(mux *http.ServeMux) {

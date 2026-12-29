@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/agent/sysexec"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/sysexec"
+	"nodrella/internal/proto"
 )
 
 // SecurityScan checks SSH settings, waiting updates, failed logins, the firewall and

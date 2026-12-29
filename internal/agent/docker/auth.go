@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 type configKey struct{}

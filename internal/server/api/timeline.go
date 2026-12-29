@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/audit"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/incidents"
+	"nodrella/internal/server/audit"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/incidents"
 )
 
 // Moment is one thing on an app's, site's or server's timeline.

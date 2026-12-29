@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func TestKeepSet(t *testing.T) {

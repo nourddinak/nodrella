@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/secret"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/secret"
 )
 
 func TestHistory(t *testing.T) {
@@ -21,12 +21,12 @@ func TestHistory(t *testing.T) {
 	}
 	box, _ := secret.New(make([]byte, 32))
 	h := NewHistory(d, box)
-	h.Add("a1", ".env", OutsideFleetwatch, "A=1")
+	h.Add("a1", ".env", OutsideNodrella, "A=1")
 	h.Add("a1", ".env", "Nour", "A=2")
 	h.Add("a1", ".env", "Nour", "A=2") // unchanged: not stored twice
 	h.Add("a1", ".env.production", "Nour", "B=1")
 	v, _ := h.List("a1", ".env")
-	if len(v) != 2 || v[0].Content != "A=2" || v[0].By != "Nour" || v[1].By != OutsideFleetwatch {
+	if len(v) != 2 || v[0].Content != "A=2" || v[0].By != "Nour" || v[1].By != OutsideNodrella {
 		t.Fatalf("%+v", v)
 	}
 	var raw []byte

@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/ai"
-	"fleetwatch/internal/server/oncall"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/ai"
+	"nodrella/internal/server/oncall"
+	"nodrella/internal/server/valid"
 )
 
 // Cover requests on WhatsApp: "can someone cover me Saturday?" goes to the rest of the

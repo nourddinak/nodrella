@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"strings"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/cron"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/cron"
 )
 
 func (s *server) cronRoutes(mux *http.ServeMux) {

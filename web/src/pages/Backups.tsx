@@ -194,7 +194,7 @@ export function Backups() {
         )}
       </Gate>
       {destEdit && <DestForm value={destEdit} onClose={() => setDestEdit(null)} onSaved={() => { setDestEdit(null); reload(); }} />}
-      <ConfirmDialog open={!!destDel} danger title={`Delete ${destDel?.name}?`} confirmLabel="Delete" message="Fleetwatch forgets this place; the copies already there are not deleted."
+      <ConfirmDialog open={!!destDel} danger title={`Delete ${destDel?.name}?`} confirmLabel="Delete" message="Nodrella forgets this place; the copies already there are not deleted."
         onCancel={() => setDestDel(null)} onConfirm={async () => {
           const x = destDel!;
           setDestDel(null);
@@ -208,7 +208,7 @@ export function Backups() {
         }} />
       <Modal open={!!pw} onClose={() => setPw(null)} title={`Encryption password · ${pw?.name ?? ""}`} footer={<Button onClick={() => setPw(null)}>Close</Button>}>
         <div className="space-y-3 text-sm">
-          <p className="text-muted">Every copy is encrypted with this password. Keep it somewhere safe outside this dashboard: with it, the storage's keys and restic, you can restore without Fleetwatch.</p>
+          <p className="text-muted">Every copy is encrypted with this password. Keep it somewhere safe outside this dashboard: with it, the storage's keys and restic, you can restore without Nodrella.</p>
           <CodeBlock>{pw?.password ?? ""}</CodeBlock>
         </div>
       </Modal>
@@ -487,7 +487,7 @@ function DestForm({ value, onClose, onSaved }: { value: Partial<Dest>; onClose: 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Endpoint" className="sm:col-span-2"><Input value={f.endpoint ?? ""} className="font-mono" placeholder="https://<ACCOUNT_ID>.r2.cloudflarestorage.com" onChange={(e) => upd({ endpoint: e.target.value })} /></Field>
               <Field label="Bucket"><Input value={f.bucket ?? ""} className="font-mono" onChange={(e) => upd({ bucket: e.target.value.trim() })} /></Field>
-              <Field label="Folder in the bucket" hint="Optional."><Input value={f.prefix ?? ""} className="font-mono" placeholder="fleetwatch" onChange={(e) => upd({ prefix: e.target.value })} /></Field>
+              <Field label="Folder in the bucket" hint="Optional."><Input value={f.prefix ?? ""} className="font-mono" placeholder="nodrella" onChange={(e) => upd({ prefix: e.target.value })} /></Field>
               <Field label="Access key ID"><Input value={f.keyId ?? ""} className="font-mono" autoComplete="off" onChange={(e) => upd({ keyId: e.target.value.trim() })} /></Field>
               <Field label="Secret access key" hint={kept}><Input type="password" value={f.secret ?? ""} autoComplete="new-password" onChange={(e) => upd({ secret: e.target.value })} /></Field>
               <Field label="Region" hint="auto works for R2 and Google."><Input value={f.region ?? ""} className="font-mono" onChange={(e) => upd({ region: e.target.value.trim() })} /></Field>
@@ -502,13 +502,13 @@ function DestForm({ value, onClose, onSaved }: { value: Partial<Dest>; onClose: 
               <li>rclone prints a token between two lines of arrows, starting with <code className="text-fg">{`{"access_token"`}</code>. Copy all of it and paste it here.</li>
             </ol>
             <Field label="Token" hint={kept}><Textarea rows={3} className="font-mono" value={f.token ?? ""} placeholder='{"access_token":"…","token_type":"Bearer","refresh_token":"…","expiry":"…"}' onChange={(e) => upd({ token: e.target.value })} /></Field>
-            <Field label="Folder in your Drive"><Input value={f.folder ?? "Fleetwatch backups"} onChange={(e) => upd({ folder: e.target.value })} /></Field>
+            <Field label="Folder in your Drive"><Input value={f.folder ?? "Nodrella backups"} onChange={(e) => upd({ folder: e.target.value })} /></Field>
             <p className="text-xs text-muted">Drive is slower than S3-style storage and has daily upload limits (750 GB); fine for databases and normal folders.</p>
           </>
         )}
         {f.kind === "sftp" && (
           <>
-            <p className="text-xs text-muted">Any machine you can SSH into: another of your servers, a NAS, a storage box. Fleetwatch makes its own key for it; after saving, you add that key there once.</p>
+            <p className="text-xs text-muted">Any machine you can SSH into: another of your servers, a NAS, a storage box. Nodrella makes its own key for it; after saving, you add that key there once.</p>
             <div className="grid gap-4 sm:grid-cols-3">
               <Field label="Address" className="sm:col-span-2"><Input value={f.host ?? ""} className="font-mono" placeholder="backup.example.com" onChange={(e) => upd({ host: e.target.value.trim() })} /></Field>
               <Field label="SSH port"><Input type="number" value={f.port ?? 22} onChange={(e) => upd({ port: Number(e.target.value) })} /></Field>

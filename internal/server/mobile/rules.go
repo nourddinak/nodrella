@@ -5,8 +5,8 @@ import (
 	"slices"
 	"time"
 
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // AlertRules is how one person wants dashboard alerts on their phones: only serious

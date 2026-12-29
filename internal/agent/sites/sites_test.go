@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func tarball(t *testing.T, files map[string]string) []byte {
@@ -92,7 +92,7 @@ func TestDeployAndRemove(t *testing.T) {
 	// A Caddyfile in the published folder replaces the generated site, and is not served.
 	snap = tarball(t, map[string]string{"me-shop-def/dist/index.html": "v2", "me-shop-def/dist/Caddyfile": "shop.example.com {\n\troot * /var/www/shop\n\tfile_server\n}"})
 	for i := 0; i < 4; i++ { // more deploys than releases kept
-		os.MkdirAll(filepath.Join(WWW, ".fleetwatch", "shop", "20200101-00000"+string(rune('0'+i))), 0o755)
+		os.MkdirAll(filepath.Join(WWW, ".nodrella", "shop", "20200101-00000"+string(rune('0'+i))), 0o755)
 	}
 	res = Deploy(context.Background(), proto.SiteDeploy{RunID: "r2", Name: "shop", Archive: srv.URL, Token: "ghs_x", Dir: "dist", Domains: req.Domains})
 	if !res.OK || res.Caddy != "repository" {
@@ -104,7 +104,7 @@ func TestDeployAndRemove(t *testing.T) {
 	if site, _ := os.ReadFile(filepath.Join(CaddyDir, "shop.caddy")); !strings.Contains(string(site), "shop.example.com") {
 		t.Fatalf("%s", site)
 	}
-	if entries, _ := os.ReadDir(filepath.Join(WWW, ".fleetwatch", "shop")); len(entries) != keepReleases {
+	if entries, _ := os.ReadDir(filepath.Join(WWW, ".nodrella", "shop")); len(entries) != keepReleases {
 		t.Fatalf("%d releases kept", len(entries))
 	}
 
@@ -118,7 +118,7 @@ func TestDeployAndRemove(t *testing.T) {
 		t.Fatalf("%s", site)
 	}
 
-	// A folder Fleetwatch did not make is never replaced.
+	// A folder Nodrella did not make is never replaced.
 	os.MkdirAll(filepath.Join(WWW, "blog"), 0o755)
 	if res := Deploy(context.Background(), proto.SiteDeploy{RunID: "r3", Name: "blog", Archive: srv.URL, Token: "ghs_x"}); res.OK {
 		t.Fatal("replaced an existing folder")
@@ -127,7 +127,7 @@ func TestDeployAndRemove(t *testing.T) {
 	if res := Remove(proto.SiteRemove{RunID: "r4", Name: "shop"}); !res.OK {
 		t.Fatal(res)
 	}
-	for _, p := range []string{filepath.Join(WWW, "shop"), filepath.Join(WWW, ".fleetwatch", "shop"), filepath.Join(CaddyDir, "shop.caddy")} {
+	for _, p := range []string{filepath.Join(WWW, "shop"), filepath.Join(WWW, ".nodrella", "shop"), filepath.Join(CaddyDir, "shop.caddy")} {
 		if _, err := os.Lstat(p); err == nil {
 			t.Errorf("%s left behind", p)
 		}
@@ -163,7 +163,7 @@ func TestDockerDeploy(t *testing.T) {
 	dockerCmd = func(_ context.Context, dir string, _ time.Duration, log *bytes.Buffer, args ...string) error {
 		calls = append(calls, strings.Join(args, " "))
 		for i := 0; i+1 < len(args); i++ {
-			if args[i] == "-f" && strings.HasPrefix(filepath.Base(args[i+1]), ".fleetwatch-compose-") {
+			if args[i] == "-f" && strings.HasPrefix(filepath.Base(args[i+1]), ".nodrella-compose-") {
 				if b, err := os.ReadFile(filepath.Join(dir, args[i+1])); err == nil {
 					composeImageOverride = string(b)
 				}
@@ -204,7 +204,7 @@ func TestDockerDeploy(t *testing.T) {
 	t.Cleanup(func() { composeBuildServices = oldComposeBuildServices })
 	req.Docker = &proto.SiteDocker{Compose: "compose.yaml", ImageBase: "ghcr.io/me/api", ImageTag: strings.Repeat("b", 40)}
 	if res := Deploy(context.Background(), req); !res.OK ||
-		!strings.Contains(strings.Join(calls, "\n"), "compose -p fw-api -f compose.yaml -f .fleetwatch-compose-") ||
+		!strings.Contains(strings.Join(calls, "\n"), "compose -p fw-api -f compose.yaml -f .nodrella-compose-") ||
 		!strings.Contains(strings.Join(calls, "\n"), "pull") ||
 		!strings.Contains(strings.Join(calls, "\n"), "up -d --remove-orphans --no-build") {
 		t.Fatalf("%+v %v", res, calls)

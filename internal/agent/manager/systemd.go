@@ -9,10 +9,10 @@ import (
 
 	gohost "github.com/shirou/gopsutil/v4/host"
 
-	"fleetwatch/internal/agent/procs"
-	"fleetwatch/internal/agent/projects"
-	"fleetwatch/internal/agent/sysexec"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/procs"
+	"nodrella/internal/agent/projects"
+	"nodrella/internal/agent/sysexec"
+	"nodrella/internal/proto"
 )
 
 // Systemd lists loaded service units and flags the ones that look like applications.

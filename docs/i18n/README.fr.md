@@ -2,22 +2,22 @@
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <b>Français</b> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-# Fleetwatch
+# Nodrella
 
 **Sachez que c’est en panne avant vos clients**
 
-Fleetwatch surveille les applications de tous vos serveurs depuis un tableau de bord que vous hébergez vous-même. Il les détecte, vous alerte quand l’une tombe et vous permet de la redémarrer depuis votre téléphone.
+Nodrella surveille les applications de tous vos serveurs depuis un tableau de bord que vous hébergez vous-même. Il les détecte, vous alerte quand l’une tombe et vous permet de la redémarrer depuis votre téléphone.
 
-[Site web](https://nourddinak.github.io/fleetwatch/fr/) · [Versions](https://github.com/nourddinak/fleetwatch/releases) · [Documentation](../install.md)
+[Site web](https://nourddinak.github.io/nodrella/fr/) · [Versions](https://github.com/nourddinak/nodrella/releases) · [Documentation](../install.md)
 
-![Vue d’ensemble de Fleetwatch : cinq serveurs, leurs applications, les incidents ouverts et les ressources utilisées](../../site/img/overview.webp)
+![Vue d’ensemble de Nodrella : cinq serveurs, leurs applications, les incidents ouverts et les ressources utilisées](../../site/img/overview.webp)
 
 ## Un serveur à installer, une commande par VPS
 
 **1. Installez le serveur central.** Faites pointer un domaine vers un petit VPS et lancez cette commande. Elle met en place le tableau de bord, le HTTPS et des sauvegardes quotidiennes.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
+curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
 > **Remplacez ops.example.com par votre propre domaine avant de lancer la commande.**
@@ -79,7 +79,7 @@ Gratuit à la maison comme au travail. Fonctionne sur Ubuntu et Debian.
 
 ## Questions
 
-**Fleetwatch est-il gratuit ?**
+**Nodrella est-il gratuit ?**
 
 Oui. Vous pouvez l’utiliser gratuitement, à la maison et au travail, sur autant de serveurs que vous voulez. Vous ne pouvez pas en vendre ni en partager des copies.
 
@@ -95,7 +95,7 @@ D’un petit VPS sous Ubuntu 22.04 ou Debian 12, ou plus récent, et d’un nom 
 
 Tout ce qui tourne avec PM2, systemd ou Docker, les sites statiques servis par Caddy et n’importe quelle adresse web. Le langage de programmation n’a pas d’importance.
 
-**Et si le serveur Fleetwatch tombe ?**
+**Et si le serveur Nodrella tombe ?**
 
 Vos applications continuent de tourner et les agents gardent les logs récents jusqu’à son retour. Vous ne recevez pas d’alertes pendant ce temps : installez-le donc sur un autre VPS que vos applications.
 
@@ -105,11 +105,11 @@ Une mise à jour se fait en un clic dans le tableau de bord. Une seule commande 
 
 ## Aidez à l’améliorer
 
-Fleetwatch grandit grâce aux personnes qui l’utilisent. Pas besoin de savoir coder pour aider.
+Nodrella grandit grâce aux personnes qui l’utilisent. Pas besoin de savoir coder pour aider.
 
-- [Signaler un problème ou proposer une idée](https://github.com/nourddinak/fleetwatch/issues/new)
-- [Corriger ou ajouter une traduction](https://github.com/nourddinak/fleetwatch/tree/main/site/i18n)
-- [Proposer une modification du code](https://github.com/nourddinak/fleetwatch/blob/main/CONTRIBUTING.md)
+- [Signaler un problème ou proposer une idée](https://github.com/nourddinak/nodrella/issues/new)
+- [Corriger ou ajouter une traduction](https://github.com/nourddinak/nodrella/tree/main/site/i18n)
+- [Proposer une modification du code](https://github.com/nourddinak/nodrella/blob/main/CONTRIBUTING.md)
 
 ## Documentation
 

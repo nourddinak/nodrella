@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func write(t *testing.T, rel string, n int) string {

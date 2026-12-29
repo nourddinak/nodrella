@@ -16,7 +16,7 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 const (

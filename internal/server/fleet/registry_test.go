@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/db"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/db"
 )
 
 func newRegistry(t *testing.T) (*Registry, *time.Time) {

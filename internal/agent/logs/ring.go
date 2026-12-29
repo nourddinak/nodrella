@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // Ring is a bounded FIFO of log lines. When full, the oldest lines are dropped and

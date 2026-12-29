@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/logs"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/logs"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // Log alerts: "alert me when `payment failed` shows up more than 5 times in 10 minutes".

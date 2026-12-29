@@ -8,8 +8,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/db"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/db"
 )
 
 func TestSanitize(t *testing.T) {

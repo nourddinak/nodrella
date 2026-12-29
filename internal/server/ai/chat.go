@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 // WhatsApp text chats with the AI: one person's messages (and voice notes) go to a

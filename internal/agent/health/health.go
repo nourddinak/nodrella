@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 type Scheduler struct {

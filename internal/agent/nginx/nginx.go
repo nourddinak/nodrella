@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // Conf is Nginx's main configuration file; tests point it elsewhere.

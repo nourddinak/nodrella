@@ -10,7 +10,7 @@ import (
 	"strings"
 	"sync"
 
-	"fleetwatch/internal/server/auth"
+	"nodrella/internal/server/auth"
 )
 
 // Team members are operators or viewers, optionally limited to some servers. The owner

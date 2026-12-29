@@ -14,8 +14,8 @@ import (
 
 	"github.com/coder/websocket"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/mobile"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/mobile"
 )
 
 var testMobile *mobile.Service

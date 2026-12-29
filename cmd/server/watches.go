@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/ai"
-	"fleetwatch/internal/server/valid"
-	"fleetwatch/internal/server/whatsapp"
+	"nodrella/internal/server/ai"
+	"nodrella/internal/server/valid"
+	"nodrella/internal/server/whatsapp"
 )
 
 // Reminders and watches on WhatsApp: "remind me at 6pm to check the backup", "call me

@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/incidents"
+	"nodrella/internal/server/incidents"
 )
 
 type metric struct {

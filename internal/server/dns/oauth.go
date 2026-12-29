@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 // People sign in with Cloudflare (OAuth, authorization code with PKCE) through an OAuth
@@ -139,7 +139,7 @@ func (s *Service) AutoApp(ctx context.Context, token, accountID, publicURL strin
 		}
 		acc = accounts[0]
 	}
-	body := map[string]any{"client_name": "Fleetwatch", "grant_types": []string{"authorization_code", "refresh_token"},
+	body := map[string]any{"client_name": "Nodrella", "grant_types": []string{"authorization_code", "refresh_token"},
 		"response_types": []string{"code"}, "token_endpoint_auth_method": "client_secret_basic",
 		"redirect_uris": []string{publicURL + CallbackPath}, "scopes": appKeys{}.scopes()}
 	if strings.HasPrefix(publicURL, "https://") {

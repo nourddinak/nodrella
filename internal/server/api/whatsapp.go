@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"time"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/whatsapp"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/whatsapp"
 )
 
 // whatsAppRoutes: the owner links their WhatsApp and sets how each person is reached
@@ -103,7 +103,7 @@ func (s *server) whatsAppRoutes(mux *http.ServeMux) {
 		}
 		ctx, cancel := context.WithTimeout(r.Context(), 20*time.Second)
 		defer cancel()
-		if err := s.WhatsApp.Send(ctx, p.Phone, "✅ Fleetwatch: this is a test. On-call alerts will reach you here on WhatsApp."); err != nil {
+		if err := s.WhatsApp.Send(ctx, p.Phone, "✅ Nodrella: this is a test. On-call alerts will reach you here on WhatsApp."); err != nil {
 			fail(w, err)
 			return
 		}

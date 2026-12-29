@@ -2,22 +2,22 @@
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <b>Polski</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-# Fleetwatch
+# Nodrella
 
 **Dowiedz się o awarii przed klientami**
 
-Fleetwatch pilnuje aplikacji na wszystkich Twoich serwerach z jednego panelu, który hostujesz samodzielnie. Znajduje je, ostrzega o awarii i pozwala zrestartować aplikację z telefonu.
+Nodrella pilnuje aplikacji na wszystkich Twoich serwerach z jednego panelu, który hostujesz samodzielnie. Znajduje je, ostrzega o awarii i pozwala zrestartować aplikację z telefonu.
 
-[Strona](https://nourddinak.github.io/fleetwatch/pl/) · [Wydania](https://github.com/nourddinak/fleetwatch/releases) · [Dokumentacja](../install.md)
+[Strona](https://nourddinak.github.io/nodrella/pl/) · [Wydania](https://github.com/nourddinak/nodrella/releases) · [Dokumentacja](../install.md)
 
-![Przegląd Fleetwatch: pięć serwerów, ich aplikacje, otwarte incydenty i zużycie zasobów](../../site/img/overview.webp)
+![Przegląd Nodrella: pięć serwerów, ich aplikacje, otwarte incydenty i zużycie zasobów](../../site/img/overview.webp)
 
 ## Jeden serwer do instalacji, jedno polecenie na VPS
 
 **1. Zainstaluj serwer centralny.** Skieruj domenę na mały VPS i uruchom to polecenie. Skonfiguruje panel, HTTPS i codzienne kopie zapasowe.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
+curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
 > **Przed uruchomieniem zmień ops.example.com na własną domenę.**
@@ -79,9 +79,9 @@ Za darmo w domu i w pracy. Działa na Ubuntu i Debianie.
 
 ## Pytania
 
-**Czy Fleetwatch jest darmowy?**
+**Czy Nodrella jest darmowa?**
 
-Tak. Możesz go używać za darmo, w domu i w pracy, na dowolnej liczbie serwerów. Nie wolno sprzedawać ani udostępniać kopii.
+Tak. Możesz jej używać za darmo, w domu i w pracy, na dowolnej liczbie serwerów. Nie wolno sprzedawać ani udostępniać kopii.
 
 **Czy to open source?**
 
@@ -95,21 +95,21 @@ Małego VPS z Ubuntu 22.04 lub Debianem 12, albo nowszym, oraz domeny. Monitorow
 
 Wszystko, co działa z PM2, systemd lub Dockerem, strony statyczne serwowane przez Caddy i dowolny adres WWW. Język programowania nie ma znaczenia.
 
-**Co, jeśli padnie serwer Fleetwatch?**
+**Co, jeśli padnie serwer Nodrelli?**
 
 Aplikacje działają dalej, a agenci przechowują ostatnie logi do jego powrotu. W tym czasie nie dostajesz alertów, więc umieść go na innym VPS niż aplikacje.
 
-**Jak go zaktualizować lub usunąć?**
+**Jak ją zaktualizować lub usunąć?**
 
 Aktualizacja to jedno kliknięcie w panelu. Usunięcie to jedno polecenie, a aplikacje pozostają nietknięte.
 
-## Pomóż go ulepszać
+## Pomóż ją ulepszać
 
-Fleetwatch rozwija się dzięki osobom, które go używają. Nie trzeba programować, żeby pomóc.
+Nodrella rozwija się dzięki osobom, które jej używają. Nie trzeba programować, żeby pomóc.
 
-- [Zgłoś problem lub zaproponuj pomysł](https://github.com/nourddinak/fleetwatch/issues/new)
-- [Popraw lub dodaj tłumaczenie](https://github.com/nourddinak/fleetwatch/tree/main/site/i18n)
-- [Prześlij zmianę w kodzie](https://github.com/nourddinak/fleetwatch/blob/main/CONTRIBUTING.md)
+- [Zgłoś problem lub zaproponuj pomysł](https://github.com/nourddinak/nodrella/issues/new)
+- [Popraw lub dodaj tłumaczenie](https://github.com/nourddinak/nodrella/tree/main/site/i18n)
+- [Prześlij zmianę w kodzie](https://github.com/nourddinak/nodrella/blob/main/CONTRIBUTING.md)
 
 ## Dokumentacja
 

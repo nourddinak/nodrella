@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 // Message is provider-neutral.
@@ -104,7 +104,7 @@ func (t Telegram) Send(ctx context.Context, m Message) error {
 	icon := map[string]string{"critical": "🔴", "warning": "🟠", "ok": "🟢", "info": "🔵"}[m.Severity]
 	text := fmt.Sprintf("%s <b>%s</b>\n%s", icon, html.EscapeString(m.Title), html.EscapeString(m.Body))
 	if m.Link != "" {
-		text += fmt.Sprintf("\n<a href=\"%s\">Open in Fleetwatch</a>", html.EscapeString(m.Link))
+		text += fmt.Sprintf("\n<a href=\"%s\">Open in Nodrella</a>", html.EscapeString(m.Link))
 	}
 	body, _ := json.Marshal(map[string]any{"chat_id": t.ChatID, "text": text, "parse_mode": "HTML", "disable_web_page_preview": true})
 	return post(ctx, base+"/bot"+t.BotToken+"/sendMessage", "application/json", body, nil)
@@ -130,14 +130,14 @@ func (d Discord) Send(ctx context.Context, m Message) error {
 	if m.Link != "" {
 		embed["url"] = m.Link
 	}
-	body, _ := json.Marshal(map[string]any{"username": "Fleetwatch", "embeds": []any{embed}, "allowed_mentions": map[string]any{"parse": []string{}}})
+	body, _ := json.Marshal(map[string]any{"username": "Nodrella", "embeds": []any{embed}, "allowed_mentions": map[string]any{"parse": []string{}}})
 	return post(ctx, d.Webhook, "application/json", body, nil)
 }
 
 // ---------- custom webhook ----------
 
 // Webhook POSTs a JSON document to any URL. With a secret, the body is signed:
-// X-Fleetwatch-Signature: sha256=<hex HMAC-SHA256 of the raw body, keyed by the secret>.
+// X-Nodrella-Signature: sha256=<hex HMAC-SHA256 of the raw body, keyed by the secret>.
 type Webhook struct {
 	URL    string `json:"url"`
 	Secret string `json:"secret"`
@@ -146,7 +146,7 @@ type Webhook struct {
 func (w Webhook) validate() error {
 	u, err := url.Parse(w.URL)
 	if err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "" {
-		return valid.Error("webhook URL must look like https://example.com/hooks/fleetwatch")
+		return valid.Error("webhook URL must look like https://example.com/hooks/nodrella")
 	}
 	if len(w.Secret) > 256 {
 		return valid.Error("signing secret is too long")
@@ -166,11 +166,12 @@ type WebhookPayload struct {
 
 func (w Webhook) Send(ctx context.Context, m Message) error {
 	body, _ := json.Marshal(WebhookPayload{Details: m.Details, Severity: m.Severity, Title: m.Title, Message: m.Body, Link: m.Link, TS: time.Now().UnixMilli()})
-	h := map[string]string{"User-Agent": "Fleetwatch", "X-Fleetwatch-Event": m.Details.Event}
+	h := map[string]string{"User-Agent": "Nodrella", "X-Nodrella-Event": m.Details.Event, "X-Fleetwatch-Event": m.Details.Event}
 	if w.Secret != "" {
 		mac := hmac.New(sha256.New, []byte(w.Secret))
 		mac.Write(body)
-		h["X-Fleetwatch-Signature"] = "sha256=" + hex.EncodeToString(mac.Sum(nil))
+		h["X-Nodrella-Signature"] = "sha256=" + hex.EncodeToString(mac.Sum(nil))
+		h["X-Fleetwatch-Signature"] = h["X-Nodrella-Signature"] // receivers set up before the rename
 	}
 	return post(ctx, w.URL, "application/json", body, h)
 }

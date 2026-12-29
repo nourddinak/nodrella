@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fleetwatch agent uninstaller, served by ops-server.
+# Nodrella agent uninstaller, served by ops-server.
 # Usage: curl -fsSL https://ops.example.com/uninstall.sh | sudo bash
 # Removes ops-agent, its service, config, credential and state. Your apps, PM2,
 # systemd services and logs are not touched.

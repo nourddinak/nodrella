@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/secret"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/secret"
 )
 
 func TestPasswordHash(t *testing.T) {

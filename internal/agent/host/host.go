@@ -15,7 +15,7 @@ import (
 	"github.com/shirou/gopsutil/v4/mem"
 	gonet "github.com/shirou/gopsutil/v4/net"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // Capabilities grows as agent features land.

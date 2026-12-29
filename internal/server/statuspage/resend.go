@@ -13,7 +13,7 @@ import (
 )
 
 // Resend (resend.com) sends emails from your own domain: the domain is added there,
-// its DNS records go in (by Fleetwatch in Cloudflare, or by hand), Resend verifies
+// its DNS records go in (by Nodrella in Cloudflare, or by hand), Resend verifies
 // them, and the sender sends through Resend's SMTP with the API key as password.
 
 var ResendAPI = "https://api.resend.com" // tests point it at a fake

@@ -1,12 +1,12 @@
 {
   "name": "Italiano",
-  "title": "Fleetwatch: monitoraggio self-hosted per i tuoi server VPS",
+  "title": "Nodrella: monitoraggio self-hosted per i tuoi server VPS",
   "desc": "Controlla tutti i tuoi VPS, app, log e siti da una dashboard ospitata da te. Avvisi, reperibilità, pagine di stato e riavvii con un clic. Gratis.",
   "h1": "Scopri che è offline prima dei tuoi clienti",
-  "sub": "Fleetwatch tiene d’occhio le app su tutti i tuoi server da una dashboard che ospiti tu. Le trova, ti avvisa quando una si blocca e ti permette di riavviarla dal telefono.",
+  "sub": "Nodrella tiene d’occhio le app su tutti i tuoi server da una dashboard che ospiti tu. Le trova, ti avvisa quando una si blocca e ti permette di riavviarla dal telefono.",
   "note": "Gratis a casa e al lavoro. Funziona su Ubuntu e Debian.",
   "ui": { "copy": "Copia", "copied": "Copiato", "github": "Vedi su GitHub", "install": "Installa", "docs": "Documentazione", "commands": "Comandi", "releases": "Versioni", "problem": "Segnala un problema", "license": "Licenza", "language": "Lingua", "skip": "Vai al contenuto" },
-  "shots": { "overview": "Panoramica di Fleetwatch: cinque server, le loro app, gli incidenti aperti e l’uso delle risorse", "logs": "I log di tutti i server, in tempo reale e ricercabili", "status": "Una pagina di stato che i tuoi clienti possono consultare" },
+  "shots": { "overview": "Panoramica di Nodrella: cinque server, le loro app, gli incidenti aperti e l’uso delle risorse", "logs": "I log di tutti i server, in tempo reale e ricercabili", "status": "Una pagina di stato che i tuoi clienti possono consultare" },
   "night": {
     "h": "Un crash alle 03:12, risolto alle 03:16",
     "p": "Un esempio di cosa succede quando un’app si blocca di notte.",
@@ -43,16 +43,16 @@
   "faq": {
     "h": "Domande",
     "items": [
-      ["Fleetwatch è gratuito?", "Sì. Puoi usarlo gratis, a casa e al lavoro, su tutti i server che vuoi. Non puoi venderne o condividerne copie."],
+      ["Nodrella è gratuito?", "Sì. Puoi usarlo gratis, a casa e al lavoro, su tutti i server che vuoi. Non puoi venderne o condividerne copie."],
       ["È open source?", "Il codice sorgente è disponibile. Puoi leggerlo, modificarlo per uso tuo e proporre miglioramenti su GitHub, ma la licenza non permette di pubblicare una tua versione."],
       ["Cosa mi serve per usarlo?", "Un piccolo VPS con Ubuntu 22.04 o Debian 12, o versioni successive, e un dominio. I server da controllare richiedono gli stessi sistemi, su Intel, AMD o ARM."],
       ["Quali app può controllare?", "Tutto ciò che gira con PM2, systemd o Docker, i siti statici serviti da Caddy e qualsiasi indirizzo web. Il linguaggio di programmazione non conta."],
-      ["E se il server di Fleetwatch si ferma?", "Le tue app continuano a funzionare e gli agenti conservano i log recenti finché non torna. Nel frattempo non ricevi avvisi, quindi mettilo su un VPS diverso da quello delle app."],
+      ["E se il server di Nodrella si ferma?", "Le tue app continuano a funzionare e gli agenti conservano i log recenti finché non torna. Nel frattempo non ricevi avvisi, quindi mettilo su un VPS diverso da quello delle app."],
       ["Come lo aggiorno o lo rimuovo?", "Gli aggiornamenti richiedono un clic nella dashboard. Per rimuoverlo basta un comando, e le tue app non vengono toccate."]
     ]
   },
   "change": "Sostituisci ops.example.com con il tuo dominio prima di eseguirlo.",
-  "help": { "h": "Aiuta a migliorarlo", "p": "Fleetwatch cresce con le persone che lo usano. Per aiutare non serve saper programmare.", "items": ["Segnala un problema o proponi un’idea", "Correggi o aggiungi una traduzione", "Invia una modifica al codice"] },
+  "help": { "h": "Aiuta a migliorarlo", "p": "Nodrella cresce con le persone che lo usano. Per aiutare non serve saper programmare.", "items": ["Segnala un problema o proponi un’idea", "Correggi o aggiungi una traduzione", "Invia una modifica al codice"] },
   "end": "Installalo con un solo comando",
   "readme": { "english": "La documentazione completa è in inglese.", "website": "Sito web" }
 }

@@ -602,8 +602,8 @@ export const CHANNEL_FIELDS: Record<"telegram" | "discord" | "webhook", { title:
   },
   webhook: {
     title: "Custom webhook",
-    help: "Fleetwatch POSTs a JSON body (event, severity, title, message, server, app, incident, link) to your URL, e.g. n8n, Zapier, Slack workflows, Home Assistant or your own endpoint. With a signing secret, requests carry X-Fleetwatch-Signature: sha256=<HMAC of the body>.",
-    fields: [["url", "Webhook URL", "https://example.com/hooks/fleetwatch", true], ["secret", "Signing secret (optional)", "any random string", true]],
+    help: "Nodrella POSTs a JSON body (event, severity, title, message, server, app, incident, link) to your URL, e.g. n8n, Zapier, Slack workflows, Home Assistant or your own endpoint. With a signing secret, requests carry X-Nodrella-Signature: sha256=<HMAC of the body>.",
+    fields: [["url", "Webhook URL", "https://example.com/hooks/nodrella", true], ["secret", "Signing secret (optional)", "any random string", true]],
   },
 };
 
@@ -858,7 +858,7 @@ export function SystemSettings() {
         <SaveBar dirty={dirty} busy={busy} onSave={save} onReset={() => setRoots(disc.data!.roots.join("\n"))} />
       </Card>
       <Card>
-        <SectionTitle icon={<Download size={15} />} title="Updates" sub="New Fleetwatch releases from GitHub, installed with one click" />
+        <SectionTitle icon={<Download size={15} />} title="Updates" sub="New Nodrella releases from GitHub, installed with one click" />
         <UpdateCard />
       </Card>
       <Card>

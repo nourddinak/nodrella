@@ -47,10 +47,10 @@ type CDN interface {
 	SecurityLevel(ctx context.Context, z Zone) (string, error)
 	SetSecurityLevel(ctx context.Context, z Zone, level string) error
 	SetProxied(ctx context.Context, z Zone, id string, on bool) error
-	BlockRules(ctx context.Context, z Zone) (map[string]string, error) // ip → rule ID, Fleetwatch's own
+	BlockRules(ctx context.Context, z Zone) (map[string]string, error) // ip → rule ID, Nodrella's own
 	Block(ctx context.Context, z Zone, ip string) error
 	DeleteRule(ctx context.Context, z Zone, id string) error
-	// CountryRule sets Fleetwatch's country rule of a zone (a custom firewall rule that
+	// CountryRule sets Nodrella's country rule of a zone (a custom firewall rule that
 	// blocks what expr matches); "" removes it.
 	CountryRule(ctx context.Context, z Zone, expr string) error
 }
@@ -207,8 +207,8 @@ func (c cloudflare) SetProxied(ctx context.Context, z Zone, id string, on bool) 
 	return err
 }
 
-// ruleNote marks the access rules Fleetwatch made, so it never touches anyone else's.
-const ruleNote = "fleetwatch: blocked by the dashboard"
+// ruleNote marks the access rules Nodrella made, so it never touches anyone else's.
+const ruleNote = "fleetwatch: blocked by the dashboard" // the old name, kept: it is how existing ones are found again
 
 func (c cloudflare) BlockRules(ctx context.Context, z Zone) (map[string]string, error) {
 	out := map[string]string{}
@@ -251,8 +251,8 @@ func (c cloudflare) DeleteRule(ctx context.Context, z Zone, id string) error {
 	return err
 }
 
-// geoRuleNote names the custom rule Fleetwatch keeps for countries; no other rule is touched.
-const geoRuleNote = "fleetwatch: countries"
+// geoRuleNote names the custom rule Nodrella keeps for countries; no other rule is touched.
+const geoRuleNote = "fleetwatch: countries" // the old name, kept: it is how existing ones are found again
 
 func (c cloudflare) CountryRule(ctx context.Context, z Zone, expr string) error {
 	phase := "/zones/" + z.ID + "/rulesets/phases/http_request_firewall_custom/entrypoint"

@@ -7,8 +7,8 @@ import (
 	"sort"
 	"strings"
 
-	"fleetwatch/internal/agent/sysexec"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/sysexec"
+	"nodrella/internal/proto"
 )
 
 // stopDirs are never treated as project roots when walking up from a process cwd.

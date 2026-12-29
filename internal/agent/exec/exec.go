@@ -19,9 +19,9 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/agent/manager"
-	"fleetwatch/internal/agent/sysexec"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/manager"
+	"nodrella/internal/agent/sysexec"
+	"nodrella/internal/proto"
 )
 
 const (

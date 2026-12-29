@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/whatsapp"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/whatsapp"
 )
 
 // After a page: the people paged get a WhatsApp message when the incident is resolved,

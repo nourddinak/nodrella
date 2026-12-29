@@ -8,9 +8,9 @@ import (
 	"slices"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // FirewallState is what the dashboard shows of one server's firewall.

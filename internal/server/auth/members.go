@@ -8,8 +8,8 @@ import (
 	"errors"
 	"strings"
 
-	"fleetwatch/internal/server/audit"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/audit"
+	"nodrella/internal/server/valid"
 )
 
 // Roles. The owner is the admin account; members are operators or viewers.

@@ -16,8 +16,8 @@ import (
 
 	"github.com/coder/websocket"
 
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/secret"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/secret"
 )
 
 func TestKeyAndConversation(t *testing.T) {

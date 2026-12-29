@@ -7,8 +7,8 @@ import (
 	"slices"
 	"testing"
 
-	"fleetwatch/internal/agent/sites"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/sites"
+	"nodrella/internal/proto"
 )
 
 func TestReadWrite(t *testing.T) {

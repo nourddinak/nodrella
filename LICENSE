@@ -1,14 +1,14 @@
-Fleetwatch is source-available, not open source. You may use it and change it for
+Nodrella is source-available, not open source. You may use it and change it for
 yourself under the PolyForm Internal Use License 1.0.0 below, plus the additional
 permissions in this preface. You may not publish, share or sell copies, changed or not.
 
-Required Notice: Copyright (c) 2026 nourddinak (https://github.com/nourddinak/fleetwatch)
+Required Notice: Copyright (c) 2026 nourddinak (https://github.com/nourddinak/nodrella)
 
 Additional permissions from the licensor:
 
 1. Personal and non-commercial use of the software (for example on your own servers or
    in a home lab) is also use for a permitted purpose.
-2. You may fork https://github.com/nourddinak/fleetwatch on GitHub and make changes in
+2. You may fork https://github.com/nourddinak/nodrella on GitHub and make changes in
    your fork, only in order to propose them back through a pull request to that
    repository. This does not permit publishing, distributing or offering a changed copy
    for any other purpose.

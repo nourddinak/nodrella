@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func TestCaddyStaticSites(t *testing.T) {

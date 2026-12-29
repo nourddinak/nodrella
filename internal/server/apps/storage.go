@@ -3,7 +3,7 @@ package apps
 import (
 	"encoding/json"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // StorageTargets lists the folders of a server's monitored apps (agent config).

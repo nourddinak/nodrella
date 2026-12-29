@@ -1,4 +1,4 @@
-module fleetwatch
+module nodrella
 
 go 1.26.0
 

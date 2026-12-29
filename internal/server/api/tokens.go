@@ -7,9 +7,9 @@ import (
 	"sort"
 	"strings"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/tokens"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/tokens"
 )
 
 // tokenDenied are read endpoints an API token may not use: they reveal or manage
@@ -122,7 +122,7 @@ func b2f(b bool) float64 {
 // prometheus exposes the fleet for Prometheus: scrape /metrics with a bearer token.
 func (s *server) prometheus(w http.ResponseWriter, r *http.Request, _ auth.Session) {
 	var p prom
-	p.metric("fleetwatch_info", "gauge", "Fleetwatch version.", 1, "version", s.Version)
+	p.metric("nodrella_info", "gauge", "Nodrella version.", 1, "version", s.Version)
 
 	servers, err := s.Fleet.Views()
 	if err != nil {
@@ -134,17 +134,17 @@ func (s *server) prometheus(w http.ResponseWriter, r *http.Request, _ auth.Sessi
 		names[v.ID] = v.Name
 		up := v.Status != "disconnected" && v.Status != "pending"
 		l := []string{"server", v.ID, "name", v.Name}
-		p.metric("fleetwatch_server_up", "gauge", "1 when the server's agent is connected.", b2f(up), l...)
+		p.metric("nodrella_server_up", "gauge", "1 when the server's agent is connected.", b2f(up), l...)
 		if !up {
 			continue
 		}
-		p.metric("fleetwatch_server_cpu_percent", "gauge", "Server CPU use.", v.CPU, l...)
-		p.metric("fleetwatch_server_memory_percent", "gauge", "Server memory use.", v.RAM, l...)
-		p.metric("fleetwatch_server_disk_percent", "gauge", "Server disk use (fullest watched disk).", v.Disk, l...)
-		p.metric("fleetwatch_server_load1", "gauge", "Server 1-minute load average.", v.Load[0], l...)
-		p.metric("fleetwatch_server_network_receive_mbps", "gauge", "Server network receive rate.", v.NetRx, l...)
-		p.metric("fleetwatch_server_network_transmit_mbps", "gauge", "Server network transmit rate.", v.NetTx, l...)
-		p.metric("fleetwatch_server_uptime_seconds", "gauge", "Server uptime.", float64(v.UptimeSec), l...)
+		p.metric("nodrella_server_cpu_percent", "gauge", "Server CPU use.", v.CPU, l...)
+		p.metric("nodrella_server_memory_percent", "gauge", "Server memory use.", v.RAM, l...)
+		p.metric("nodrella_server_disk_percent", "gauge", "Server disk use (fullest watched disk).", v.Disk, l...)
+		p.metric("nodrella_server_load1", "gauge", "Server 1-minute load average.", v.Load[0], l...)
+		p.metric("nodrella_server_network_receive_mbps", "gauge", "Server network receive rate.", v.NetRx, l...)
+		p.metric("nodrella_server_network_transmit_mbps", "gauge", "Server network transmit rate.", v.NetTx, l...)
+		p.metric("nodrella_server_uptime_seconds", "gauge", "Server uptime.", float64(v.UptimeSec), l...)
 	}
 
 	appList, err := s.Apps.List("")
@@ -154,15 +154,15 @@ func (s *server) prometheus(w http.ResponseWriter, r *http.Request, _ auth.Sessi
 	}
 	for _, a := range appList {
 		l := []string{"app", a.ID, "name", a.Name, "server", names[a.ServerID]}
-		p.metric("fleetwatch_app_up", "gauge", "1 when the application is online.", b2f(a.Status == "online"), l...)
+		p.metric("nodrella_app_up", "gauge", "1 when the application is online.", b2f(a.Status == "online"), l...)
 		if a.Status == "unknown" {
 			continue
 		}
-		p.metric("fleetwatch_app_cpu_percent", "gauge", "Application CPU use (percent of one core, with children).", a.CPU, l...)
-		p.metric("fleetwatch_app_memory_bytes", "gauge", "Application resident memory.", a.RAM*(1<<20), l...)
-		p.metric("fleetwatch_app_restarts_total", "counter", "Restarts reported by the process manager.", float64(a.Restarts), l...)
+		p.metric("nodrella_app_cpu_percent", "gauge", "Application CPU use (percent of one core, with children).", a.CPU, l...)
+		p.metric("nodrella_app_memory_bytes", "gauge", "Application resident memory.", a.RAM*(1<<20), l...)
+		p.metric("nodrella_app_restarts_total", "counter", "Restarts reported by the process manager.", float64(a.Restarts), l...)
 		if a.Health.Enabled && a.HealthStatus != "unknown" {
-			p.metric("fleetwatch_app_health_up", "gauge", "1 when the application's health check passes.", b2f(a.HealthStatus == "healthy"), l...)
+			p.metric("nodrella_app_health_up", "gauge", "1 when the application's health check passes.", b2f(a.HealthStatus == "healthy"), l...)
 		}
 	}
 
@@ -178,20 +178,20 @@ func (s *server) prometheus(w http.ResponseWriter, r *http.Request, _ auth.Sessi
 		}
 		sort.Strings(sevs)
 		for _, k := range sevs {
-			p.metric("fleetwatch_incidents_open", "gauge", "Open incidents by severity.", float64(bySev[k]), "severity", k)
+			p.metric("nodrella_incidents_open", "gauge", "Open incidents by severity.", float64(bySev[k]), "severity", k)
 		}
 	}
 
 	if s.Domains != nil {
 		for _, d := range s.Domains.List() {
 			if d.Public.NotAfter > 0 {
-				p.metric("fleetwatch_certificate_expiry_timestamp_seconds", "gauge", "When the site's certificate expires.", float64(d.Public.NotAfter/1000), "domain", d.Host, "where", "public")
+				p.metric("nodrella_certificate_expiry_timestamp_seconds", "gauge", "When the site's certificate expires.", float64(d.Public.NotAfter/1000), "domain", d.Host, "where", "public")
 			}
 			if d.Origin != nil && d.Origin.NotAfter > 0 {
-				p.metric("fleetwatch_certificate_expiry_timestamp_seconds", "gauge", "When the site's certificate expires.", float64(d.Origin.NotAfter/1000), "domain", d.Host, "where", "origin")
+				p.metric("nodrella_certificate_expiry_timestamp_seconds", "gauge", "When the site's certificate expires.", float64(d.Origin.NotAfter/1000), "domain", d.Host, "where", "origin")
 			}
 			if d.Expires > 0 {
-				p.metric("fleetwatch_domain_expiry_timestamp_seconds", "gauge", "When the domain registration expires.", float64(d.Expires/1000), "domain", d.Registered)
+				p.metric("nodrella_domain_expiry_timestamp_seconds", "gauge", "When the domain registration expires.", float64(d.Expires/1000), "domain", d.Registered)
 			}
 		}
 	}

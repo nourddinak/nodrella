@@ -14,10 +14,10 @@ import (
 	"go.mau.fi/whatsmeow/types"
 	"go.mau.fi/whatsmeow/types/events"
 
-	"fleetwatch/internal/server/db"
 	"go.mau.fi/whatsmeow/proto/waE2E"
 	"go.mau.fi/whatsmeow/store"
 	"google.golang.org/protobuf/proto"
+	"nodrella/internal/server/db"
 )
 
 func TestPeopleAndQuietHours(t *testing.T) {

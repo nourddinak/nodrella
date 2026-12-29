@@ -11,8 +11,8 @@ import (
 
 	"github.com/skip2/go-qrcode"
 
-	"fleetwatch/internal/server/audit"
-	"fleetwatch/internal/server/auth"
+	"nodrella/internal/server/audit"
+	"nodrella/internal/server/auth"
 )
 
 const sessionCookie = "fw_session"

@@ -3,8 +3,8 @@ package api
 import (
 	"net/http"
 
-	"fleetwatch/internal/server/ai"
-	"fleetwatch/internal/server/auth"
+	"nodrella/internal/server/ai"
+	"nodrella/internal/server/auth"
 )
 
 // aiRoutes: the owner's Gemini key, the live model and voice, and the monthly cap on

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // Renew makes Caddy get a fresh certificate for a host now (agent 0.9.132+): the stored
@@ -27,7 +27,7 @@ func Renew(ctx context.Context, req proto.CertRenew) proto.CertRenewed {
 		return res
 	}
 	before := checkLocal(ctx, localTLS, res.Host)
-	stamp := ".fleetwatch-renew-" + time.Now().UTC().Format("20060102T150405")
+	stamp := ".nodrella-renew-" + time.Now().UTC().Format("20060102T150405")
 	for _, d := range dirs {
 		if err := os.Rename(d, d+stamp); err != nil {
 			restore(dirs, stamp)

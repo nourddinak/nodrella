@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/server/db"
+	"nodrella/internal/server/db"
 )
 
 func setup(t *testing.T) (*Store, *sql.DB) {

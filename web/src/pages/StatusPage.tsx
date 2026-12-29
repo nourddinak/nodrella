@@ -209,8 +209,8 @@ export function StatusView({ data, slug, preview }: { data: PublicStatus; slug?:
           {data.poweredBy && (
             <>
               {" · "}Powered by{" "}
-              <a href="https://github.com/nourddinak/fleetwatch" rel="noopener" className="underline-offset-2 hover:underline">
-                Fleetwatch
+              <a href="https://github.com/nourddinak/nodrella" rel="noopener" className="underline-offset-2 hover:underline">
+                Nodrella
               </a>
             </>
           )}

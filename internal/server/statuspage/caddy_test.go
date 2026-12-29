@@ -10,7 +10,7 @@ import (
 
 func TestCaddySync(t *testing.T) {
 	data, etc := t.TempDir(), t.TempDir()
-	Caddyfile, caddySite = filepath.Join(etc, "Caddyfile"), filepath.Join(etc, "fleetwatch-status.caddy")
+	Caddyfile, caddySite = filepath.Join(etc, "Caddyfile"), filepath.Join(etc, "nodrella-status.caddy")
 	read := func(p string) string { b, _ := os.ReadFile(p); return string(b) }
 	reloads := 0
 	// The stand-in rejects a "status.c.com" site and a Caddyfile marked "broken".
@@ -21,7 +21,7 @@ func TestCaddySync(t *testing.T) {
 		return []byte("Valid configuration"), nil
 	}
 	caddyReload = func() ([]byte, error) { reloads++; return nil, nil }
-	os.WriteFile(Caddyfile, []byte("import /etc/caddy/fleetwatch.caddy"), 0o644)
+	os.WriteFile(Caddyfile, []byte("import /etc/caddy/nodrella.caddy"), 0o644)
 	request := func(domains string) {
 		os.WriteFile(filepath.Join(data, domainsFile), []byte(domains), 0o644)
 		os.WriteFile(filepath.Join(data, requestFile), []byte("caddy\n"), 0o644)
@@ -38,7 +38,7 @@ func TestCaddySync(t *testing.T) {
 	if !strings.Contains(site, "status.a.com, status.b.com {") || !strings.Contains(site, "reverse_proxy 127.0.0.1:8090") {
 		t.Fatalf("site: %s", site)
 	}
-	if got := read(Caddyfile); got != "import /etc/caddy/fleetwatch.caddy\nimport "+caddySite+"\n" || reloads != 1 {
+	if got := read(Caddyfile); got != "import /etc/caddy/nodrella.caddy\nimport "+caddySite+"\n" || reloads != 1 {
 		t.Fatalf("Caddyfile: %q, reloads %d", got, reloads)
 	}
 	if CaddyRequested(data) || !strings.Contains(read(filepath.Join(data, caddyResult)), `"ok":true`) {
@@ -50,7 +50,7 @@ func TestCaddySync(t *testing.T) {
 	if err := CaddySync(data, "0.0.0.0:9000"); err != nil {
 		t.Fatal(err)
 	}
-	if strings.Count(read(Caddyfile), "fleetwatch-status.caddy") != 1 || !strings.Contains(read(caddySite), "status.a.com {\n\tencode zstd gzip\n\treverse_proxy 127.0.0.1:9000") {
+	if strings.Count(read(Caddyfile), "nodrella-status.caddy") != 1 || !strings.Contains(read(caddySite), "status.a.com {\n\tencode zstd gzip\n\treverse_proxy 127.0.0.1:9000") {
 		t.Fatalf("second run: %q / %q", read(Caddyfile), read(caddySite))
 	}
 

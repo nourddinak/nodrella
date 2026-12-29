@@ -7,7 +7,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 // The history of the AI's calls, and their summaries.

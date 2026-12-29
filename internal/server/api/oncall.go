@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/oncall"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/oncall"
 )
 
 type onCallView struct {

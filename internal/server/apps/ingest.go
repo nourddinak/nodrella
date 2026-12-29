@@ -8,7 +8,7 @@ import (
 	"log/slog"
 	"strings"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // Ingest processes one inventory from a server's agent.
@@ -117,7 +117,7 @@ func candidates(inv *proto.Inventory, apps []App) []candidate {
 		if p.Project != "" {
 			claimed[p.Project] = true
 		}
-		if !p.Likely || monitored[p.Manager+"\x00"+p.Key] || IsFleetwatchService(p.Key) {
+		if !p.Likely || monitored[p.Manager+"\x00"+p.Key] || IsNodrellaService(p.Key) {
 			continue
 		}
 		pc := *p
@@ -223,9 +223,9 @@ func (s *Service) reconcile(serverID string, inv *proto.Inventory, apps []App) (
 	return changed, nil
 }
 
-// IsFleetwatchService reports Fleetwatch's own units (dashboard, update helper, agent),
+// IsNodrellaService reports Nodrella's own units (dashboard, update helper, agent),
 // which are never offered as applications, whatever an older agent reports.
-func IsFleetwatchService(key string) bool {
+func IsNodrellaService(key string) bool {
 	return strings.HasPrefix(key, "ops-server") || strings.HasPrefix(key, "ops-agent")
 }
 

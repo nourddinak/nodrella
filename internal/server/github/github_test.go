@@ -19,9 +19,9 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/secret"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/secret"
 )
 
 // fakeGitHub answers the few API calls the dashboard makes, checking the app's JWT.
@@ -40,7 +40,7 @@ func fakeGitHub(t *testing.T, key *rsa.PrivateKey) *httptest.Server {
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
 		case r.Method == "POST" && r.URL.Path == "/app-manifests/good-code/conversions":
-			json.NewEncoder(w).Encode(map[string]any{"id": 42, "slug": "fleetwatch-ops-ab12", "name": "Fleetwatch ops ab12", "html_url": "https://github.com/apps/fleetwatch-ops-ab12",
+			json.NewEncoder(w).Encode(map[string]any{"id": 42, "slug": "nodrella-ops-ab12", "name": "Nodrella ops ab12", "html_url": "https://github.com/apps/nodrella-ops-ab12",
 				"owner": map[string]string{"login": "nourddinak"}, "pem": keyPEM, "webhook_secret": "whsec", "client_secret": "cs"})
 		case r.URL.Path == "/app/installations" && checkJWT(r):
 			w.Write([]byte(`[{"id":7,"account":{"login":"nourddinak","type":"User"},"repository_selection":"selected","suspended_at":null}]`))
@@ -116,7 +116,7 @@ func TestConnectFlow(t *testing.T) {
 		t.Fatal("unknown state accepted")
 	}
 	install, by, err := s.Created(ctx, "good-code", state)
-	if err != nil || by != "Nour" || install != "https://github.com/apps/fleetwatch-ops-ab12/installations/new" {
+	if err != nil || by != "Nour" || install != "https://github.com/apps/nodrella-ops-ab12/installations/new" {
 		t.Fatal(install, by, err)
 	}
 	if _, _, err := s.Created(ctx, "good-code", state); err == nil {
@@ -165,7 +165,7 @@ func TestConnectFlow(t *testing.T) {
 		t.Fatalf("%+v", p)
 	}
 
-	if app, err := s.Disconnect(ctx); err != nil || app.Slug != "fleetwatch-ops-ab12" || s.Status().Connected {
+	if app, err := s.Disconnect(ctx); err != nil || app.Slug != "nodrella-ops-ab12" || s.Status().Connected {
 		t.Fatal(app, err)
 	}
 }

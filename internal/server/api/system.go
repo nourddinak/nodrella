@@ -4,8 +4,8 @@ import (
 	"errors"
 	"net/http"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/release"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/release"
 )
 
 // updateStatus answers from the last check and, if that is a few minutes old, starts

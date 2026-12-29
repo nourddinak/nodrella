@@ -10,10 +10,10 @@ import (
 	"time"
 	"unicode"
 
-	"fleetwatch/internal/server/ai"
-	"fleetwatch/internal/server/oncall"
-	"fleetwatch/internal/server/valid"
-	"fleetwatch/internal/server/whatsapp"
+	"nodrella/internal/server/ai"
+	"nodrella/internal/server/oncall"
+	"nodrella/internal/server/valid"
+	"nodrella/internal/server/whatsapp"
 )
 
 // Messages between team members through the WhatsApp AI: "text Sara that…", "call Omar

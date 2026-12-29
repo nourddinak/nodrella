@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"fleetwatch/internal/agent/caddy"
-	"fleetwatch/internal/agent/gitinfo"
-	"fleetwatch/internal/agent/projects"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/caddy"
+	"nodrella/internal/agent/gitinfo"
+	"nodrella/internal/agent/projects"
+	"nodrella/internal/proto"
 )
 
 func TestStripCredentials(t *testing.T) {

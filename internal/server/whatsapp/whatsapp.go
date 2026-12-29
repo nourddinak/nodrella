@@ -30,9 +30,9 @@ import (
 	"go.mau.fi/whatsmeow/types/events"
 	"google.golang.org/protobuf/proto"
 
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 var (

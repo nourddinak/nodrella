@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/release"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/release"
 )
 
 // MinAgent is the first agent version that can do this.

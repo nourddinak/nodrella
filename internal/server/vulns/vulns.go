@@ -18,10 +18,10 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/release"
-	"fleetwatch/internal/server/settings"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/release"
+	"nodrella/internal/server/settings"
 )
 
 const (
@@ -281,7 +281,7 @@ func (s *Service) post(ctx context.Context, path string, body, out any) error {
 }
 
 func (s *Service) do(req *http.Request, out any) error {
-	req.Header.Set("User-Agent", "fleetwatch")
+	req.Header.Set("User-Agent", "nodrella")
 	resp, err := s.Client.Do(req)
 	if err != nil {
 		return fmt.Errorf("cannot reach osv.dev: %w", err)

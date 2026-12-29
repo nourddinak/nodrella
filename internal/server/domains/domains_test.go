@@ -19,11 +19,11 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/live"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/live"
 )
 
 // selfSigned makes a CA-flagged certificate for names, valid until notAfter.

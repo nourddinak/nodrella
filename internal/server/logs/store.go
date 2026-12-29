@@ -10,9 +10,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // Line is a stored log line as the UI sees it.

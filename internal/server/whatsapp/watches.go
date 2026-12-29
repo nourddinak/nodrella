@@ -1,7 +1,7 @@
 package whatsapp
 
 import (
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/valid"
 )
 
 // Reminders and watches someone asked the AI for (whatsapp_watches). The condition is

@@ -17,9 +17,9 @@ import (
 	"time"
 	_ "time/tzdata" // time zones even on servers without the tz database
 
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 const (

@@ -23,13 +23,13 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/release"
-	"fleetwatch/internal/server/secret"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/release"
+	"nodrella/internal/server/secret"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // Agent is the first agent version that backs up.
@@ -190,7 +190,7 @@ func (s *Service) SaveDest(in Dest) (Dest, error) {
 		secretIn = strings.TrimSpace(in.Secret)
 	case "gdrive":
 		if in.Folder == "" {
-			in.Folder = "Fleetwatch backups"
+			in.Folder = "Nodrella backups"
 		}
 		if !folderRe.MatchString(in.Folder) {
 			return Dest{}, valid.Error("the Drive folder may use letters, digits, spaces, - _ . and /")
@@ -245,13 +245,13 @@ func (s *Service) SaveDest(in Dest) (Dest, error) {
 		d.SealedPassword = s.box.Seal([]byte(base64.RawURLEncoding.EncodeToString(pw)), "backup.password")
 		if in.Kind == "sftp" {
 			pub, priv, _ := ed25519.GenerateKey(rand.Reader)
-			block, err := ssh.MarshalPrivateKey(priv, "fleetwatch backups")
+			block, err := ssh.MarshalPrivateKey(priv, "nodrella backups")
 			if err != nil {
 				return Dest{}, err
 			}
 			sp, _ := ssh.NewPublicKey(pub)
 			d.SealedKey = s.box.Seal(pem.EncodeToMemory(block), "backup.sshkey")
-			d.PublicKey = strings.TrimSpace(string(ssh.MarshalAuthorizedKey(sp))) + " fleetwatch-backups"
+			d.PublicKey = strings.TrimSpace(string(ssh.MarshalAuthorizedKey(sp))) + " nodrella-backups"
 		}
 	}
 	pub := d.PublicKey
@@ -294,7 +294,7 @@ func (s *Service) DeleteDest(id string) error {
 	return settings.Save(s.db, destsKey, slices.Delete(list, i, i+1))
 }
 
-// Password is a place's repository password, for restoring without Fleetwatch.
+// Password is a place's repository password, for restoring without Nodrella.
 func (s *Service) Password(id string) (string, error) {
 	for _, d := range s.stored() {
 		if d.ID == id {

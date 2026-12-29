@@ -14,12 +14,12 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/secret"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/secret"
 )
 
 // fakeCF is a tiny Cloudflare: one zone, A records, purges, the security level and
-// access rules (one of them not Fleetwatch's).
+// access rules (one of them not Nodrella's).
 type fakeCF struct {
 	mu      sync.Mutex
 	records map[string]Record // id → record
@@ -337,7 +337,7 @@ func TestCloudflare(t *testing.T) {
 		t.Fatalf("mirroring off left rules: %v", f.rules)
 	}
 
-	// Forget removes only what Fleetwatch made.
+	// Forget removes only what Nodrella made.
 	s.Forget(ctx, "mem_1", got)
 	if _, ok := f.records["x"]; !ok || len(f.records) != 1 {
 		t.Fatalf("%v", f.records)

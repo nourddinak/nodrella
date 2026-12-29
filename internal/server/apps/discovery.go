@@ -8,8 +8,8 @@ import (
 	"slices"
 	"strings"
 
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 var ErrDiscoveryNotFound = errors.New("discovery not found")

@@ -18,7 +18,7 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 const ttl = time.Minute // static sites take their up/down state from this; the admin API call is cheap
@@ -163,7 +163,7 @@ func parse(r io.Reader, dir string, nesting int) []proto.Route {
 			continue
 		}
 		opens, closes := strings.Count(line, "{"), strings.Count(line, "}")
-		// Top-level file imports (e.g. import /etc/caddy/fleetwatch.caddy, import sites/*);
+		// Top-level file imports (e.g. import /etc/caddy/nodrella.caddy, import sites/*);
 		// snippet imports have no path and match no file.
 		if fields := strings.Fields(line); depth == 0 && dir != "" && nesting < 5 && len(fields) == 2 && fields[0] == "import" {
 			pattern := fields[1]

@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/selfupdate"
+	"nodrella/internal/selfupdate"
 )
 
 func TestNewer(t *testing.T) {

@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/fleet"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/secret"
-	"fleetwatch/internal/server/statuspage"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/fleet"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/secret"
+	"nodrella/internal/server/statuspage"
 )
 
 func testStatus(d *sql.DB, inc *incidents.Store, hub *fleet.Hub, appSvc *apps.Service) *statuspage.Service {

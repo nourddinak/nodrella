@@ -3,7 +3,7 @@ package api
 import (
 	"net/http"
 
-	"fleetwatch/internal/server/auth"
+	"nodrella/internal/server/auth"
 )
 
 // myChannelRoutes: everyone's own alert channels (Integrations, for team members).

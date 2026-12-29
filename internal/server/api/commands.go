@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/commands"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/commands"
 )
 
 func (s *server) commandRoutes(mux *http.ServeMux) {

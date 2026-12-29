@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/secret"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/secret"
 )
 
 func TestParseRef(t *testing.T) {

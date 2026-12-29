@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // ErrNoNotice means the page has no notice with that ID.

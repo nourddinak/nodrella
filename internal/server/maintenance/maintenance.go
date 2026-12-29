@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/valid"
 )
 
 // Forever is the "until I turn it off" end time (unix ms).

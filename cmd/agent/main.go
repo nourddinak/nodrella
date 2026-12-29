@@ -14,10 +14,10 @@ import (
 	"syscall"
 	"time"
 
-	"fleetwatch/internal/agent/config"
-	"fleetwatch/internal/agent/conn"
-	"fleetwatch/internal/agent/inventory"
-	"fleetwatch/internal/agent/sites"
+	"nodrella/internal/agent/config"
+	"nodrella/internal/agent/conn"
+	"nodrella/internal/agent/inventory"
+	"nodrella/internal/agent/sites"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".

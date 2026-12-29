@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/agent/sysexec"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/sysexec"
+	"nodrella/internal/proto"
 )
 
 // ---------- failed SSH logins (for fleet-wide blocking) ----------
@@ -68,7 +68,7 @@ func contains(l []string, s string) bool {
 // ---------- blocked addresses ----------
 
 // BlockChain is the iptables chain holding the dashboard's blocked addresses.
-const BlockChain = "FLEETWATCH-BLOCK"
+const BlockChain = "FLEETWATCH-BLOCK" // the old name, kept: it is how existing ones are found again
 
 // ApplyBlocks makes BlockChain drop exactly these addresses (IPs or CIDR ranges), for
 // IPv4 and IPv6. enabled false removes the chain.

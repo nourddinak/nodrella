@@ -1,8 +1,8 @@
-# Fleetwatch server commands
+# Nodrella server commands
 
-`fleetwatch` runs, checks, fixes, updates and removes the Fleetwatch central server
+`nodrella` runs, checks, fixes, updates and removes the Nodrella central server
 (`ops-server`) on a Linux VPS with systemd. The installer puts it in
-`/usr/local/bin/fleetwatch`, with bash completion.
+`/usr/local/bin/nodrella`, with bash completion.
 
 - Commands marked **sudo: yes** change the system or read the settings file: run them
   with `sudo`. Without it they say so instead of failing halfway.
@@ -11,121 +11,121 @@
 - Settings are read from `/etc/ops-server.env`; the data lives in `/var/lib/ops-server`,
   backups in `/var/lib/ops-server/backups`.
 
-This file is generated from the helper itself (`fleetwatch help --markdown`), so it
-always lists exactly what `fleetwatch help` lists.
+This file is generated from the helper itself (`nodrella help --markdown`), so it
+always lists exactly what `nodrella help` lists.
 
 ## Contents
 
 - [Help](#help)
-  - [`fleetwatch help [COMMAND]`](#fleetwatch-help-command)
-  - [`fleetwatch completion`](#fleetwatch-completion)
+  - [`nodrella help [COMMAND]`](#nodrella-help-command)
+  - [`nodrella completion`](#nodrella-completion)
 - [Info](#info)
-  - [`fleetwatch status`](#fleetwatch-status)
-  - [`fleetwatch status --json`](#fleetwatch-status---json)
-  - [`fleetwatch health`](#fleetwatch-health)
-  - [`fleetwatch url`](#fleetwatch-url)
-  - [`fleetwatch version`](#fleetwatch-version)
-  - [`fleetwatch info`](#fleetwatch-info)
-  - [`fleetwatch ports`](#fleetwatch-ports)
-  - [`fleetwatch disk`](#fleetwatch-disk)
-  - [`fleetwatch doctor`](#fleetwatch-doctor)
+  - [`nodrella status`](#nodrella-status)
+  - [`nodrella status --json`](#nodrella-status---json)
+  - [`nodrella health`](#nodrella-health)
+  - [`nodrella url`](#nodrella-url)
+  - [`nodrella version`](#nodrella-version)
+  - [`nodrella info`](#nodrella-info)
+  - [`nodrella ports`](#nodrella-ports)
+  - [`nodrella disk`](#nodrella-disk)
+  - [`nodrella doctor`](#nodrella-doctor)
 - [Service](#service)
-  - [`fleetwatch start`](#fleetwatch-start)
-  - [`fleetwatch stop`](#fleetwatch-stop)
-  - [`fleetwatch restart`](#fleetwatch-restart)
-  - [`fleetwatch enable`](#fleetwatch-enable)
-  - [`fleetwatch disable`](#fleetwatch-disable)
-  - [`fleetwatch logs [N]`](#fleetwatch-logs-n)
-  - [`fleetwatch logs --since TIME`](#fleetwatch-logs---since-time)
-  - [`fleetwatch logs --errors`](#fleetwatch-logs---errors)
-  - [`fleetwatch logs --export FILE`](#fleetwatch-logs---export-file)
+  - [`nodrella start`](#nodrella-start)
+  - [`nodrella stop`](#nodrella-stop)
+  - [`nodrella restart`](#nodrella-restart)
+  - [`nodrella enable`](#nodrella-enable)
+  - [`nodrella disable`](#nodrella-disable)
+  - [`nodrella logs [N]`](#nodrella-logs-n)
+  - [`nodrella logs --since TIME`](#nodrella-logs---since-time)
+  - [`nodrella logs --errors`](#nodrella-logs---errors)
+  - [`nodrella logs --export FILE`](#nodrella-logs---export-file)
 - [Config](#config)
-  - [`fleetwatch config`](#fleetwatch-config)
-  - [`fleetwatch config show`](#fleetwatch-config-show)
-  - [`fleetwatch config get KEY`](#fleetwatch-config-get-key)
-  - [`fleetwatch config set KEY VALUE`](#fleetwatch-config-set-key-value)
-  - [`fleetwatch config unset KEY`](#fleetwatch-config-unset-key)
-  - [`fleetwatch config check`](#fleetwatch-config-check)
+  - [`nodrella config`](#nodrella-config)
+  - [`nodrella config show`](#nodrella-config-show)
+  - [`nodrella config get KEY`](#nodrella-config-get-key)
+  - [`nodrella config set KEY VALUE`](#nodrella-config-set-key-value)
+  - [`nodrella config unset KEY`](#nodrella-config-unset-key)
+  - [`nodrella config check`](#nodrella-config-check)
 - [Domain and network](#domain-and-network)
-  - [`fleetwatch domain`](#fleetwatch-domain)
-  - [`fleetwatch domain set NEW`](#fleetwatch-domain-set-new)
-  - [`fleetwatch port`](#fleetwatch-port)
-  - [`fleetwatch port set N`](#fleetwatch-port-set-n)
-  - [`fleetwatch port random`](#fleetwatch-port-random)
-  - [`fleetwatch https`](#fleetwatch-https)
-  - [`fleetwatch firewall`](#fleetwatch-firewall)
+  - [`nodrella domain`](#nodrella-domain)
+  - [`nodrella domain set NEW`](#nodrella-domain-set-new)
+  - [`nodrella port`](#nodrella-port)
+  - [`nodrella port set N`](#nodrella-port-set-n)
+  - [`nodrella port random`](#nodrella-port-random)
+  - [`nodrella https`](#nodrella-https)
+  - [`nodrella firewall`](#nodrella-firewall)
 - [Updates](#updates)
-  - [`fleetwatch update [vX.Y.Z]`](#fleetwatch-update-vxyz)
-  - [`fleetwatch update --check`](#fleetwatch-update---check)
-  - [`fleetwatch releases [N]`](#fleetwatch-releases-n)
-  - [`fleetwatch changelog [vX.Y.Z]`](#fleetwatch-changelog-vxyz)
-  - [`fleetwatch rollback`](#fleetwatch-rollback)
-  - [`fleetwatch autoupdate on|off`](#fleetwatch-autoupdate-onoff)
-  - [`fleetwatch autoupdate status`](#fleetwatch-autoupdate-status)
+  - [`nodrella update [vX.Y.Z]`](#nodrella-update-vxyz)
+  - [`nodrella update --check`](#nodrella-update---check)
+  - [`nodrella releases [N]`](#nodrella-releases-n)
+  - [`nodrella changelog [vX.Y.Z]`](#nodrella-changelog-vxyz)
+  - [`nodrella rollback`](#nodrella-rollback)
+  - [`nodrella autoupdate on|off`](#nodrella-autoupdate-onoff)
+  - [`nodrella autoupdate status`](#nodrella-autoupdate-status)
 - [Data](#data)
-  - [`fleetwatch backup`](#fleetwatch-backup)
-  - [`fleetwatch backups`](#fleetwatch-backups)
-  - [`fleetwatch restore FILE`](#fleetwatch-restore-file)
-  - [`fleetwatch backup prune [KEEP]`](#fleetwatch-backup-prune-keep)
-  - [`fleetwatch backup schedule [TIME|off]`](#fleetwatch-backup-schedule-timeoff)
-  - [`fleetwatch export FILE`](#fleetwatch-export-file)
-  - [`fleetwatch import FILE`](#fleetwatch-import-file)
-  - [`fleetwatch db`](#fleetwatch-db)
-  - [`fleetwatch db check`](#fleetwatch-db-check)
-  - [`fleetwatch db vacuum`](#fleetwatch-db-vacuum)
-  - [`fleetwatch reset`](#fleetwatch-reset)
+  - [`nodrella backup`](#nodrella-backup)
+  - [`nodrella backups`](#nodrella-backups)
+  - [`nodrella restore FILE`](#nodrella-restore-file)
+  - [`nodrella backup prune [KEEP]`](#nodrella-backup-prune-keep)
+  - [`nodrella backup schedule [TIME|off]`](#nodrella-backup-schedule-timeoff)
+  - [`nodrella export FILE`](#nodrella-export-file)
+  - [`nodrella import FILE`](#nodrella-import-file)
+  - [`nodrella db`](#nodrella-db)
+  - [`nodrella db check`](#nodrella-db-check)
+  - [`nodrella db vacuum`](#nodrella-db-vacuum)
+  - [`nodrella reset`](#nodrella-reset)
 - [Users and admin](#users-and-admin)
-  - [`fleetwatch setup-code`](#fleetwatch-setup-code)
-  - [`fleetwatch create-admin USERNAME`](#fleetwatch-create-admin-username)
-  - [`fleetwatch reset-password [USERNAME]`](#fleetwatch-reset-password-username)
-  - [`fleetwatch reset-2fa [USERNAME]`](#fleetwatch-reset-2fa-username)
-  - [`fleetwatch unlock [USERNAME]`](#fleetwatch-unlock-username)
-  - [`fleetwatch users`](#fleetwatch-users)
-  - [`fleetwatch sessions`](#fleetwatch-sessions)
-  - [`fleetwatch logout-all`](#fleetwatch-logout-all)
-  - [`fleetwatch audit [N]`](#fleetwatch-audit-n)
+  - [`nodrella setup-code`](#nodrella-setup-code)
+  - [`nodrella create-admin USERNAME`](#nodrella-create-admin-username)
+  - [`nodrella reset-password [USERNAME]`](#nodrella-reset-password-username)
+  - [`nodrella reset-2fa [USERNAME]`](#nodrella-reset-2fa-username)
+  - [`nodrella unlock [USERNAME]`](#nodrella-unlock-username)
+  - [`nodrella users`](#nodrella-users)
+  - [`nodrella sessions`](#nodrella-sessions)
+  - [`nodrella logout-all`](#nodrella-logout-all)
+  - [`nodrella audit [N]`](#nodrella-audit-n)
 - [Maintenance](#maintenance)
-  - [`fleetwatch cleanup`](#fleetwatch-cleanup)
-  - [`fleetwatch fix-permissions`](#fleetwatch-fix-permissions)
-  - [`fleetwatch repair`](#fleetwatch-repair)
-  - [`fleetwatch self-update`](#fleetwatch-self-update)
-  - [`fleetwatch support-bundle [FILE]`](#fleetwatch-support-bundle-file)
-  - [`fleetwatch exec -- ARGS`](#fleetwatch-exec----args)
-  - [`fleetwatch uninstall`](#fleetwatch-uninstall)
-  - [`fleetwatch uninstall --purge`](#fleetwatch-uninstall---purge)
+  - [`nodrella cleanup`](#nodrella-cleanup)
+  - [`nodrella fix-permissions`](#nodrella-fix-permissions)
+  - [`nodrella repair`](#nodrella-repair)
+  - [`nodrella self-update`](#nodrella-self-update)
+  - [`nodrella support-bundle [FILE]`](#nodrella-support-bundle-file)
+  - [`nodrella exec -- ARGS`](#nodrella-exec----args)
+  - [`nodrella uninstall`](#nodrella-uninstall)
+  - [`nodrella uninstall --purge`](#nodrella-uninstall---purge)
 
 ## Help
 
-### `fleetwatch help [COMMAND]`
+### `nodrella help [COMMAND]`
 
-List every command, or show the details of one. Running fleetwatch with no command shows the same list.
+List every command, or show the details of one. Running nodrella with no command shows the same list.
 
 - **sudo:** no
 - **Options:**
   - `COMMAND`: the command to explain, e.g. `update` or `config set`
 
 ```bash
-fleetwatch help
+nodrella help
 ```
 
 ```bash
-fleetwatch help backup
+nodrella help backup
 ```
 
-### `fleetwatch completion`
+### `nodrella completion`
 
-Print the bash completion script. The installer puts it in /etc/bash_completion.d/fleetwatch, so commands complete with Tab in new shells.
+Print the bash completion script. The installer puts it in /etc/bash_completion.d/nodrella, so commands complete with Tab in new shells.
 
 - **sudo:** no
 - **Options:** none
 
 ```bash
-fleetwatch completion | sudo tee /etc/bash_completion.d/fleetwatch >/dev/null
+nodrella completion | sudo tee /etc/bash_completion.d/nodrella >/dev/null
 ```
 
 ## Info
 
-### `fleetwatch status`
+### `nodrella status`
 
 Service state, health, URL, version, uptime, port and memory. Exits 0 when the server runs and answers its health check, 1 otherwise.
 
@@ -133,10 +133,10 @@ Service state, health, URL, version, uptime, port and memory. Exits 0 when the s
 - **Options:** none
 
 ```bash
-fleetwatch status
+nodrella status
 ```
 
-### `fleetwatch status --json`
+### `nodrella status --json`
 
 The same as status, as JSON for scripts.
 
@@ -144,10 +144,10 @@ The same as status, as JSON for scripts.
 - **Options:** none
 
 ```bash
-fleetwatch status --json
+nodrella status --json
 ```
 
-### `fleetwatch health`
+### `nodrella health`
 
 Only the health check: exit code 0 when healthy, 1 when not. Asks the server's own /api/health on its local port. Quiet with --quiet, for cron jobs and monitors.
 
@@ -156,10 +156,10 @@ Only the health check: exit code 0 when healthy, 1 when not. Asks the server's o
   - `--quiet`: print nothing, only set the exit code
 
 ```bash
-fleetwatch health || echo "Fleetwatch is down"
+nodrella health || echo "Nodrella is down"
 ```
 
-### `fleetwatch url`
+### `nodrella url`
 
 The dashboard's public URL.
 
@@ -167,10 +167,10 @@ The dashboard's public URL.
 - **Options:** none
 
 ```bash
-fleetwatch url
+nodrella url
 ```
 
-### `fleetwatch version`
+### `nodrella version`
 
 The installed version, the newest release and this helper's version.
 
@@ -178,10 +178,10 @@ The installed version, the newest release and this helper's version.
 - **Options:** none
 
 ```bash
-fleetwatch version
+nodrella version
 ```
 
-### `fleetwatch info`
+### `nodrella info`
 
 Paths, service user, port, domain, settings file, data size and backups. Without sudo it shows what it can read; with sudo it shows everything.
 
@@ -189,21 +189,21 @@ Paths, service user, port, domain, settings file, data size and backups. Without
 - **Options:** none
 
 ```bash
-sudo fleetwatch info
+sudo nodrella info
 ```
 
-### `fleetwatch ports`
+### `nodrella ports`
 
-What Fleetwatch and Caddy listen on. Process names show only with sudo.
+What Nodrella and Caddy listen on. Process names show only with sudo.
 
 - **sudo:** no
 - **Options:** none
 
 ```bash
-sudo fleetwatch ports
+sudo nodrella ports
 ```
 
-### `fleetwatch disk`
+### `nodrella disk`
 
 Size of the data, backups and logs, and the free disk space.
 
@@ -211,10 +211,10 @@ Size of the data, backups and logs, and the free disk space.
 - **Options:** none
 
 ```bash
-sudo fleetwatch disk
+sudo nodrella disk
 ```
 
-### `fleetwatch doctor`
+### `nodrella doctor`
 
 Check everything and print ✓ or ✗ with the fix for each problem. Checks the service, health, port, settings file (against the known settings), permissions, disk space, Caddy (validated as the caddy user), DNS, the HTTPS certificate and its days left, the firewall, the one-click update helper, the clock (2FA codes need it), recent backups and newer releases. Exits 1 when any check fails. Run it with sudo to get every check.
 
@@ -222,12 +222,12 @@ Check everything and print ✓ or ✗ with the fix for each problem. Checks the 
 - **Options:** none
 
 ```bash
-sudo fleetwatch doctor
+sudo nodrella doctor
 ```
 
 ## Service
 
-### `fleetwatch start`
+### `nodrella start`
 
 Start the server and wait until it answers.
 
@@ -235,10 +235,10 @@ Start the server and wait until it answers.
 - **Options:** none
 
 ```bash
-sudo fleetwatch start
+sudo nodrella start
 ```
 
-### `fleetwatch stop`
+### `nodrella stop`
 
 Stop the server (agents buffer their logs until it is back).
 
@@ -246,10 +246,10 @@ Stop the server (agents buffer their logs until it is back).
 - **Options:** none
 
 ```bash
-sudo fleetwatch stop
+sudo nodrella stop
 ```
 
-### `fleetwatch restart`
+### `nodrella restart`
 
 Restart the server, wait up to 30 s for its health check and say OK or what to check.
 
@@ -257,10 +257,10 @@ Restart the server, wait up to 30 s for its health check and say OK or what to c
 - **Options:** none
 
 ```bash
-sudo fleetwatch restart
+sudo nodrella restart
 ```
 
-### `fleetwatch enable`
+### `nodrella enable`
 
 Start the server on boot.
 
@@ -268,10 +268,10 @@ Start the server on boot.
 - **Options:** none
 
 ```bash
-sudo fleetwatch enable
+sudo nodrella enable
 ```
 
-### `fleetwatch disable`
+### `nodrella disable`
 
 Do not start the server on boot (does not stop it now).
 
@@ -279,10 +279,10 @@ Do not start the server on boot (does not stop it now).
 - **Options:** none
 
 ```bash
-sudo fleetwatch disable
+sudo nodrella disable
 ```
 
-### `fleetwatch logs [N]`
+### `nodrella logs [N]`
 
 Follow the server's log, showing the last N lines first (default 100). Needs sudo unless your user is in the adm or systemd-journal group. Stops following when the output is not a terminal.
 
@@ -292,10 +292,10 @@ Follow the server's log, showing the last N lines first (default 100). Needs sud
   - `--no-follow`: print and exit
 
 ```bash
-fleetwatch logs 200
+nodrella logs 200
 ```
 
-### `fleetwatch logs --since TIME`
+### `nodrella logs --since TIME`
 
 The log from a point in time, without following.
 
@@ -304,10 +304,10 @@ The log from a point in time, without following.
   - `TIME`: anything journalctl understands: "1 hour ago", "today", "2026-12-08 09:00"
 
 ```bash
-fleetwatch logs --since "1 hour ago"
+nodrella logs --since "1 hour ago"
 ```
 
-### `fleetwatch logs --errors`
+### `nodrella logs --errors`
 
 Only warnings and errors. Combines with N and --since.
 
@@ -315,10 +315,10 @@ Only warnings and errors. Combines with N and --since.
 - **Options:** none
 
 ```bash
-fleetwatch logs --errors --since today
+nodrella logs --errors --since today
 ```
 
-### `fleetwatch logs --export FILE`
+### `nodrella logs --export FILE`
 
 Save the whole log to FILE, secrets masked. Combines with --since. The file is created with mode 600.
 
@@ -326,12 +326,12 @@ Save the whole log to FILE, secrets masked. Combines with --since. The file is c
 - **Options:** none
 
 ```bash
-sudo fleetwatch logs --export /root/fleetwatch.log --since "2 days ago"
+sudo nodrella logs --export /root/nodrella.log --since "2 days ago"
 ```
 
 ## Config
 
-### `fleetwatch config`
+### `nodrella config`
 
 Open the settings file in $EDITOR, check it, then offer to restart. Edits a copy; a copy with mistakes is not saved.
 
@@ -339,10 +339,10 @@ Open the settings file in $EDITOR, check it, then offer to restart. Edits a copy
 - **Options:** none
 
 ```bash
-sudo EDITOR=nano fleetwatch config
+sudo EDITOR=nano nodrella config
 ```
 
-### `fleetwatch config show`
+### `nodrella config show`
 
 Every setting, secrets masked (****).
 
@@ -350,10 +350,10 @@ Every setting, secrets masked (****).
 - **Options:** none
 
 ```bash
-sudo fleetwatch config show
+sudo nodrella config show
 ```
 
-### `fleetwatch config get KEY`
+### `nodrella config get KEY`
 
 One setting's value (secrets too: it prints exactly what is stored).
 
@@ -361,22 +361,22 @@ One setting's value (secrets too: it prints exactly what is stored).
 - **Options:** none
 
 ```bash
-sudo fleetwatch config get OPS_PUBLIC_URL
+sudo nodrella config get OPS_PUBLIC_URL
 ```
 
-### `fleetwatch config set KEY VALUE`
+### `nodrella config set KEY VALUE`
 
 Check and save a setting, then restart the server. OPS_LISTEN goes through `port set` and OPS_PUBLIC_URL through `domain set`, so Caddy follows. Unknown keys need confirming.
 
 - **sudo:** yes
 - **Options:**
-  - `KEY VALUE`: e.g. OPS_UPDATE_SOURCE off, FLEETWATCH_BACKUP_KEEP 30
+  - `KEY VALUE`: e.g. OPS_UPDATE_SOURCE off, NODRELLA_BACKUP_KEEP 30
 
 ```bash
-sudo fleetwatch config set FLEETWATCH_BACKUP_KEEP 30
+sudo nodrella config set NODRELLA_BACKUP_KEEP 30
 ```
 
-### `fleetwatch config unset KEY`
+### `nodrella config unset KEY`
 
 Remove a setting (required settings cannot be removed), then restart.
 
@@ -384,10 +384,10 @@ Remove a setting (required settings cannot be removed), then restart.
 - **Options:** none
 
 ```bash
-sudo fleetwatch config unset OPS_UPDATE_SOURCE
+sudo nodrella config unset OPS_UPDATE_SOURCE
 ```
 
-### `fleetwatch config check`
+### `nodrella config check`
 
 Missing, unknown and invalid settings, compared with the known settings. The known settings are listed in .env.example in the repository. Exits 1 when something is wrong.
 
@@ -395,12 +395,12 @@ Missing, unknown and invalid settings, compared with the known settings. The kno
 - **Options:** none
 
 ```bash
-sudo fleetwatch config check
+sudo nodrella config check
 ```
 
 ## Domain and network
 
-### `fleetwatch domain`
+### `nodrella domain`
 
 The dashboard's domain.
 
@@ -408,10 +408,10 @@ The dashboard's domain.
 - **Options:** none
 
 ```bash
-fleetwatch domain
+nodrella domain
 ```
 
-### `fleetwatch domain set NEW`
+### `nodrella domain set NEW`
 
 Move the dashboard to a new domain: OPS_PUBLIC_URL, the Caddy site and a safe Caddy reload. The old domain keeps working as an alias, because agents connect to the address they were installed with. Re-run the agent install command on each VPS, then drop the old domain with --only.
 
@@ -420,10 +420,10 @@ Move the dashboard to a new domain: OPS_PUBLIC_URL, the Caddy site and a safe Ca
   - `--only`: serve only NEW, without the old domain
 
 ```bash
-sudo fleetwatch domain set ops.example.org
+sudo nodrella domain set ops.example.org
 ```
 
-### `fleetwatch port`
+### `nodrella port`
 
 The local port the server listens on.
 
@@ -431,10 +431,10 @@ The local port the server listens on.
 - **Options:** none
 
 ```bash
-fleetwatch port
+nodrella port
 ```
 
-### `fleetwatch port set N`
+### `nodrella port set N`
 
 Move the server to port N (checked free), update Caddy and restart. If the server or Caddy does not come up on the new port, the old port is put back.
 
@@ -442,10 +442,10 @@ Move the server to port N (checked free), update Caddy and restart. If the serve
 - **Options:** none
 
 ```bash
-sudo fleetwatch port set 24816
+sudo nodrella port set 24816
 ```
 
-### `fleetwatch port random`
+### `nodrella port random`
 
 Move the server to a random free port between 20000 and 39999.
 
@@ -453,10 +453,10 @@ Move the server to a random free port between 20000 and 39999.
 - **Options:** none
 
 ```bash
-sudo fleetwatch port random
+sudo nodrella port random
 ```
 
-### `fleetwatch https`
+### `nodrella https`
 
 The HTTPS certificate Caddy serves: issuer, expiry, days left.
 
@@ -464,10 +464,10 @@ The HTTPS certificate Caddy serves: issuer, expiry, days left.
 - **Options:** none
 
 ```bash
-fleetwatch https
+nodrella https
 ```
 
-### `fleetwatch firewall`
+### `nodrella firewall`
 
 Open ports 80 and 443 in ufw, firewalld or iptables. The server's own port stays on loopback and is never opened.
 
@@ -475,12 +475,12 @@ Open ports 80 and 443 in ufw, firewalld or iptables. The server's own port stays
 - **Options:** none
 
 ```bash
-sudo fleetwatch firewall
+sudo nodrella firewall
 ```
 
 ## Updates
 
-### `fleetwatch update [vX.Y.Z]`
+### `nodrella update [vX.Y.Z]`
 
 Install the newest release, or the one given (also to downgrade). Downloads the release, checks its SHA-256 and that it reports the right version, backs up, keeps the current binary as ops-server.prev, swaps it in atomically and restarts. If the new version does not answer its health check within 30 s, the previous one is put back by itself. Also updates this helper.
 
@@ -490,14 +490,14 @@ Install the newest release, or the one given (also to downgrade). Downloads the 
   - `--force`: reinstall the same version
 
 ```bash
-sudo fleetwatch update
+sudo nodrella update
 ```
 
 ```bash
-sudo fleetwatch update v0.9.160
+sudo nodrella update v0.9.160
 ```
 
-### `fleetwatch update --check`
+### `nodrella update --check`
 
 Is there a newer release? Changes nothing.
 
@@ -505,10 +505,10 @@ Is there a newer release? Changes nothing.
 - **Options:** none
 
 ```bash
-fleetwatch update --check
+nodrella update --check
 ```
 
-### `fleetwatch releases [N]`
+### `nodrella releases [N]`
 
 The newest N releases (default 10), the installed one marked.
 
@@ -516,10 +516,10 @@ The newest N releases (default 10), the installed one marked.
 - **Options:** none
 
 ```bash
-fleetwatch releases
+nodrella releases
 ```
 
-### `fleetwatch changelog [vX.Y.Z]`
+### `nodrella changelog [vX.Y.Z]`
 
 Release notes of the newest release, or of the one given.
 
@@ -527,10 +527,10 @@ Release notes of the newest release, or of the one given.
 - **Options:** none
 
 ```bash
-fleetwatch changelog v0.9.161
+nodrella changelog v0.9.161
 ```
 
-### `fleetwatch rollback`
+### `nodrella rollback`
 
 Go back to the version that ran before the last update. Swaps ops-server and ops-server.prev, so a second rollback undoes the first.
 
@@ -538,10 +538,10 @@ Go back to the version that ran before the last update. Swaps ops-server and ops
 - **Options:** none
 
 ```bash
-sudo fleetwatch rollback
+sudo nodrella rollback
 ```
 
-### `fleetwatch autoupdate on|off`
+### `nodrella autoupdate on|off`
 
 Turn scheduled updates on or off (a systemd timer, daily around 04:30). A release that failed and was rolled back is not tried again by the timer.
 
@@ -550,10 +550,10 @@ Turn scheduled updates on or off (a systemd timer, daily around 04:30). A releas
   - `TIME`: with on: when to run, e.g. `autoupdate on 05:00`
 
 ```bash
-sudo fleetwatch autoupdate on
+sudo nodrella autoupdate on
 ```
 
-### `fleetwatch autoupdate status`
+### `nodrella autoupdate status`
 
 Whether scheduled updates are on, and the next run.
 
@@ -561,23 +561,23 @@ Whether scheduled updates are on, and the next run.
 - **Options:** none
 
 ```bash
-fleetwatch autoupdate status
+nodrella autoupdate status
 ```
 
 ## Data
 
-### `fleetwatch backup`
+### `nodrella backup`
 
-Back up the data now, consistently while the server runs. Writes /var/lib/ops-server/backups/fleetwatch-backup-DATE.tar.gz (mode 600): the databases (copied with SQLite's VACUUM INTO), the secret key and the rest of the data directory. Settings are not in it; use export for that.
+Back up the data now, consistently while the server runs. Writes /var/lib/ops-server/backups/nodrella-backup-DATE.tar.gz (mode 600): the databases (copied with SQLite's VACUUM INTO), the secret key and the rest of the data directory. Settings are not in it; use export for that.
 
 - **sudo:** yes
 - **Options:** none
 
 ```bash
-sudo fleetwatch backup
+sudo nodrella backup
 ```
 
-### `fleetwatch backups`
+### `nodrella backups`
 
 List the backups with their size and date.
 
@@ -585,45 +585,45 @@ List the backups with their size and date.
 - **Options:** none
 
 ```bash
-sudo fleetwatch backups
+sudo nodrella backups
 ```
 
-### `fleetwatch restore FILE`
+### `nodrella restore FILE`
 
 Restore a backup: asks first, backs up the current data, restores, restarts.
 
 - **sudo:** yes
 - **Options:**
-  - `FILE`: a path, or a name from `fleetwatch backups`
+  - `FILE`: a path, or a name from `nodrella backups`
 
 ```bash
-sudo fleetwatch restore fleetwatch-backup-20261208-031500.tar.gz
+sudo nodrella restore nodrella-backup-20261208-031500.tar.gz
 ```
 
-### `fleetwatch backup prune [KEEP]`
+### `nodrella backup prune [KEEP]`
 
-Delete all but the newest KEEP backups (default FLEETWATCH_BACKUP_KEEP, else 14).
+Delete all but the newest KEEP backups (default NODRELLA_BACKUP_KEEP, else 14).
 
 - **sudo:** yes
 - **Options:** none
 
 ```bash
-sudo fleetwatch backup prune 7
+sudo nodrella backup prune 7
 ```
 
-### `fleetwatch backup schedule [TIME|off]`
+### `nodrella backup schedule [TIME|off]`
 
-Show or change the daily automatic backup (default 03:15), or turn it off. Each automatic backup also prunes old ones down to FLEETWATCH_BACKUP_KEEP.
+Show or change the daily automatic backup (default 03:15), or turn it off. Each automatic backup also prunes old ones down to NODRELLA_BACKUP_KEEP.
 
 - **sudo:** yes
 - **Options:**
   - `TIME`: HH:MM, or any systemd calendar expression, e.g. "Sun 02:00"
 
 ```bash
-sudo fleetwatch backup schedule 02:30
+sudo nodrella backup schedule 02:30
 ```
 
-### `fleetwatch export FILE`
+### `nodrella export FILE`
 
 A full, portable export: data and settings. The export holds secrets (the secret key, password hashes, notification credentials): keep it safe. Bring it to a new server with import.
 
@@ -631,21 +631,21 @@ A full, portable export: data and settings. The export holds secrets (the secret
 - **Options:** none
 
 ```bash
-sudo fleetwatch export /root/fleetwatch-export.tar.gz
+sudo nodrella export /root/nodrella-export.tar.gz
 ```
 
-### `fleetwatch import FILE`
+### `nodrella import FILE`
 
-Import an export (or a backup), also on a new server. Install Fleetwatch on the new server first. The local port and data directory are kept; the domain comes from the export, and Caddy follows.
+Import an export (or a backup), also on a new server. Install Nodrella on the new server first. The local port and data directory are kept; the domain comes from the export, and Caddy follows.
 
 - **sudo:** yes
 - **Options:** none
 
 ```bash
-sudo fleetwatch import /root/fleetwatch-export.tar.gz
+sudo nodrella import /root/nodrella-export.tar.gz
 ```
 
-### `fleetwatch db`
+### `nodrella db`
 
 Open an SQLite shell on the database, as the service user. Needs the sqlite3 package. Changes are live: take a backup first.
 
@@ -653,10 +653,10 @@ Open an SQLite shell on the database, as the service user. Needs the sqlite3 pac
 - **Options:** none
 
 ```bash
-sudo fleetwatch db
+sudo nodrella db
 ```
 
-### `fleetwatch db check`
+### `nodrella db check`
 
 Integrity check of every database.
 
@@ -664,10 +664,10 @@ Integrity check of every database.
 - **Options:** none
 
 ```bash
-sudo fleetwatch db check
+sudo nodrella db check
 ```
 
-### `fleetwatch db vacuum`
+### `nodrella db vacuum`
 
 Compact every database (safe while the server runs).
 
@@ -675,10 +675,10 @@ Compact every database (safe while the server runs).
 - **Options:** none
 
 ```bash
-sudo fleetwatch db vacuum
+sudo nodrella db vacuum
 ```
 
-### `fleetwatch reset`
+### `nodrella reset`
 
 Wipe all data and start over with the setup wizard (type the name to confirm; backs up first).
 
@@ -686,12 +686,12 @@ Wipe all data and start over with the setup wizard (type the name to confirm; ba
 - **Options:** none
 
 ```bash
-sudo fleetwatch reset
+sudo nodrella reset
 ```
 
 ## Users and admin
 
-### `fleetwatch setup-code`
+### `nodrella setup-code`
 
 Show the one-time setup code of a fresh install.
 
@@ -699,10 +699,10 @@ Show the one-time setup code of a fresh install.
 - **Options:** none
 
 ```bash
-sudo fleetwatch setup-code
+sudo nodrella setup-code
 ```
 
-### `fleetwatch create-admin USERNAME`
+### `nodrella create-admin USERNAME`
 
 Create the owner account from the console instead of the setup wizard.
 
@@ -710,10 +710,10 @@ Create the owner account from the console instead of the setup wizard.
 - **Options:** none
 
 ```bash
-sudo fleetwatch create-admin alice
+sudo nodrella create-admin alice
 ```
 
-### `fleetwatch reset-password [USERNAME]`
+### `nodrella reset-password [USERNAME]`
 
 Set a new password for the owner (default) or a team member; signs them out.
 
@@ -721,10 +721,10 @@ Set a new password for the owner (default) or a team member; signs them out.
 - **Options:** none
 
 ```bash
-sudo fleetwatch reset-password
+sudo nodrella reset-password
 ```
 
-### `fleetwatch reset-2fa [USERNAME]`
+### `nodrella reset-2fa [USERNAME]`
 
 Turn off 2FA for the owner (default) or a team member; signs them out.
 
@@ -732,10 +732,10 @@ Turn off 2FA for the owner (default) or a team member; signs them out.
 - **Options:** none
 
 ```bash
-sudo fleetwatch reset-2fa bob
+sudo nodrella reset-2fa bob
 ```
 
-### `fleetwatch unlock [USERNAME]`
+### `nodrella unlock [USERNAME]`
 
 Re-enable a disabled team member, or without a name clear sign-in lockouts (restarts the server).
 
@@ -743,10 +743,10 @@ Re-enable a disabled team member, or without a name clear sign-in lockouts (rest
 - **Options:** none
 
 ```bash
-sudo fleetwatch unlock bob
+sudo nodrella unlock bob
 ```
 
-### `fleetwatch users`
+### `nodrella users`
 
 The owner and team members: role, 2FA, state, last sign-in.
 
@@ -754,10 +754,10 @@ The owner and team members: role, 2FA, state, last sign-in.
 - **Options:** none
 
 ```bash
-sudo fleetwatch users
+sudo nodrella users
 ```
 
-### `fleetwatch sessions`
+### `nodrella sessions`
 
 Who is signed in, from where.
 
@@ -765,10 +765,10 @@ Who is signed in, from where.
 - **Options:** none
 
 ```bash
-sudo fleetwatch sessions
+sudo nodrella sessions
 ```
 
-### `fleetwatch logout-all`
+### `nodrella logout-all`
 
 Sign out every session.
 
@@ -776,10 +776,10 @@ Sign out every session.
 - **Options:** none
 
 ```bash
-sudo fleetwatch logout-all
+sudo nodrella logout-all
 ```
 
-### `fleetwatch audit [N]`
+### `nodrella audit [N]`
 
 The N most recent security events (default 30).
 
@@ -787,12 +787,12 @@ The N most recent security events (default 30).
 - **Options:** none
 
 ```bash
-sudo fleetwatch audit 100
+sudo nodrella audit 100
 ```
 
 ## Maintenance
 
-### `fleetwatch cleanup`
+### `nodrella cleanup`
 
 Remove backups beyond the ones kept, the rollback binary and leftover temp files.
 
@@ -800,10 +800,10 @@ Remove backups beyond the ones kept, the rollback binary and leftover temp files
 - **Options:** none
 
 ```bash
-sudo fleetwatch cleanup
+sudo nodrella cleanup
 ```
 
-### `fleetwatch fix-permissions`
+### `nodrella fix-permissions`
 
 Reset owners and modes of the binary, data, backups, settings and Caddy site.
 
@@ -811,10 +811,10 @@ Reset owners and modes of the binary, data, backups, settings and Caddy site.
 - **Options:** none
 
 ```bash
-sudo fleetwatch fix-permissions
+sudo nodrella fix-permissions
 ```
 
-### `fleetwatch repair`
+### `nodrella repair`
 
 Re-run the safe parts of the installer: service, update helper, timers, Caddy site, completion.
 
@@ -822,10 +822,10 @@ Re-run the safe parts of the installer: service, update helper, timers, Caddy si
 - **Options:** none
 
 ```bash
-sudo fleetwatch repair
+sudo nodrella repair
 ```
 
-### `fleetwatch self-update`
+### `nodrella self-update`
 
 Update only this helper command, from the newest release.
 
@@ -833,21 +833,21 @@ Update only this helper command, from the newest release.
 - **Options:** none
 
 ```bash
-sudo fleetwatch self-update
+sudo nodrella self-update
 ```
 
-### `fleetwatch support-bundle [FILE]`
+### `nodrella support-bundle [FILE]`
 
-An archive with status, doctor, recent logs and settings, secrets masked. Look through it before sharing it. Default: /root/fleetwatch-support-DATE.
+An archive with status, doctor, recent logs and settings, secrets masked. Look through it before sharing it. Default: /root/nodrella-support-DATE.
 
 - **sudo:** yes
 - **Options:** none
 
 ```bash
-sudo fleetwatch support-bundle
+sudo nodrella support-bundle
 ```
 
-### `fleetwatch exec -- ARGS`
+### `nodrella exec -- ARGS`
 
 Run ops-server's own CLI as the service user, with the settings loaded.
 
@@ -855,10 +855,10 @@ Run ops-server's own CLI as the service user, with the settings loaded.
 - **Options:** none
 
 ```bash
-sudo fleetwatch exec -- version
+sudo nodrella exec -- version
 ```
 
-### `fleetwatch uninstall`
+### `nodrella uninstall`
 
 Remove the server, its service, Caddy site and this helper; keep the data and settings.
 
@@ -866,10 +866,10 @@ Remove the server, its service, Caddy site and this helper; keep the data and se
 - **Options:** none
 
 ```bash
-sudo fleetwatch uninstall
+sudo nodrella uninstall
 ```
 
-### `fleetwatch uninstall --purge`
+### `nodrella uninstall --purge`
 
 Remove everything, data and settings too (type the name to confirm). A last export is written to /root first, unless --no-backup is given.
 
@@ -878,5 +878,5 @@ Remove everything, data and settings too (type the name to confirm). A last expo
   - `--no-backup`: do not write the last export
 
 ```bash
-sudo fleetwatch uninstall --purge
+sudo nodrella uninstall --purge
 ```

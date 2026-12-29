@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/agent/sysexec"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/sysexec"
+	"nodrella/internal/proto"
 )
 
 // Changing cron jobs from the dashboard. Pausing comments a line out (with a mark, so
@@ -163,7 +163,7 @@ func (l cronLoc) write(ctx context.Context, content string) error {
 	if err != nil {
 		return err
 	}
-	tmp := filepath.Join(filepath.Dir(l.path), "."+filepath.Base(l.path)+".fleetwatch") // cron skips names with dots
+	tmp := filepath.Join(filepath.Dir(l.path), "."+filepath.Base(l.path)+".nodrella") // cron skips names with dots
 	if err := os.WriteFile(tmp, []byte(content), st.Mode().Perm()); err != nil {
 		return err
 	}

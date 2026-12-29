@@ -17,8 +17,8 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/agent/sysexec"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/sysexec"
+	"nodrella/internal/proto"
 )
 
 // Root is the filesystem root; tests point it at a temporary folder.
@@ -166,7 +166,7 @@ func cleanups() []cleanup {
 				}
 				return firstErr
 			}},
-		{id: "pm2logs", label: "PM2 log files", note: "Emptied, not deleted, so running apps keep logging. Fleetwatch keeps its own copy of recent lines.",
+		{id: "pm2logs", label: "PM2 log files", note: "Emptied, not deleted, so running apps keep logging. Nodrella keeps its own copy of recent lines.",
 			measure: func(ctx context.Context) (int64, int) { return sizeAll(ctx, pm2Logs(), isLog) },
 			clean: func(ctx context.Context) error {
 				var firstErr error

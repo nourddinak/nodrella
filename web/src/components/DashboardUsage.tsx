@@ -20,7 +20,7 @@ interface Usage {
   go: string;
 }
 
-/** What Fleetwatch itself takes on its server: disk, memory, CPU. */
+/** What Nodrella itself takes on its server: disk, memory, CPU. */
 export function DashboardUsage() {
   const u = useApi<Usage>("/api/system/usage");
   if (u.error) return <ErrorState message={u.error} onRetry={u.reload} />;
@@ -28,7 +28,7 @@ export function DashboardUsage() {
   const d = u.data;
   return (
     <Card>
-      <SectionTitle icon={<Gauge size={15} />} title="This dashboard's usage" sub="What Fleetwatch itself takes on the server it runs on."
+      <SectionTitle icon={<Gauge size={15} />} title="This dashboard's usage" sub="What Nodrella itself takes on the server it runs on."
         action={<IconButton aria-label="Refresh" title="Refresh" onClick={u.reload}><RefreshCw size={14} /></IconButton>} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Tile icon={<HardDrive size={14} />} label="Storage" value={fmtBytes(d.storage.total)} sub="data folder" />

@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/logs"
-	"fleetwatch/internal/server/metrics"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/logs"
+	"nodrella/internal/server/metrics"
 )
 
 type env struct {

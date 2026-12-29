@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 func TestCrontab(t *testing.T) {

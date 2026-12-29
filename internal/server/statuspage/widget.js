@@ -1,4 +1,4 @@
-/* Fleetwatch status widget: a status pill (and a banner while a notice is open) for your
+/* Nodrella status widget: a status pill (and a banner while a notice is open) for your
  * own website, and the same news in your Crisp or Intercom chat.
  *   <script src="https://<dashboard>/api/public/widget.js" data-page="slug" async></script>
  * Options (data-*): page, position (bottom-right | bottom-left), theme (auto | light | dark),
@@ -23,7 +23,7 @@
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k) { try { localStorage.setItem(k, "1"); } catch (e) {} } };
 
   var root = document.createElement("div");
-  root.setAttribute("data-fleetwatch-status", "");
+  root.setAttribute("data-nodrella-status", "");
   root.style.cssText = "position:fixed;z-index:2147483000;bottom:16px;" + (pos === "bottom-left" ? "left:16px;" : "right:16px;") +
     "display:flex;flex-direction:column;gap:8px;align-items:" + (pos === "bottom-left" ? "flex-start" : "flex-end") + ";font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:340px";
   var ready = function (f) { document.body ? f() : document.addEventListener("DOMContentLoaded", f); };

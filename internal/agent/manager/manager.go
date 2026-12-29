@@ -10,9 +10,9 @@ import (
 	"slices"
 	"time"
 
-	"fleetwatch/internal/agent/procs"
-	"fleetwatch/internal/agent/sysexec"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/procs"
+	"nodrella/internal/agent/sysexec"
+	"nodrella/internal/proto"
 )
 
 // ProcessManager lists what a manager runs. Control actions (start/stop/restart) are

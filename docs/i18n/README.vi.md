@@ -2,22 +2,22 @@
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <b>Tiếng Việt</b> · <a href="README.zh-CN.md">简体中文</a></p>
 
-# Fleetwatch
+# Nodrella
 
 **Biết sự cố trước khách hàng của bạn**
 
-Fleetwatch theo dõi ứng dụng trên tất cả máy chủ từ một bảng điều khiển do bạn tự vận hành. Nó tự tìm ứng dụng, báo cho bạn khi có lỗi và cho phép khởi động lại ngay từ điện thoại.
+Nodrella theo dõi ứng dụng trên tất cả máy chủ từ một bảng điều khiển do bạn tự vận hành. Nó tự tìm ứng dụng, báo cho bạn khi có lỗi và cho phép khởi động lại ngay từ điện thoại.
 
-[Trang web](https://nourddinak.github.io/fleetwatch/vi/) · [Bản phát hành](https://github.com/nourddinak/fleetwatch/releases) · [Tài liệu](../install.md)
+[Trang web](https://nourddinak.github.io/nodrella/vi/) · [Bản phát hành](https://github.com/nourddinak/nodrella/releases) · [Tài liệu](../install.md)
 
-![Tổng quan Fleetwatch: năm máy chủ, các ứng dụng, sự cố đang mở và mức dùng tài nguyên](../../site/img/overview.webp)
+![Tổng quan Nodrella: năm máy chủ, các ứng dụng, sự cố đang mở và mức dùng tài nguyên](../../site/img/overview.webp)
 
 ## Cài một máy chủ, mỗi VPS một lệnh
 
 **1. Cài máy chủ trung tâm.** Trỏ tên miền đến một VPS nhỏ rồi chạy lệnh này. Nó thiết lập bảng điều khiển, HTTPS và sao lưu hằng ngày.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
+curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
 > **Hãy đổi ops.example.com thành tên miền của bạn trước khi chạy.**
@@ -79,7 +79,7 @@ Miễn phí ở nhà và ở nơi làm việc. Chạy trên Ubuntu và Debian.
 
 ## Câu hỏi
 
-**Fleetwatch có miễn phí không?**
+**Nodrella có miễn phí không?**
 
 Có. Bạn có thể dùng miễn phí ở nhà và ở nơi làm việc, trên bao nhiêu máy chủ tùy thích. Bạn không được bán hoặc chia sẻ bản sao.
 
@@ -95,7 +95,7 @@ Một VPS nhỏ chạy Ubuntu 22.04 hoặc Debian 12 trở lên và một tên m
 
 Mọi thứ chạy bằng PM2, systemd hoặc Docker, trang tĩnh do Caddy phục vụ và bất kỳ địa chỉ web nào. Ngôn ngữ lập trình không quan trọng.
 
-**Nếu máy chủ Fleetwatch bị sập thì sao?**
+**Nếu máy chủ Nodrella bị sập thì sao?**
 
 Ứng dụng của bạn vẫn chạy, và tác nhân giữ các log gần đây cho đến khi máy chủ trở lại. Trong lúc đó bạn không nhận được cảnh báo, vì vậy hãy đặt nó trên VPS khác với ứng dụng.
 
@@ -103,13 +103,13 @@ Mọi thứ chạy bằng PM2, systemd hoặc Docker, trang tĩnh do Caddy phụ
 
 Cập nhật bằng một cú nhấp trong bảng điều khiển. Gỡ bỏ bằng một lệnh, ứng dụng của bạn không bị ảnh hưởng.
 
-## Cùng cải thiện Fleetwatch
+## Cùng cải thiện Nodrella
 
-Fleetwatch phát triển nhờ những người sử dụng nó. Bạn không cần viết mã để giúp đỡ.
+Nodrella phát triển nhờ những người sử dụng nó. Bạn không cần viết mã để giúp đỡ.
 
-- [Báo lỗi hoặc đề xuất ý tưởng](https://github.com/nourddinak/fleetwatch/issues/new)
-- [Sửa hoặc thêm bản dịch](https://github.com/nourddinak/fleetwatch/tree/main/site/i18n)
-- [Gửi thay đổi mã nguồn](https://github.com/nourddinak/fleetwatch/blob/main/CONTRIBUTING.md)
+- [Báo lỗi hoặc đề xuất ý tưởng](https://github.com/nourddinak/nodrella/issues/new)
+- [Sửa hoặc thêm bản dịch](https://github.com/nourddinak/nodrella/tree/main/site/i18n)
+- [Gửi thay đổi mã nguồn](https://github.com/nourddinak/nodrella/blob/main/CONTRIBUTING.md)
 
 ## Tài liệu
 

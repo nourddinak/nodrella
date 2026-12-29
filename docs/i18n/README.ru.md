@@ -2,22 +2,22 @@
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português</a> · <b>Русский</b> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-# Fleetwatch
+# Nodrella
 
 **Узнавайте о сбое раньше клиентов**
 
-Fleetwatch следит за приложениями на всех ваших серверах из одной панели, которую вы размещаете у себя. Он сам их находит, сообщает о сбое и позволяет перезапустить приложение с телефона.
+Nodrella следит за приложениями на всех ваших серверах из одной панели, которую вы размещаете у себя. Она сама их находит, сообщает о сбое и позволяет перезапустить приложение с телефона.
 
-[Сайт](https://nourddinak.github.io/fleetwatch/ru/) · [Релизы](https://github.com/nourddinak/fleetwatch/releases) · [Документация](../install.md)
+[Сайт](https://nourddinak.github.io/nodrella/ru/) · [Релизы](https://github.com/nourddinak/nodrella/releases) · [Документация](../install.md)
 
-![Обзор Fleetwatch: пять серверов, их приложения, открытые инциденты и нагрузка](../../site/img/overview.webp)
+![Обзор Nodrella: пять серверов, их приложения, открытые инциденты и нагрузка](../../site/img/overview.webp)
 
 ## Один сервер для установки, одна команда на каждый VPS
 
 **1. Установите центральный сервер.** Направьте домен на небольшой VPS и выполните эту команду. Она настроит панель, HTTPS и ежедневные резервные копии.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
+curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
 > **Перед запуском замените ops.example.com на свой домен.**
@@ -79,9 +79,9 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 ## Вопросы
 
-**Fleetwatch бесплатный?**
+**Nodrella бесплатная?**
 
-Да. Им можно бесплатно пользоваться дома и на работе на любом числе серверов. Продавать или распространять копии нельзя.
+Да. Ей можно бесплатно пользоваться дома и на работе на любом числе серверов. Продавать или распространять копии нельзя.
 
 **Это открытое ПО?**
 
@@ -95,21 +95,21 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 Всё, что работает под PM2, systemd или Docker, статические сайты на Caddy и любой веб-адрес. Язык программирования не важен.
 
-**Что, если упадёт сам сервер Fleetwatch?**
+**Что, если упадёт сам сервер Nodrella?**
 
 Приложения продолжат работать, а агенты сохранят последние логи до его возвращения. Оповещений в это время не будет, поэтому разместите его на отдельном от приложений VPS.
 
-**Как его обновить или удалить?**
+**Как её обновить или удалить?**
 
 Обновление выполняется одним кликом в панели. Удаление — одной командой, приложения при этом не затрагиваются.
 
-## Помогите сделать его лучше
+## Помогите сделать её лучше
 
-Fleetwatch развивается вместе с теми, кто им пользуется. Чтобы помочь, не нужно уметь программировать.
+Nodrella развивается вместе с теми, кто ей пользуется. Чтобы помочь, не нужно уметь программировать.
 
-- [Сообщить о проблеме или предложить идею](https://github.com/nourddinak/fleetwatch/issues/new)
-- [Исправить или добавить перевод](https://github.com/nourddinak/fleetwatch/tree/main/site/i18n)
-- [Предложить изменение кода](https://github.com/nourddinak/fleetwatch/blob/main/CONTRIBUTING.md)
+- [Сообщить о проблеме или предложить идею](https://github.com/nourddinak/nodrella/issues/new)
+- [Исправить или добавить перевод](https://github.com/nourddinak/nodrella/tree/main/site/i18n)
+- [Предложить изменение кода](https://github.com/nourddinak/nodrella/blob/main/CONTRIBUTING.md)
 
 ## Документация
 

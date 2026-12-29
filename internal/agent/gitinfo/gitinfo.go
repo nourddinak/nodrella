@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/agent/sysexec"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/sysexec"
+	"nodrella/internal/proto"
 )
 
 const ttl = 2 * time.Minute

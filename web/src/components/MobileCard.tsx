@@ -82,7 +82,7 @@ export function MobileCard() {
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-3">
           <div className="text-sm font-medium">1. Get the app</div>
-          <p className="text-sm text-muted">Install <b className="text-fg">Fleetwatch Notifications</b> on your Android phone (Google Play: coming soon). iPhone: later.</p>
+          <p className="text-sm text-muted">The Android app, <b className="text-fg">Fleetwatch Notifications</b>, is coming soon. iPhone: later.</p>
           <div className="pt-2 text-sm font-medium">2. Connect your phone</div>
           {!pair ? (
             <Button size="sm" disabled={busy === "pair"} onClick={newCode}>{busy === "pair" ? <Spinner size={14} /> : <Smartphone size={14} />} Connect a phone</Button>

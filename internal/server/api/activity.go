@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"strings"
 
-	"fleetwatch/internal/server/audit"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/incidents"
+	"nodrella/internal/server/audit"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/incidents"
 )
 
 // Activity is one thing someone did, as the team feed shows it.

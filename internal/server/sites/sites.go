@@ -19,20 +19,20 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/dns"
-	"fleetwatch/internal/server/github"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/release"
-	"fleetwatch/internal/server/secret"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/dns"
+	"nodrella/internal/server/github"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/release"
+	"nodrella/internal/server/secret"
+	"nodrella/internal/server/valid"
 )
 
 const (
 	MinAgent  = "v0.9.43"
 	envAD     = "site.env"
-	envSecret = "FLEETWATCH_ENV"
-	keepLog   = 20 // deploys remembered per site
+	envSecret = "FLEETWATCH_ENV" // the old name, kept: it is how existing ones are found again
+	keepLog   = 20               // deploys remembered per site
 )
 
 var (
@@ -66,7 +66,7 @@ type Site struct {
 	CaddySource string `json:"caddySource,omitempty"`
 	// DNS is how each of the site's own domains stands with its owner's DNS accounts.
 	DNS map[string]dns.State `json:"dns,omitempty"`
-	// DNSManual: the person adds the domains' records themselves; Fleetwatch only shows them.
+	// DNSManual: the person adds the domains' records themselves; Nodrella only shows them.
 	DNSManual bool `json:"dnsManual,omitempty"`
 	// OwnerKey is who manages the site: "" (the dashboard owner) or a member ID.
 	OwnerKey   string `json:"ownerKey,omitempty"`
@@ -524,7 +524,7 @@ func (s *Service) setupBuildOnce(ctx context.Context, st Site, env string) error
 			return fmt.Errorf("could not store the .env on GitHub: %w", err)
 		}
 	}
-	changed, err := s.GitHub.PutFile(ctx, st.Repo, ".github/workflows/"+workflowFile, st.Branch, []byte(workflow(st.Plan, st.Branch)), "Build the site with Fleetwatch")
+	changed, err := s.GitHub.PutFile(ctx, st.Repo, ".github/workflows/"+workflowFile, st.Branch, []byte(workflow(st.Plan, st.Branch)), "Build the site with Nodrella")
 	if err != nil {
 		return fmt.Errorf("could not add the build workflow to the repository: %w", err)
 	}
@@ -548,7 +548,7 @@ func (s *Service) setupDocker(ctx context.Context, st *Site) error {
 		return permissionError(fmt.Errorf("could not check the Docker image workflow: %w", err))
 	}
 	changed, err := s.GitHub.PutFile(ctx, st.Repo, ".github/workflows/"+file, st.Branch,
-		[]byte(dockerWorkflow(st.Plan, st.Branch, key)), "Build Docker images with Fleetwatch")
+		[]byte(dockerWorkflow(st.Plan, st.Branch, key)), "Build Docker images with Nodrella")
 	if err != nil {
 		return permissionError(fmt.Errorf("could not add the Docker image workflow to the repository: %w", err))
 	}
@@ -595,7 +595,7 @@ func (s *Service) Update(ctx context.Context, id string, c Change, by string) (S
 		return st, err
 	}
 	rebuild := false
-	if c.Plan != nil && c.Plan.Kind == "docker" { // Fleetwatch picks the host port, not the request
+	if c.Plan != nil && c.Plan.Kind == "docker" { // Nodrella picks the host port, not the request
 		next := st
 		next.Plan = *c.Plan
 		next.Plan.HostPort = st.Plan.HostPort
@@ -728,20 +728,20 @@ func (s *Service) Delete(id string) (Site, error) {
 		return st, err
 	}
 	s.Bus.Publish("site.removed", map[string]string{"id": id, "serverId": st.ServerID})
-	if s.DNS != nil && len(st.DNS) > 0 { // the records Fleetwatch made for it go too
+	if s.DNS != nil && len(st.DNS) > 0 { // the records Nodrella made for it go too
 		go func() {
 			ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 			defer cancel()
 			s.DNS.Forget(ctx, DNSOwner(st), st.DNS)
 		}()
 	}
-	// What Fleetwatch added to the repository for building goes too, unless another
+	// What Nodrella added to the repository for building goes too, unless another
 	// site still builds from it.
 	if st.Plan.Kind == "build" && !slices.ContainsFunc(s.List(), func(o Site) bool { return o.Repo == st.Repo && o.Plan.Kind == "build" }) {
 		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 		defer cancel()
 		if err := errors.Join(
-			s.GitHub.DeleteFile(ctx, st.Repo, ".github/workflows/"+workflowFile, st.Branch, "Remove the Fleetwatch build"),
+			s.GitHub.DeleteFile(ctx, st.Repo, ".github/workflows/"+workflowFile, st.Branch, "Remove the Nodrella build"),
 			s.GitHub.DeleteBranch(ctx, st.Repo, github.BuildBranchName),
 			s.GitHub.DeleteSecret(ctx, st.Repo, envSecret),
 		); err != nil {
@@ -751,7 +751,7 @@ func (s *Service) Delete(id string) (Site, error) {
 	if st.Plan.Kind == "docker" && !slices.ContainsFunc(s.List(), func(o Site) bool { return o.Repo == st.Repo && o.Plan.Kind == "docker" }) {
 		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 		defer cancel()
-		if err := s.GitHub.DeleteFile(ctx, st.Repo, ".github/workflows/"+dockerWorkflowFile(dockerKey(st)), st.Branch, "Remove the Fleetwatch Docker build"); err != nil {
+		if err := s.GitHub.DeleteFile(ctx, st.Repo, ".github/workflows/"+dockerWorkflowFile(dockerKey(st)), st.Branch, "Remove the Nodrella Docker build"); err != nil {
 			slog.Warn("Docker workflow removal", "site", st.Name, "err", err)
 		}
 	}

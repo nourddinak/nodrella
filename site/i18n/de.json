@@ -1,12 +1,12 @@
 {
   "name": "Deutsch",
-  "title": "Fleetwatch: selbst gehostetes Server-Monitoring für deine VPS",
+  "title": "Nodrella: selbst gehostetes Server-Monitoring für deine VPS",
   "desc": "Alle VPS, Apps, Logs und Websites in einem selbst gehosteten Dashboard. Alarme, Rufbereitschaft, Statusseiten und Neustart per Klick. Kostenlos.",
   "h1": "Wisse vor deinen Kunden, dass etwas ausfällt",
-  "sub": "Fleetwatch überwacht die Apps auf all deinen Servern in einem Dashboard, das du selbst hostest. Es findet sie, meldet sich, wenn eine ausfällt, und du startest sie vom Handy aus neu.",
+  "sub": "Nodrella überwacht die Apps auf all deinen Servern in einem Dashboard, das du selbst hostest. Es findet sie, meldet sich, wenn eine ausfällt, und du startest sie vom Handy aus neu.",
   "note": "Kostenlos, privat und im Beruf. Läuft auf Ubuntu und Debian.",
   "ui": { "copy": "Kopieren", "copied": "Kopiert", "github": "Auf GitHub ansehen", "install": "Installieren", "docs": "Dokumentation", "commands": "Befehle", "releases": "Versionen", "problem": "Problem melden", "license": "Lizenz", "language": "Sprache", "skip": "Zum Inhalt springen" },
-  "shots": { "overview": "Fleetwatch-Übersicht: fünf Server, ihre Apps, offene Vorfälle und Auslastung", "logs": "Logs von allen Servern, live und durchsuchbar", "status": "Eine Statusseite, auf der deine Kunden nachsehen können" },
+  "shots": { "overview": "Nodrella-Übersicht: fünf Server, ihre Apps, offene Vorfälle und Auslastung", "logs": "Logs von allen Servern, live und durchsuchbar", "status": "Eine Statusseite, auf der deine Kunden nachsehen können" },
   "night": {
     "h": "Absturz um 03:12, behoben um 03:16",
     "p": "Ein Beispiel dafür, was passiert, wenn nachts eine App ausfällt.",
@@ -43,16 +43,16 @@
   "faq": {
     "h": "Fragen",
     "items": [
-      ["Ist Fleetwatch kostenlos?", "Ja. Du kannst es privat und beruflich kostenlos nutzen, auf so vielen Servern, wie du willst. Kopien verkaufen oder weitergeben darfst du nicht."],
+      ["Ist Nodrella kostenlos?", "Ja. Du kannst es privat und beruflich kostenlos nutzen, auf so vielen Servern, wie du willst. Kopien verkaufen oder weitergeben darfst du nicht."],
       ["Ist es Open Source?", "Der Quellcode ist einsehbar. Du kannst ihn lesen, für dich anpassen und Verbesserungen auf GitHub einreichen. Eine eigene Version zu veröffentlichen, erlaubt die Lizenz nicht."],
       ["Was brauche ich dafür?", "Einen kleinen VPS mit Ubuntu 22.04 oder Debian 12 oder neuer und eine Domain. Die überwachten Server brauchen dieselben Systeme, auf Intel, AMD oder ARM."],
       ["Welche Apps kann es überwachen?", "Alles, was mit PM2, systemd oder Docker läuft, statische Websites hinter Caddy und jede Webadresse. Die Programmiersprache spielt keine Rolle."],
-      ["Was ist, wenn der Fleetwatch-Server ausfällt?", "Deine Apps laufen weiter und die Agenten bewahren aktuelle Logs auf, bis er zurück ist. Solange bekommst du keine Alarme. Betreibe ihn deshalb auf einem anderen VPS als deine Apps."],
+      ["Was ist, wenn der Nodrella-Server ausfällt?", "Deine Apps laufen weiter und die Agenten bewahren aktuelle Logs auf, bis er zurück ist. Solange bekommst du keine Alarme. Betreibe ihn deshalb auf einem anderen VPS als deine Apps."],
       ["Wie aktualisiere oder entferne ich es?", "Updates brauchen einen Klick im Dashboard. Entfernen geht mit einem Befehl, deine Apps bleiben unberührt."]
     ]
   },
   "change": "Ersetze ops.example.com durch deine eigene Domain, bevor du den Befehl ausführst.",
-  "help": { "h": "Hilf mit, es besser zu machen", "p": "Fleetwatch wächst mit den Menschen, die es nutzen. Zum Helfen musst du nicht programmieren.", "items": ["Problem melden oder Idee vorschlagen", "Übersetzung korrigieren oder hinzufügen", "Codeänderung einreichen"] },
+  "help": { "h": "Hilf mit, es besser zu machen", "p": "Nodrella wächst mit den Menschen, die es nutzen. Zum Helfen musst du nicht programmieren.", "items": ["Problem melden oder Idee vorschlagen", "Übersetzung korrigieren oder hinzufügen", "Codeänderung einreichen"] },
   "end": "Mit einem Befehl installiert",
   "readme": { "english": "Die vollständige Dokumentation ist auf Englisch.", "website": "Website" }
 }

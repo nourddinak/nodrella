@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // Cron finds the scheduled jobs someone set up on this server: users' crontabs, files in
@@ -68,7 +68,7 @@ var (
 )
 
 // pausedMark starts a crontab line paused from the dashboard (cron skips comments).
-const pausedMark = "#fleetwatch-paused# "
+const pausedMark = "#fleetwatch-paused# " // the old name, kept: it is how existing ones are found again
 
 // cronLine reads one crontab line: system crontabs (user "") name the user on the line.
 // paused lines are read too, without their mark.

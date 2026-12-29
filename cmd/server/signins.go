@@ -8,10 +8,10 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/ai"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/oncall"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/ai"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/oncall"
+	"nodrella/internal/server/valid"
 )
 
 // A sign-in to someone's dashboard account from a browser it never used: the AI calls
@@ -117,12 +117,12 @@ func (d *callDeps) warnSignIn(person, browser, country, ip string) {
 	} else if country == "LAN" {
 		where = "the local network"
 	}
-	text := fmt.Sprintf("🔐 New sign-in to your Fleetwatch account: %s, from %s (%s). Not you? Reply \"sign it out\", then change your password.", browser, strings.TrimPrefix(where, "the country with code "), ip)
+	text := fmt.Sprintf("🔐 New sign-in to your Nodrella account: %s, from %s (%s). Not you? Reply \"sign it out\", then change your password.", browser, strings.TrimPrefix(where, "the country with code "), ip)
 	wp, ok := d.wa.PersonOf(person)
 	if !ok || wp.Phone == "" || !d.wa.Linked() {
 		return
 	}
-	talker := d.sessionOpening(person, "", false, fmt.Sprintf("The call just connected. You are calling %s because someone just signed in to their Fleetwatch dashboard account with a browser this account never used before: %s, from %s (address %s). Tell them in your own words (name the country, not its code), and ask if it was them. If it was not, offer to sign that browser out right now (sign_out_new_login) and tell them to change their password. If it was them, say all is fine.", d.nameOf(person), browser, where, ip))
+	talker := d.sessionOpening(person, "", false, fmt.Sprintf("The call just connected. You are calling %s because someone just signed in to their Nodrella dashboard account with a browser this account never used before: %s, from %s (address %s). Tell them in your own words (name the country, not its code), and ask if it was them. If it was not, offer to sign that browser out right now (sign_out_new_login) and tell them to change their password. If it was them, say all is fine.", d.nameOf(person), browser, where, ip))
 	if talker == nil || wp.Quiet(time.Now()) {
 		d.text(person, text)
 		return
@@ -149,7 +149,7 @@ func (d callDeps) signInTools(person string) []ai.Tool {
 			if !ok || time.Since(n.at) > 24*time.Hour {
 				return nil, valid.Error("there is no recent sign-in from a new browser to sign out")
 			}
-			if err := d.auth.RevokeSession(auth.Client{IP: "WhatsApp", UserAgent: "Fleetwatch AI"}, n.session); err != nil {
+			if err := d.auth.RevokeSession(auth.Client{IP: "WhatsApp", UserAgent: "Nodrella AI"}, n.session); err != nil {
 				return "it is already signed out", nil
 			}
 			newLogins.Lock()

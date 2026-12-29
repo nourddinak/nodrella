@@ -5,7 +5,7 @@ import (
 	"log/slog"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 const (

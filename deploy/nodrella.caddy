@@ -1,5 +1,5 @@
-# Fleetwatch site for Caddy, installed as /etc/caddy/fleetwatch.caddy and pulled into
-# /etc/caddy/Caddyfile with one line:  import /etc/caddy/fleetwatch.caddy
+# Nodrella site for Caddy, installed as /etc/caddy/nodrella.caddy and pulled into
+# /etc/caddy/Caddyfile with one line:  import /etc/caddy/nodrella.caddy
 #
 # install-server.sh writes this file (with your --domain) and overwrites it on upgrade.
 # Using your own Caddy setup? Copy this block and replace ops.example.com.

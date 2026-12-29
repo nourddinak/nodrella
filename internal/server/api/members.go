@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/whatsapp"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/whatsapp"
 )
 
 // memberRoutes: the owner manages the team (the /api/members prefix is owner-only).
@@ -93,7 +93,7 @@ func (s *server) memberRoutes(mux *http.ServeMux) {
 		if pr, err := s.Auth.Profile(); err == nil {
 			owner = cmp.Or(pr.DisplayName, pr.Username)
 		}
-		text := fmt.Sprintf("👋 %s added you to Fleetwatch, the team's server dashboard.\nSign in: %s\nUsername: %s", owner, s.publicURL(r), m.Username)
+		text := fmt.Sprintf("👋 %s added you to Nodrella, the team's server dashboard.\nSign in: %s\nUsername: %s", owner, s.publicURL(r), m.Username)
 		if in.Password != "" {
 			text += "\nPassword: " + in.Password + "\n(Change it after signing in: Settings → Account.)"
 		} else {
@@ -134,7 +134,7 @@ func (s *server) memberRoutes(mux *http.ServeMux) {
 				go func() {
 					ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 					defer cancel()
-					if err := s.WhatsApp.Send(ctx, wp.Phone, "👋 "+owner+" removed you from the team on Fleetwatch. Your dashboard account is closed, and this number will not answer you or send you alerts anymore."); err != nil {
+					if err := s.WhatsApp.Send(ctx, wp.Phone, "👋 "+owner+" removed you from the team on Nodrella. Your dashboard account is closed, and this number will not answer you or send you alerts anymore."); err != nil {
 						slog.Warn("whatsapp: removed member", "err", err)
 					}
 				}()

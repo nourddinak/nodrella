@@ -9,14 +9,14 @@ import (
 	"strings"
 )
 
-//go:embed fleetwatch.caddy
+//go:embed nodrella.caddy
 var caddySite string
 
 var domainRe = regexp.MustCompile(`^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$`)
 
 var upstreamRe = regexp.MustCompile(`^(127\.0\.0\.1|localhost|\[::1\]):[0-9]{1,5}$`)
 
-// CaddySite returns fleetwatch.caddy for domain, proxying to upstream (OPS_LISTEN: a
+// CaddySite returns nodrella.caddy for domain, proxying to upstream (OPS_LISTEN: a
 // loopback host:port; "" keeps the default 127.0.0.1:8090).
 func CaddySite(domain, upstream string) (string, error) {
 	if len(domain) > 253 || !domainRe.MatchString(domain) {

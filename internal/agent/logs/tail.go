@@ -6,7 +6,7 @@ import (
 	"os"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 const (

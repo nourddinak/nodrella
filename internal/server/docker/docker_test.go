@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/live"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/live"
 )
 
 func TestActAndResults(t *testing.T) {

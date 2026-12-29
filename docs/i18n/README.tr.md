@@ -2,22 +2,22 @@
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a> · <b>Türkçe</b> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-# Fleetwatch
+# Nodrella
 
 **Kesintiyi müşterilerinizden önce öğrenin**
 
-Fleetwatch, tüm sunucularınızdaki uygulamaları kendi barındırdığınız tek bir panelden izler. Onları bulur, biri bozulduğunda sizi uyarır ve telefonunuzdan yeniden başlatmanızı sağlar.
+Nodrella, tüm sunucularınızdaki uygulamaları kendi barındırdığınız tek bir panelden izler. Onları bulur, biri bozulduğunda sizi uyarır ve telefonunuzdan yeniden başlatmanızı sağlar.
 
-[Web sitesi](https://nourddinak.github.io/fleetwatch/tr/) · [Sürümler](https://github.com/nourddinak/fleetwatch/releases) · [Belgeler](../install.md)
+[Web sitesi](https://nourddinak.github.io/nodrella/tr/) · [Sürümler](https://github.com/nourddinak/nodrella/releases) · [Belgeler](../install.md)
 
-![Fleetwatch genel bakış: beş sunucu, uygulamaları, açık olaylar ve kaynak kullanımı](../../site/img/overview.webp)
+![Nodrella genel bakış: beş sunucu, uygulamaları, açık olaylar ve kaynak kullanımı](../../site/img/overview.webp)
 
 ## Kurulacak tek sunucu, VPS başına tek komut
 
 **1. Merkezi sunucuyu kurun.** Bir alan adını küçük bir VPS’e yönlendirin ve bunu çalıştırın. Paneli, HTTPS’i ve günlük yedekleri kurar.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
+curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
 > **Çalıştırmadan önce ops.example.com yerine kendi alan adınızı yazın.**
@@ -79,7 +79,7 @@ Evde ve işte ücretsiz. Ubuntu ve Debian üzerinde çalışır.
 
 ## Sorular
 
-**Fleetwatch ücretsiz mi?**
+**Nodrella ücretsiz mi?**
 
 Evet. Evde ve işte, istediğiniz kadar sunucuda ücretsiz kullanabilirsiniz. Kopyalarını satamaz veya paylaşamazsınız.
 
@@ -95,7 +95,7 @@ Ubuntu 22.04 veya Debian 12 ya da daha yeni sürümlü küçük bir VPS ve bir a
 
 PM2, systemd veya Docker ile çalışan her şeyi, Caddy’nin sunduğu statik siteleri ve her web adresini. Programlama dili fark etmez.
 
-**Fleetwatch sunucusu çökerse ne olur?**
+**Nodrella sunucusu çökerse ne olur?**
 
 Uygulamalarınız çalışmaya devam eder ve ajanlar o dönene kadar son logları saklar. Bu sırada uyarı almazsınız, bu yüzden onu uygulamalarınızdan ayrı bir VPS’e kurun.
 
@@ -105,11 +105,11 @@ Güncelleme panelde tek tık sürer. Kaldırma tek komuttur ve uygulamalarınız
 
 ## Geliştirmeye yardım edin
 
-Fleetwatch, onu kullananlarla büyür. Yardım etmek için kod yazmanız gerekmez.
+Nodrella, onu kullananlarla büyür. Yardım etmek için kod yazmanız gerekmez.
 
-- [Sorun bildirin veya fikir önerin](https://github.com/nourddinak/fleetwatch/issues/new)
-- [Bir çeviriyi düzeltin veya ekleyin](https://github.com/nourddinak/fleetwatch/tree/main/site/i18n)
-- [Kod değişikliği gönderin](https://github.com/nourddinak/fleetwatch/blob/main/CONTRIBUTING.md)
+- [Sorun bildirin veya fikir önerin](https://github.com/nourddinak/nodrella/issues/new)
+- [Bir çeviriyi düzeltin veya ekleyin](https://github.com/nourddinak/nodrella/tree/main/site/i18n)
+- [Kod değişikliği gönderin](https://github.com/nourddinak/nodrella/blob/main/CONTRIBUTING.md)
 
 ## Belgeler
 

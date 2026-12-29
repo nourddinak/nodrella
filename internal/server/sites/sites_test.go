@@ -11,11 +11,11 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/github"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/secret"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/github"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/secret"
 )
 
 // fakeGH is a repository host in memory.

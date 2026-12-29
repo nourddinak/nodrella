@@ -23,8 +23,8 @@ import (
 
 	_ "modernc.org/sqlite" // SQLite without the sqlite3 tool on the server
 
-	"fleetwatch/internal/agent/backup"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/backup"
+	"nodrella/internal/proto"
 )
 
 const (

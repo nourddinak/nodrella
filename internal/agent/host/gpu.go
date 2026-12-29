@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // smi is the path of nvidia-smi, or "" on hosts without an NVIDIA driver.

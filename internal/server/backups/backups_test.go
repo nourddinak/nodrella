@@ -8,12 +8,12 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/secret"
-	"fleetwatch/internal/server/settings"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/secret"
+	"nodrella/internal/server/settings"
 )
 
 func setup(t *testing.T) (*Service, *incidents.Store, *time.Time, *[]proto.BackupRun) {
@@ -58,7 +58,7 @@ func TestDests(t *testing.T) {
 		t.Fatal(err, r2)
 	}
 	drive, err := s.SaveDest(Dest{Name: "Drive", Kind: "gdrive", Token: `{"access_token":"a","refresh_token":"r","expiry":"2026-01-01T00:00:00Z"}`})
-	if err != nil || drive.Folder != "Fleetwatch backups" {
+	if err != nil || drive.Folder != "Nodrella backups" {
 		t.Fatal(err, drive)
 	}
 	nas, err := s.SaveDest(Dest{Name: "NAS", Kind: "sftp", Host: "nas.local", User: "bk", Path: "/backups/"})
@@ -74,13 +74,13 @@ func TestDests(t *testing.T) {
 	if err != nil || repo.Repository != "s3:https://acct.r2.cloudflarestorage.com/backups2/fw/s1" || repo.Env["AWS_SECRET_ACCESS_KEY"] != "SECRET" || len(repo.Password) < 40 {
 		t.Fatalf("%v %+v", err, repo)
 	}
-	if repo, _ := s.repo(drive.ID, "s1", false); repo.Repository != "rclone:fw:Fleetwatch backups/s1" || !repo.Rclone || !strings.Contains(repo.Env["RCLONE_CONFIG_FW_TOKEN"], "refresh_token") {
+	if repo, _ := s.repo(drive.ID, "s1", false); repo.Repository != "rclone:fw:Nodrella backups/s1" || !repo.Rclone || !strings.Contains(repo.Env["RCLONE_CONFIG_FW_TOKEN"], "refresh_token") {
 		t.Fatalf("%+v", repo)
 	}
 	if repo, _ := s.repo(nas.ID, "s1", false); repo.Repository != "sftp:bk@nas.local:/backups/s1" || !strings.Contains(repo.SSHKey, "OPENSSH PRIVATE KEY") {
 		t.Fatalf("%+v", repo)
 	}
-	if f, _ := s.repo(drive.ID, "shop", true); !f.Files || f.Repository != "fw:Fleetwatch backups/shop" || f.Env["RCLONE_CONFIG_FW_TYPE"] != "drive" || f.Password != "" {
+	if f, _ := s.repo(drive.ID, "shop", true); !f.Files || f.Repository != "fw:Nodrella backups/shop" || f.Env["RCLONE_CONFIG_FW_TYPE"] != "drive" || f.Password != "" {
 		t.Fatalf("%+v", f)
 	}
 	if f, _ := s.repo(r2.ID, "shop", true); f.Repository != "fw:backups2/fw/shop" || f.Env["RCLONE_CONFIG_FW_SECRET_ACCESS_KEY"] != "SECRET" {

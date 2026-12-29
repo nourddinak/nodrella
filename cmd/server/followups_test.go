@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/server/incidents"
+	"nodrella/internal/server/incidents"
 )
 
 func TestAcknowledgedBy(t *testing.T) {

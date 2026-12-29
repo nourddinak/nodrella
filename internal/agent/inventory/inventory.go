@@ -7,14 +7,14 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/agent/caddy"
-	"fleetwatch/internal/agent/gitinfo"
-	"fleetwatch/internal/agent/manager"
-	"fleetwatch/internal/agent/nginx"
-	"fleetwatch/internal/agent/ports"
-	"fleetwatch/internal/agent/procs"
-	"fleetwatch/internal/agent/projects"
-	"fleetwatch/internal/proto"
+	"nodrella/internal/agent/caddy"
+	"nodrella/internal/agent/gitinfo"
+	"nodrella/internal/agent/manager"
+	"nodrella/internal/agent/nginx"
+	"nodrella/internal/agent/ports"
+	"nodrella/internal/agent/procs"
+	"nodrella/internal/agent/projects"
+	"nodrella/internal/proto"
 )
 
 const maxProjects = 300

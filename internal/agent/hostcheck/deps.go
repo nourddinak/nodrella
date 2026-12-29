@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 const maxDeps = 5000

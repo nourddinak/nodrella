@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // TestRealDocker builds and runs a small app with the real Docker (FW_REAL_DOCKER=1, as

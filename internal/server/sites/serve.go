@@ -14,6 +14,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"nodrella/internal/legacy"
 )
 
 // LocalRoot is where the agent on the dashboard's own server publishes sites.
@@ -25,14 +27,14 @@ var LocalRoot = "/var/www"
 const sandbox = "sandbox allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads allow-pointer-lock"
 
 // localDir is the live release of a site published on this machine ("" when the site
-// is on another server). Only Fleetwatch's own releases are served, never another
+// is on another server). Only Nodrella's own releases are served, never another
 // folder that happens to have the name.
 func localDir(name string) string {
 	if !nameRe.MatchString(name) {
 		return ""
 	}
 	real, err := filepath.EvalSymlinks(filepath.Join(LocalRoot, name))
-	if err != nil || !strings.HasPrefix(real, filepath.Join(LocalRoot, ".fleetwatch", name)+string(filepath.Separator)) {
+	if err != nil || !strings.HasPrefix(real, filepath.Join(legacy.Path(filepath.Join(LocalRoot, ".fleetwatch"), filepath.Join(LocalRoot, ".nodrella")), name)+string(filepath.Separator)) {
 		return ""
 	}
 	return real
@@ -42,7 +44,8 @@ func localDir(name string) string {
 // a release behind it).
 func (s *Service) IsSitePath(serverID, p string) bool {
 	for _, st := range s.List() {
-		if st.ServerID == serverID && (p == path.Join(LocalRoot, st.Name) || strings.HasPrefix(p, path.Join(LocalRoot, ".fleetwatch", st.Name)+"/")) {
+		if st.ServerID == serverID && (p == path.Join(LocalRoot, st.Name) || strings.HasPrefix(p, path.Join(LocalRoot, ".nodrella", st.Name)+"/") ||
+			strings.HasPrefix(p, path.Join(LocalRoot, ".fleetwatch", st.Name)+"/")) { // the other server may be from before the rename
 			return true
 		}
 	}

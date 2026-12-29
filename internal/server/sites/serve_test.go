@@ -20,12 +20,12 @@ func TestServeLocalSite(t *testing.T) {
 	s, _, _ := setup(t)
 	s.IsLocal = func(string) bool { return true }
 	LocalRoot = t.TempDir()
-	rel := filepath.Join(LocalRoot, ".fleetwatch", "shop", "20261017-100000")
+	rel := filepath.Join(LocalRoot, ".nodrella", "shop", "20261017-100000")
 	os.MkdirAll(filepath.Join(rel, "assets"), 0o755)
 	os.WriteFile(filepath.Join(rel, "index.html"), []byte("<h1>shop</h1>"), 0o644)
 	os.WriteFile(filepath.Join(rel, "assets", "app.js"), []byte("x"), 0o644)
 	os.Symlink(rel, filepath.Join(LocalRoot, "shop"))
-	os.MkdirAll(filepath.Join(LocalRoot, "notours"), 0o755) // a folder Fleetwatch did not publish
+	os.MkdirAll(filepath.Join(LocalRoot, "notours"), 0o755) // a folder Nodrella did not publish
 	os.WriteFile(filepath.Join(LocalRoot, "notours", "index.html"), []byte("private"), 0o644)
 	s.save(Site{ID: "site_1", Name: "shop", ServerID: "s1", Plan: Plan{Kind: "build", SPA: true}})
 	s.save(Site{ID: "site_2", Name: "notours", ServerID: "s1", Plan: Plan{Kind: "static"}})
@@ -56,7 +56,7 @@ func TestServeLocalSite(t *testing.T) {
 		}
 	}
 	if w := get("/sites/notours/"); w.Code != 404 {
-		t.Fatalf("a folder Fleetwatch did not make was served: %d", w.Code)
+		t.Fatalf("a folder Nodrella did not make was served: %d", w.Code)
 	}
 	_ = context.Background()
 }
@@ -152,7 +152,7 @@ func TestIsSitePath(t *testing.T) {
 	s, _, _ := setup(t)
 	LocalRoot = "/var/www"
 	s.save(Site{ID: "site_1", Name: "shop", ServerID: "s1", Plan: Plan{Kind: "static"}})
-	for p, want := range map[string]bool{"/var/www/shop": true, "/var/www/.fleetwatch/shop/20261017-100000": true, "/var/www/shopping": false, "/var/www/other": false} {
+	for p, want := range map[string]bool{"/var/www/shop": true, "/var/www/.nodrella/shop/20261017-100000": true, "/var/www/shopping": false, "/var/www/other": false} {
 		if s.IsSitePath("s1", p) != want || s.IsSitePath("s9", p) {
 			t.Errorf("%s: want %v", p, want)
 		}

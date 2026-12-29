@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/metrics"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/metrics"
 )
 
 const day = 24 * time.Hour

@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/db"
-	"fleetwatch/internal/server/live"
-	"fleetwatch/internal/server/metrics"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/db"
+	"nodrella/internal/server/live"
+	"nodrella/internal/server/metrics"
+	"nodrella/internal/server/valid"
 )
 
 func newService(t *testing.T) *Service {
@@ -302,7 +302,7 @@ func TestRootCwdIsNotAnAppFolder(t *testing.T) {
 	}
 }
 
-func TestFleetwatchServicesAreNotOffered(t *testing.T) {
+func TestNodrellaServicesAreNotOffered(t *testing.T) {
 	s := newService(t)
 	inv := inventory(false, false, "")
 	// An agent from before v0.9.11 still marks these as likely applications.
@@ -312,7 +312,7 @@ func TestFleetwatchServicesAreNotOffered(t *testing.T) {
 	s.Ingest("srv1", inv)
 	for name := range pending(t, s) {
 		if strings.HasPrefix(name, "ops-") {
-			t.Errorf("Fleetwatch's own service offered: %s", name)
+			t.Errorf("Nodrella's own service offered: %s", name)
 		}
 	}
 }

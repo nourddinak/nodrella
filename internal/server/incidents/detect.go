@@ -10,11 +10,11 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/logs"
-	"fleetwatch/internal/server/metrics"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/logs"
+	"nodrella/internal/server/metrics"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 // Rules is the "incidentRules" settings section.

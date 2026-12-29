@@ -15,9 +15,9 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/dns"
-	"fleetwatch/internal/server/statuspage"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/dns"
+	"nodrella/internal/server/statuspage"
 )
 
 // pageSummary is a status page in the list, without its logo and contents.
@@ -545,7 +545,7 @@ func (s *server) statusAdminExtras(mux *http.ServeMux) {
 		if !decode(w, r, &in) {
 			return
 		}
-		err := s.Status.Mail.SendFrom(r.Context(), r.PathValue("id"), statuspage.Mail{To: []string{strings.TrimSpace(in.To)}, Subject: "Fleetwatch test email",
+		err := s.Status.Mail.SendFrom(r.Context(), r.PathValue("id"), statuspage.Mail{To: []string{strings.TrimSpace(in.To)}, Subject: "Nodrella test email",
 			Text: "Email sending works through this sender.\n"})
 		if err != nil {
 			writeError(w, http.StatusBadRequest, "smtp_failed", err.Error())

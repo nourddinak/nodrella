@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/docker"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/docker"
 )
 
 func (s *server) dockerRoutes(mux *http.ServeMux) {

@@ -1,5 +1,5 @@
 // Package sites publishes static sites on this server: it downloads a repository
-// snapshot, unpacks it as a new release under /var/www/.fleetwatch/<name>/, points
+// snapshot, unpacks it as a new release under /var/www/.nodrella/<name>/, points
 // /var/www/<name> at it in one step, and gives Caddy a site file for it.
 package sites
 
@@ -23,14 +23,15 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/legacy"
+	"nodrella/internal/proto"
 )
 
 // Paths and commands; tests point them elsewhere.
 var (
 	WWW       = "/var/www"
 	Caddyfile = "/etc/caddy/Caddyfile"
-	CaddyDir  = "/etc/caddy/fleetwatch-sites"
+	CaddyDir  = legacy.Path("/etc/caddy/fleetwatch-sites", "/etc/caddy/nodrella-sites")
 	validate  = func() ([]byte, error) {
 		return exec.Command("caddy", "validate", "--config", Caddyfile, "--adapter", "caddyfile").CombinedOutput()
 	}
@@ -49,7 +50,9 @@ var (
 	hostRe = regexp.MustCompile(`^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}$`)
 )
 
-func releases(name string) string { return filepath.Join(WWW, ".fleetwatch", name) }
+func releases(name string) string {
+	return filepath.Join(legacy.Path(filepath.Join(WWW, ".fleetwatch"), filepath.Join(WWW, ".nodrella")), name)
+}
 func live(name string) string     { return filepath.Join(WWW, name) }
 func siteFile(name string) string { return filepath.Join(CaddyDir, name+".caddy") }
 
@@ -80,7 +83,7 @@ func deploy(ctx context.Context, req proto.SiteDeploy, log *bytes.Buffer, res *p
 		return errors.New("the download address must be https")
 	}
 	if fi, err := os.Lstat(live(req.Name)); err == nil && fi.Mode()&os.ModeSymlink == 0 {
-		return fmt.Errorf("%s already exists and was not made by Fleetwatch; move it away or pick another name", live(req.Name))
+		return fmt.Errorf("%s already exists and was not made by Nodrella; move it away or pick another name", live(req.Name))
 	}
 
 	// 1. Download the snapshot.
@@ -154,13 +157,13 @@ func deploy(ctx context.Context, req proto.SiteDeploy, log *bytes.Buffer, res *p
 	var site string
 	switch {
 	case req.CaddyConfig != "":
-		site = fmt.Sprintf("# Site %s, set in the Fleetwatch dashboard. Changes here are overwritten.\n%s\n", req.Name, strings.TrimRight(stripPrefix(req.CaddyConfig, req.Name), "\n"))
+		site = fmt.Sprintf("# Site %s, set in the Nodrella dashboard. Changes here are overwritten.\n%s\n", req.Name, strings.TrimRight(stripPrefix(req.CaddyConfig, req.Name), "\n"))
 		res.Caddy = "custom"
 	case req.Docker != nil && own != nil:
-		site = fmt.Sprintf("# Docker app %s, from the Caddyfile in its repository (via Fleetwatch).\n%s\n", req.Name, strings.TrimRight(string(own), "\n"))
+		site = fmt.Sprintf("# Docker app %s, from the Caddyfile in its repository (via Nodrella).\n%s\n", req.Name, strings.TrimRight(string(own), "\n"))
 		res.Caddy = "repository"
 	case req.Docker != nil && upstream != "" && len(req.Domains) > 0:
-		site = fmt.Sprintf("# Docker app %s, written by Fleetwatch. Changes here are overwritten.\n%s {\n\tencode zstd gzip\n\treverse_proxy %s\n}\n", req.Name, strings.Join(req.Domains, ", "), upstream)
+		site = fmt.Sprintf("# Docker app %s, written by Nodrella. Changes here are overwritten.\n%s {\n\tencode zstd gzip\n\treverse_proxy %s\n}\n", req.Name, strings.Join(req.Domains, ", "), upstream)
 		res.Caddy = "generated"
 	case req.Docker != nil:
 		fmt.Fprintln(log, "No port to send web traffic to: the app runs without a web address")
@@ -172,11 +175,11 @@ func deploy(ctx context.Context, req proto.SiteDeploy, log *bytes.Buffer, res *p
 		}
 		return nil
 	case own != nil:
-		site = fmt.Sprintf("# Site %s, from the Caddyfile in its repository (via Fleetwatch).\n%s\n", req.Name, stripPrefix(string(own), req.Name))
+		site = fmt.Sprintf("# Site %s, from the Caddyfile in its repository (via Nodrella).\n%s\n", req.Name, stripPrefix(string(own), req.Name))
 		res.Caddy = "repository"
 	case len(req.Domains) > 0:
 		// Also answers under /sites/<name>/, the path builds are made for (the dashboard's address).
-		site = fmt.Sprintf("# Site %s, written by Fleetwatch. Changes here are overwritten.\n%s {\n\turi strip_prefix /sites/%s\n\troot * %s\n\tencode zstd gzip\n", req.Name, strings.Join(req.Domains, ", "), req.Name, live(req.Name))
+		site = fmt.Sprintf("# Site %s, written by Nodrella. Changes here are overwritten.\n%s {\n\turi strip_prefix /sites/%s\n\troot * %s\n\tencode zstd gzip\n", req.Name, strings.Join(req.Domains, ", "), req.Name, live(req.Name))
 		if req.SPA {
 			site += "\ttry_files {path} {path}/ /index.html\n"
 		}

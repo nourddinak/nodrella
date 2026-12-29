@@ -7,7 +7,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"fleetwatch/internal/proto"
+	"nodrella/internal/proto"
 )
 
 // Severities, from least to most severe; "unknown" when nothing tells us.

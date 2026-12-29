@@ -12,10 +12,10 @@ import (
 
 	"github.com/coder/websocket"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/mobile"
-	"fleetwatch/internal/server/oncall"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/mobile"
+	"nodrella/internal/server/oncall"
 )
 
 var pairLimit = newLimiter(10, 10*time.Minute)
@@ -78,7 +78,7 @@ func (s *server) phoneRoutes(mux *http.ServeMux) {
 			failPhone(w, mobile.ErrNoDevice)
 			return
 		}
-		s.Mobile.ToDevice(r.PathValue("id"), mobile.Message{Kind: "test", Title: "Fleetwatch test", Body: "Notifications reach this phone.", Severity: "info"})
+		s.Mobile.ToDevice(r.PathValue("id"), mobile.Message{Kind: "test", Title: "Nodrella test", Body: "Notifications reach this phone.", Severity: "info"})
 		writeJSON(w, http.StatusAccepted, map[string]string{"status": "sent"})
 	}))
 
@@ -151,7 +151,7 @@ func (s *server) phoneRoutes(mux *http.ServeMux) {
 		writeJSON(w, http.StatusOK, out)
 	}))
 	mux.HandleFunc("POST /api/mobile/test", s.deviceAuthed(func(w http.ResponseWriter, r *http.Request, d mobile.Device) {
-		s.Mobile.ToDevice(d.ID, mobile.Message{Kind: "test", Title: "Fleetwatch test", Body: "Notifications reach this phone.", Severity: "info"})
+		s.Mobile.ToDevice(d.ID, mobile.Message{Kind: "test", Title: "Nodrella test", Body: "Notifications reach this phone.", Severity: "info"})
 		writeJSON(w, http.StatusAccepted, map[string]string{"status": "sent"})
 	}))
 	mux.HandleFunc("GET /api/mobile/incidents", s.deviceAuthed(func(w http.ResponseWriter, r *http.Request, d mobile.Device) {

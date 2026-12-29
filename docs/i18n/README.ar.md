@@ -4,15 +4,15 @@
 
 <div dir="rtl">
 
-# Fleetwatch
+# Nodrella
 
 **اعرف بالعطل قبل عملائك**
 
-يراقب Fleetwatch التطبيقات على جميع خوادمك من لوحة واحدة تستضيفها بنفسك. يكتشفها تلقائيًا، وينبّهك عند تعطل أحدها، ويتيح لك إعادة تشغيله من هاتفك.
+يراقب Nodrella التطبيقات على جميع خوادمك من لوحة واحدة تستضيفها بنفسك. يكتشفها تلقائيًا، وينبّهك عند تعطل أحدها، ويتيح لك إعادة تشغيله من هاتفك.
 
-[الموقع](https://nourddinak.github.io/fleetwatch/ar/) · [الإصدارات](https://github.com/nourddinak/fleetwatch/releases) · [التوثيق](../install.md)
+[الموقع](https://nourddinak.github.io/nodrella/ar/) · [الإصدارات](https://github.com/nourddinak/nodrella/releases) · [التوثيق](../install.md)
 
-![نظرة عامة في Fleetwatch: خمسة خوادم وتطبيقاتها والحوادث المفتوحة واستهلاك الموارد](../../site/img/overview.webp)
+![نظرة عامة في Nodrella: خمسة خوادم وتطبيقاتها والحوادث المفتوحة واستهلاك الموارد](../../site/img/overview.webp)
 
 ## خادم واحد للتثبيت، وأمر واحد لكل VPS
 
@@ -21,7 +21,7 @@
 <div dir="ltr">
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
+curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com
 ```
 
 </div>
@@ -89,7 +89,7 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 ## أسئلة
 
-**هل Fleetwatch مجاني؟**
+**هل Nodrella مجاني؟**
 
 نعم. يمكنك استخدامه مجانًا في المنزل والعمل على أي عدد من الخوادم. لا يجوز بيع نسخ منه أو مشاركتها.
 
@@ -105,7 +105,7 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 كل ما يعمل عبر PM2 أو systemd أو Docker، والمواقع الثابتة التي يقدمها Caddy، وأي عنوان ويب. لغة البرمجة لا تهم.
 
-**ماذا لو تعطل خادم Fleetwatch نفسه؟**
+**ماذا لو تعطل خادم Nodrella نفسه؟**
 
 تستمر تطبيقاتك في العمل، ويحتفظ الوكلاء بالسجلات الحديثة حتى يعود. لن تصلك تنبيهات خلال ذلك، لذا ضعه على VPS مختلف عن تطبيقاتك.
 
@@ -115,11 +115,11 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 ## ساعد في تحسينه
 
-ينمو Fleetwatch بفضل من يستخدمونه. لا تحتاج إلى كتابة الشيفرة لتساعد.
+ينمو Nodrella بفضل من يستخدمونه. لا تحتاج إلى كتابة الشيفرة لتساعد.
 
-- [أبلغ عن مشكلة أو اقترح فكرة](https://github.com/nourddinak/fleetwatch/issues/new)
-- [صحّح ترجمة أو أضف واحدة](https://github.com/nourddinak/fleetwatch/tree/main/site/i18n)
-- [أرسل تعديلًا على الشيفرة](https://github.com/nourddinak/fleetwatch/blob/main/CONTRIBUTING.md)
+- [أبلغ عن مشكلة أو اقترح فكرة](https://github.com/nourddinak/nodrella/issues/new)
+- [صحّح ترجمة أو أضف واحدة](https://github.com/nourddinak/nodrella/tree/main/site/i18n)
+- [أرسل تعديلًا على الشيفرة](https://github.com/nourddinak/nodrella/blob/main/CONTRIBUTING.md)
 
 ## التوثيق
 

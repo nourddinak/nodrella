@@ -4,17 +4,17 @@ import (
 	"context"
 	"time"
 
-	"fleetwatch/internal/agent/sysexec"
+	"nodrella/internal/agent/sysexec"
 )
 
 // Installing and removing Docker itself, with Docker's own install script
 // (get.docker.com: Ubuntu, Debian, Fedora, CentOS/RHEL…) and the system's package tool.
 
 const installScript = `set -e
-if command -v curl >/dev/null 2>&1; then curl -fsSL https://get.docker.com -o /tmp/fleetwatch-get-docker.sh
-else wget -qO /tmp/fleetwatch-get-docker.sh https://get.docker.com; fi
-sh /tmp/fleetwatch-get-docker.sh
-rm -f /tmp/fleetwatch-get-docker.sh
+if command -v curl >/dev/null 2>&1; then curl -fsSL https://get.docker.com -o /tmp/nodrella-get-docker.sh
+else wget -qO /tmp/nodrella-get-docker.sh https://get.docker.com; fi
+sh /tmp/nodrella-get-docker.sh
+rm -f /tmp/nodrella-get-docker.sh
 systemctl enable --now docker
 docker version --format 'Docker {{.Server.Version}} is installed and running.'`
 

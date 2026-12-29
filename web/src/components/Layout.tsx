@@ -36,7 +36,7 @@ export function Logo({ className, compact }: { className?: string; compact?: boo
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-fg">
         <Activity size={18} strokeWidth={2.6} />
       </div>
-      {!compact && <span className="text-[17px] font-semibold tracking-tight">Fleetwatch</span>}
+      {!compact && <span className="text-[17px] font-semibold tracking-tight">Nodrella</span>}
     </div>
   );
 }

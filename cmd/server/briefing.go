@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/settings"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/settings"
 )
 
 // The morning briefing: at the time each person chose, a WhatsApp message about the

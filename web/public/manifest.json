@@ -1,6 +1,6 @@
 {
-  "name": "Fleetwatch",
-  "short_name": "Fleetwatch",
+  "name": "Nodrella",
+  "short_name": "Nodrella",
   "description": "Monitoring and control for the apps on your VPSs",
   "start_url": "/",
   "scope": "/",

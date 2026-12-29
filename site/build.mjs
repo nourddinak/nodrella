@@ -5,9 +5,9 @@ import path from "node:path";
 
 const root = path.join(import.meta.dirname, "..");
 const here = (...p) => path.join(import.meta.dirname, ...p);
-const SITE = (process.env.SITE_URL || "https://nourddinak.github.io/fleetwatch/").replace(/\/*$/, "/");
-const REPO = "https://github.com/nourddinak/fleetwatch";
-const INSTALL = "curl -fsSL https://raw.githubusercontent.com/nourddinak/fleetwatch/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com";
+const SITE = (process.env.SITE_URL || "https://nourddinak.github.io/nodrella/").replace(/\/*$/, "/");
+const REPO = "https://github.com/nourddinak/nodrella";
+const INSTALL = "curl -fsSL https://raw.githubusercontent.com/nourddinak/nodrella/main/scripts/install-server.sh | sudo bash -s -- --domain ops.example.com";
 const AGENT = "curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>";
 const HELP = ["/issues/new", "/tree/main/site/i18n", "/blob/main/CONTRIBUTING.md"].map((x) => REPO + x);
 const TIMES = ["03:12", "03:13", "03:14", "03:15", "03:16"];
@@ -34,9 +34,9 @@ function page(l) {
   const data = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", "@id": SITE + "#site", name: "Fleetwatch", url: SITE },
+      { "@type": "WebSite", "@id": SITE + "#site", name: "Nodrella", url: SITE },
       {
-        "@type": "SoftwareApplication", "@id": SITE + "#app", name: "Fleetwatch", url: url(l), description: t.desc, inLanguage: l,
+        "@type": "SoftwareApplication", "@id": SITE + "#app", name: "Nodrella", url: url(l), description: t.desc, inLanguage: l,
         applicationCategory: "DeveloperApplication", operatingSystem: "Linux (Ubuntu 22.04+, Debian 12+)", isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, license: REPO + "/blob/main/LICENSE", downloadUrl: REPO + "/releases/latest",
         image: SITE + "img/og.jpg", screenshot: SITE + "img/overview.webp", sameAs: [REPO], featureList: t.features.groups.flatMap((g) => g.items),
@@ -59,7 +59,7 @@ ${langs.map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).jo
 <link rel="icon" href="${up}img/icon.png">
 <link rel="apple-touch-icon" href="${up}img/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Fleetwatch">
+<meta property="og:site_name" content="Nodrella">
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:url" content="${url(l)}">
@@ -76,7 +76,7 @@ ${langs.map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).jo
 <header class="hero">
 <div class="wrap">
 <nav class="nav">
-<a class="brand" href="${up || "./"}${l === "en" ? "" : l + "/"}">${logo}Fleetwatch</a>
+<a class="brand" href="${up || "./"}${l === "en" ? "" : l + "/"}">${logo}Nodrella</a>
 <a class="wide" href="#install">${esc(t.ui.install)}</a>
 <a class="wide" href="${REPO}/tree/main/docs">${esc(t.ui.docs)}</a>
 <a href="${REPO}">GitHub</a>
@@ -168,7 +168,7 @@ function readme(l) {
 
 <p align="center">${readmeLinks(l)}</p>
 
-# Fleetwatch
+# Nodrella
 
 **${t.h1}**
 
@@ -211,7 +211,7 @@ ${t.readme.english}
 - [${t.ui.commands}](../../COMMANDS.md)
 - [${t.ui.license}](../../LICENSE)
 `;
-  return dir(l) === "rtl" ? md.replace("# Fleetwatch\n", '<div dir="rtl">\n\n# Fleetwatch\n').replace(/```bash[^]*?```/g, (c) => `<div dir="ltr">\n\n${c}\n\n</div>`) + "\n</div>\n" : md;
+  return dir(l) === "rtl" ? md.replace("# Nodrella\n", '<div dir="rtl">\n\n# Nodrella\n').replace(/```bash[^]*?```/g, (c) => `<div dir="ltr">\n\n${c}\n\n</div>`) + "\n</div>\n" : md;
 }
 
 const dist = here("dist");

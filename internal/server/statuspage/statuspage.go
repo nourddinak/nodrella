@@ -19,11 +19,11 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/incidents"
-	"fleetwatch/internal/server/settings"
-	"fleetwatch/internal/server/valid"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/incidents"
+	"nodrella/internal/server/settings"
+	"nodrella/internal/server/valid"
 )
 
 const (

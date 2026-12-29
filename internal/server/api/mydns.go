@@ -7,9 +7,9 @@ import (
 	"net/url"
 	"time"
 
-	"fleetwatch/internal/server/audit"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/dns"
+	"nodrella/internal/server/audit"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/dns"
 )
 
 // myDNSRoutes: everyone's own Cloudflare accounts. The owner sets up the OAuth client once

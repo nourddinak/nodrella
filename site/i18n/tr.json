@@ -1,12 +1,12 @@
 {
   "name": "Türkçe",
-  "title": "Fleetwatch: VPS’leriniz için kendi sunucunuzda izleme",
+  "title": "Nodrella: VPS’leriniz için kendi sunucunuzda izleme",
   "desc": "Tüm VPS, uygulama, log ve sitelerinizi kendi barındırdığınız tek panelden izleyin. Uyarılar, nöbet, durum sayfaları, tek tıkla yeniden başlatma. Ücretsiz.",
   "h1": "Kesintiyi müşterilerinizden önce öğrenin",
-  "sub": "Fleetwatch, tüm sunucularınızdaki uygulamaları kendi barındırdığınız tek bir panelden izler. Onları bulur, biri bozulduğunda sizi uyarır ve telefonunuzdan yeniden başlatmanızı sağlar.",
+  "sub": "Nodrella, tüm sunucularınızdaki uygulamaları kendi barındırdığınız tek bir panelden izler. Onları bulur, biri bozulduğunda sizi uyarır ve telefonunuzdan yeniden başlatmanızı sağlar.",
   "note": "Evde ve işte ücretsiz. Ubuntu ve Debian üzerinde çalışır.",
   "ui": { "copy": "Kopyala", "copied": "Kopyalandı", "github": "GitHub’da görüntüle", "install": "Kurulum", "docs": "Belgeler", "commands": "Komutlar", "releases": "Sürümler", "problem": "Sorun bildir", "license": "Lisans", "language": "Dil", "skip": "İçeriğe geç" },
-  "shots": { "overview": "Fleetwatch genel bakış: beş sunucu, uygulamaları, açık olaylar ve kaynak kullanımı", "logs": "Tüm sunucuların logları, canlı ve aranabilir", "status": "Müşterilerinizin bakabileceği bir durum sayfası" },
+  "shots": { "overview": "Nodrella genel bakış: beş sunucu, uygulamaları, açık olaylar ve kaynak kullanımı", "logs": "Tüm sunucuların logları, canlı ve aranabilir", "status": "Müşterilerinizin bakabileceği bir durum sayfası" },
   "night": {
     "h": "03:12’de çöktü, 03:16’da düzeldi",
     "p": "Gece bir uygulama bozulduğunda neler olduğuna bir örnek.",
@@ -43,16 +43,16 @@
   "faq": {
     "h": "Sorular",
     "items": [
-      ["Fleetwatch ücretsiz mi?", "Evet. Evde ve işte, istediğiniz kadar sunucuda ücretsiz kullanabilirsiniz. Kopyalarını satamaz veya paylaşamazsınız."],
+      ["Nodrella ücretsiz mi?", "Evet. Evde ve işte, istediğiniz kadar sunucuda ücretsiz kullanabilirsiniz. Kopyalarını satamaz veya paylaşamazsınız."],
       ["Açık kaynak mı?", "Kaynak kodu erişilebilir. Okuyabilir, kendi kullanımınız için değiştirebilir ve GitHub’da iyileştirme gönderebilirsiniz; ancak lisans kendi sürümünüzü yayınlamanıza izin vermez."],
       ["Çalıştırmak için ne gerekir?", "Ubuntu 22.04 veya Debian 12 ya da daha yeni sürümlü küçük bir VPS ve bir alan adı. İzlenen sunucularda da aynı sistemler gerekir; Intel, AMD veya ARM olabilir."],
       ["Hangi uygulamaları izleyebilir?", "PM2, systemd veya Docker ile çalışan her şeyi, Caddy’nin sunduğu statik siteleri ve her web adresini. Programlama dili fark etmez."],
-      ["Fleetwatch sunucusu çökerse ne olur?", "Uygulamalarınız çalışmaya devam eder ve ajanlar o dönene kadar son logları saklar. Bu sırada uyarı almazsınız, bu yüzden onu uygulamalarınızdan ayrı bir VPS’e kurun."],
+      ["Nodrella sunucusu çökerse ne olur?", "Uygulamalarınız çalışmaya devam eder ve ajanlar o dönene kadar son logları saklar. Bu sırada uyarı almazsınız, bu yüzden onu uygulamalarınızdan ayrı bir VPS’e kurun."],
       ["Nasıl güncellenir veya kaldırılır?", "Güncelleme panelde tek tık sürer. Kaldırma tek komuttur ve uygulamalarınıza dokunulmaz."]
     ]
   },
   "change": "Çalıştırmadan önce ops.example.com yerine kendi alan adınızı yazın.",
-  "help": { "h": "Geliştirmeye yardım edin", "p": "Fleetwatch, onu kullananlarla büyür. Yardım etmek için kod yazmanız gerekmez.", "items": ["Sorun bildirin veya fikir önerin", "Bir çeviriyi düzeltin veya ekleyin", "Kod değişikliği gönderin"] },
+  "help": { "h": "Geliştirmeye yardım edin", "p": "Nodrella, onu kullananlarla büyür. Yardım etmek için kod yazmanız gerekmez.", "items": ["Sorun bildirin veya fikir önerin", "Bir çeviriyi düzeltin veya ekleyin", "Kod değişikliği gönderin"] },
   "end": "Tek komutla kurun",
   "readme": { "english": "Belgelerin tamamı İngilizcedir.", "website": "Web sitesi" }
 }

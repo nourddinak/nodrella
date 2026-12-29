@@ -20,10 +20,10 @@ import (
 	"sync"
 	"time"
 
-	"fleetwatch/internal/proto"
-	"fleetwatch/internal/server/apps"
-	"fleetwatch/internal/server/release"
-	"fleetwatch/internal/server/settings"
+	"nodrella/internal/proto"
+	"nodrella/internal/server/apps"
+	"nodrella/internal/server/release"
+	"nodrella/internal/server/settings"
 )
 
 // MinAgent is the first agent version with security checks.
@@ -110,7 +110,7 @@ func New(d *sql.DB) *Service {
 		if err != nil {
 			return 0, nil
 		}
-		req.Header.Set("User-Agent", "Fleetwatch-SecurityCheck/1")
+		req.Header.Set("User-Agent", "Nodrella-SecurityCheck/1")
 		res, err := client.Do(req)
 		if err != nil {
 			return 0, nil

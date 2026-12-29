@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"fleetwatch/internal/agent/caddy"
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/uptime"
+	"nodrella/internal/agent/caddy"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/uptime"
 )
 
 func (s *server) uptimeRoutes(mux *http.ServeMux) {

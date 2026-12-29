@@ -4,8 +4,8 @@ import (
 	"errors"
 	"net/http"
 
-	"fleetwatch/internal/server/auth"
-	"fleetwatch/internal/server/backups"
+	"nodrella/internal/server/auth"
+	"nodrella/internal/server/backups"
 )
 
 // Backups: owner only (/api/backups is in ownerOnly).
@@ -46,7 +46,7 @@ func (s *server) backupRoutes(mux *http.ServeMux) {
 		w.WriteHeader(http.StatusNoContent)
 	}))
 	// The repositories' password: with it (and the storage's keys) the copies can be
-	// restored with plain restic, without Fleetwatch.
+	// restored with plain restic, without Nodrella.
 	mux.HandleFunc("GET /api/backups/dests/{id}/password", s.authed(func(w http.ResponseWriter, r *http.Request, _ auth.Session) {
 		pw, err := s.Backups.Password(r.PathValue("id"))
 		if err != nil {

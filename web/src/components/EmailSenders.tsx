@@ -223,12 +223,12 @@ function DomainForm({ onClose, onDone }: { onClose: () => void; onDone: () => vo
   };
   return (
     <Card>
-      <SectionTitle icon={<Globe size={15} />} title="Send from your own domain" sub="Like noreply-status@yourdomain.com. Fleetwatch sets it up with Resend (free for 3,000 emails a month): the domain is added there, its DNS records go into Cloudflare by themselves when one of your accounts holds the domain, and Resend verifies them." />
+      <SectionTitle icon={<Globe size={15} />} title="Send from your own domain" sub="Like noreply-status@yourdomain.com. Nodrella sets it up with Resend (free for 3,000 emails a month): the domain is added there, its DNS records go into Cloudflare by themselves when one of your accounts holds the domain, and Resend verifies them." />
       {!res ? (
         <div className="space-y-4">
           <ol className="list-decimal space-y-1 pl-5 text-xs text-muted">
             <li>Make a free account at <a href="https://resend.com/signup" target="_blank" rel="noreferrer" className="underline">resend.com</a>.</li>
-            <li>In Resend: <b className="text-fg">API Keys → Create API key</b> (full access, so Fleetwatch can add your domain), and paste it below.</li>
+            <li>In Resend: <b className="text-fg">API Keys → Create API key</b> (full access, so Nodrella can add your domain), and paste it below.</li>
           </ol>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Address to send from" hint="Any name before the @; the domain must be yours.">
