@@ -1,10 +1,10 @@
 {
   "name": "English",
   "title": "Nodrella: self-hosted server monitoring for your VPSs",
-  "desc": "Monitor every VPS, app, log and website from one dashboard you host yourself. Alerts, on-call, status pages and one-click restarts. Free to use.",
+  "desc": "Monitor every VPS, app, log and website from one dashboard you host yourself. Alerts, on-call, status pages and one-click restarts. Free for personal use.",
   "h1": "Know it’s down before your customers do",
   "sub": "Nodrella watches the apps on all your servers from one dashboard you host yourself. It finds them, alerts you when one breaks, and lets you restart it from your phone.",
-  "note": "Free to use at home and at work. Runs on Ubuntu and Debian.",
+  "note": "Free for personal use. Runs on Ubuntu and Debian.",
   "ui": { "copy": "Copy", "copied": "Copied", "github": "View on GitHub", "install": "Install", "docs": "Documentation", "commands": "Commands", "releases": "Releases", "problem": "Report a problem", "license": "License", "language": "Language", "skip": "Skip to content" },
   "shots": { "overview": "Nodrella overview: five servers, their apps, open incidents and resource use", "logs": "Logs from every server, live and searchable", "status": "A status page your customers can check" },
   "night": {
@@ -43,8 +43,8 @@
   "faq": {
     "h": "Questions",
     "items": [
-      ["Is Nodrella free?", "Yes. You can use it for free, at home and at work, on as many servers as you like. You may not sell or share copies of it."],
-      ["Is it open source?", "It is source-available. You can read the code, change it for your own use and send improvements on GitHub, but the license does not allow publishing your own version."],
+      ["Is Nodrella free?", "Yes, for personal and other non-commercial use, on as many servers as you like. Companies may not use it for their business."],
+      ["Is it open source?", "It is source-available. You can read, change and share the code for non-commercial use, but the license does not allow commercial use."],
       ["What do I need to run it?", "A small VPS with Ubuntu 22.04 or Debian 12 or newer, and a domain name. The servers you monitor need the same systems, on Intel, AMD or ARM."],
       ["Which apps can it monitor?", "Anything that runs with PM2, systemd or Docker, static sites served by Caddy, and any website address. The programming language does not matter."],
       ["What if the Nodrella server goes down?", "Your apps keep running, and the agents hold on to recent logs until it is back. You get no alerts in the meantime, so put it on a different VPS from your apps."],

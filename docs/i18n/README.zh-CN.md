@@ -30,7 +30,7 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 **3. 选择应用.** 使用 PM2、systemd、Docker 或 Caddy 运行的应用会被自动发现。选择要监控的即可。
 
-个人和工作均可免费使用。支持 Ubuntu 和 Debian。
+个人使用免费。支持 Ubuntu 和 Debian。
 
 ## 服务器的一切动态，尽在一处
 
@@ -81,11 +81,11 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 **Nodrella 免费吗？**
 
-免费。无论在家还是在工作中，都可以在任意数量的服务器上免费使用。但不得出售或分享其副本。
+个人及其他非商业用途免费，服务器数量不限。公司不得将其用于商业经营。
 
 **它是开源的吗？**
 
-源代码是公开可见的。你可以阅读代码、为自己使用而修改，并在 GitHub 上提交改进，但许可证不允许发布你自己的版本。
+源代码是公开可见的。你可以出于非商业目的阅读、修改和分享代码，但许可证不允许商业使用。
 
 **运行它需要什么？**
 

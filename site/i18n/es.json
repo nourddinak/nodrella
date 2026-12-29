@@ -1,10 +1,10 @@
 {
   "name": "Español",
   "title": "Nodrella: monitorización autoalojada para tus servidores VPS",
-  "desc": "Vigila todos tus VPS, aplicaciones, logs y webs desde un panel alojado por ti. Alertas, guardias, páginas de estado y reinicios con un clic. Gratis.",
+  "desc": "Vigila todos tus VPS, aplicaciones, logs y webs desde un panel alojado por ti. Alertas, guardias, páginas de estado y reinicios con un clic. Gratis para uso personal.",
   "h1": "Entérate de la caída antes que tus clientes",
   "sub": "Nodrella vigila las aplicaciones de todos tus servidores desde un panel que alojas tú. Las encuentra, te avisa cuando una falla y te deja reiniciarla desde el móvil.",
-  "note": "Gratis en casa y en el trabajo. Funciona en Ubuntu y Debian.",
+  "note": "Gratis para uso personal. Funciona en Ubuntu y Debian.",
   "ui": { "copy": "Copiar", "copied": "Copiado", "github": "Ver en GitHub", "install": "Instalar", "docs": "Documentación", "commands": "Comandos", "releases": "Versiones", "problem": "Informar de un problema", "license": "Licencia", "language": "Idioma", "skip": "Ir al contenido" },
   "shots": { "overview": "Resumen de Nodrella: cinco servidores, sus aplicaciones, los incidentes abiertos y el uso de recursos", "logs": "Los logs de todos los servidores, en directo y con búsqueda", "status": "Una página de estado que tus clientes pueden consultar" },
   "night": {
@@ -43,8 +43,8 @@
   "faq": {
     "h": "Preguntas",
     "items": [
-      ["¿Nodrella es gratis?", "Sí. Puedes usarlo gratis, en casa y en el trabajo, en todos los servidores que quieras. No puedes vender ni compartir copias."],
-      ["¿Es de código abierto?", "El código está disponible. Puedes leerlo, cambiarlo para tu propio uso y enviar mejoras en GitHub, pero la licencia no permite publicar tu propia versión."],
+      ["¿Nodrella es gratis?", "Sí, para uso personal y no comercial, en todos los servidores que quieras. Las empresas no pueden usarlo para su negocio."],
+      ["¿Es de código abierto?", "El código está disponible. Puedes leerlo, cambiarlo y compartirlo con fines no comerciales, pero la licencia no permite el uso comercial."],
       ["¿Qué necesito para usarlo?", "Un VPS pequeño con Ubuntu 22.04 o Debian 12, o versiones posteriores, y un dominio. Los servidores que vigiles necesitan los mismos sistemas, en Intel, AMD o ARM."],
       ["¿Qué aplicaciones puede vigilar?", "Todo lo que funcione con PM2, systemd o Docker, los sitios estáticos servidos por Caddy y cualquier dirección web. Da igual el lenguaje de programación."],
       ["¿Y si se cae el servidor de Nodrella?", "Tus aplicaciones siguen funcionando y los agentes guardan los logs recientes hasta que vuelva. Mientras tanto no recibes alertas, así que ponlo en un VPS distinto al de tus aplicaciones."],

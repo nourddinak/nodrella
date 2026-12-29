@@ -30,7 +30,7 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 **3. Scegli le tue app.** Le app avviate con PM2, systemd, Docker o Caddy vengono trovate per te. Scegli quali controllare.
 
-Gratis a casa e al lavoro. Funziona su Ubuntu e Debian.
+Gratis per uso personale. Funziona su Ubuntu e Debian.
 
 ## Tutto quello che fanno i tuoi server, in un unico posto
 
@@ -81,11 +81,11 @@ Gratis a casa e al lavoro. Funziona su Ubuntu e Debian.
 
 **Nodrella è gratuito?**
 
-Sì. Puoi usarlo gratis, a casa e al lavoro, su tutti i server che vuoi. Non puoi venderne o condividerne copie.
+Sì, per uso personale e non commerciale, su tutti i server che vuoi. Le aziende non possono usarlo per la loro attività.
 
 **È open source?**
 
-Il codice sorgente è disponibile. Puoi leggerlo, modificarlo per uso tuo e proporre miglioramenti su GitHub, ma la licenza non permette di pubblicare una tua versione.
+Il codice sorgente è disponibile. Puoi leggerlo, modificarlo e condividerlo per scopi non commerciali, ma la licenza non permette l’uso commerciale.
 
 **Cosa mi serve per usarlo?**
 

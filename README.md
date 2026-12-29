@@ -30,7 +30,7 @@
 <p align="center">
   <a href="https://github.com/nourddinak/nodrella/actions/workflows/ci.yml"><img src="https://github.com/nourddinak/nodrella/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="https://github.com/nourddinak/nodrella/releases/latest"><img src="https://img.shields.io/github/v/release/nourddinak/nodrella?label=release&color=15803d" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-free%20to%20use-0c0c0c" alt="License: free to use, source-available"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-free%20for%20non--commercial%20use-0c0c0c" alt="License: free for non-commercial use, source-available"></a>
 </p>
 
 <p align="center">
@@ -49,7 +49,7 @@ Nodrella finds the apps running on your servers, watches them, wakes the right p
 - **One command to install**, one more for each VPS you add.
 - **No open ports on your servers.** The agents only connect out.
 - **Your data stays with you**, in SQLite on your own server.
-- **Free to use** at home and at work.
+- **Free** for personal and non-commercial use.
 
 ## Quick start
 
@@ -177,7 +177,7 @@ See every command in [COMMANDS.md](COMMANDS.md).
 <details>
 <summary><b>Is it free? Is it open source?</b></summary>
 
-It is free to use, at home and at work, on as many servers as you like. It is source-available, not open source: you can read the code and change it for yourself, but you may not publish, share or sell copies. See [License](#license).
+It is free for personal and other non-commercial use, on as many servers as you like. Companies may not use it for their business. That makes it source-available, not open source: you can read, change and share the code, but not commercially. See [License](#license).
 </details>
 
 <details>
@@ -242,4 +242,4 @@ Thanks to [everyone who has contributed](https://github.com/nourddinak/nodrella/
 
 ## License
 
-Source-available under the [PolyForm Internal Use License 1.0.0](LICENSE) with a few additions: you may use Nodrella and change it for yourself, at home or at work, for free. You may not publish, share or sell copies of it, changed or not.
+Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE): you may use, change and share Nodrella for free for any non-commercial purpose. Charities, schools and public institutions may use it too. Companies may not use it for their business, and nobody may sell it.

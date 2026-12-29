@@ -1,10 +1,10 @@
 {
   "name": "Français",
   "title": "Nodrella : supervision auto-hébergée de vos serveurs VPS",
-  "desc": "Surveillez tous vos VPS, applications, logs et sites depuis un tableau de bord hébergé chez vous. Alertes, astreinte, pages de statut. Gratuit.",
+  "desc": "Surveillez tous vos VPS, applications, logs et sites depuis un tableau de bord hébergé chez vous. Alertes, astreinte, pages de statut. Gratuit pour un usage personnel.",
   "h1": "Sachez que c’est en panne avant vos clients",
   "sub": "Nodrella surveille les applications de tous vos serveurs depuis un tableau de bord que vous hébergez vous-même. Il les détecte, vous alerte quand l’une tombe et vous permet de la redémarrer depuis votre téléphone.",
-  "note": "Gratuit à la maison comme au travail. Fonctionne sur Ubuntu et Debian.",
+  "note": "Gratuit pour un usage personnel. Fonctionne sur Ubuntu et Debian.",
   "ui": { "copy": "Copier", "copied": "Copié", "github": "Voir sur GitHub", "install": "Installer", "docs": "Documentation", "commands": "Commandes", "releases": "Versions", "problem": "Signaler un problème", "license": "Licence", "language": "Langue", "skip": "Aller au contenu" },
   "shots": { "overview": "Vue d’ensemble de Nodrella : cinq serveurs, leurs applications, les incidents ouverts et les ressources utilisées", "logs": "Les logs de tous les serveurs, en direct et consultables", "status": "Une page de statut que vos clients peuvent consulter" },
   "night": {
@@ -43,8 +43,8 @@
   "faq": {
     "h": "Questions",
     "items": [
-      ["Nodrella est-il gratuit ?", "Oui. Vous pouvez l’utiliser gratuitement, à la maison et au travail, sur autant de serveurs que vous voulez. Vous ne pouvez pas en vendre ni en partager des copies."],
-      ["Est-ce open source ?", "Le code source est disponible. Vous pouvez le lire, le modifier pour votre usage et proposer des améliorations sur GitHub, mais la licence ne permet pas de publier votre propre version."],
+      ["Nodrella est-il gratuit ?", "Oui, pour un usage personnel ou non commercial, sur autant de serveurs que vous voulez. Les entreprises ne peuvent pas l’utiliser pour leur activité."],
+      ["Est-ce open source ?", "Le code source est disponible. Vous pouvez le lire, le modifier et le partager à des fins non commerciales, mais la licence ne permet pas l’usage commercial."],
       ["De quoi ai-je besoin ?", "D’un petit VPS sous Ubuntu 22.04 ou Debian 12, ou plus récent, et d’un nom de domaine. Les serveurs surveillés doivent utiliser les mêmes systèmes, sur Intel, AMD ou ARM."],
       ["Quelles applications peut-il surveiller ?", "Tout ce qui tourne avec PM2, systemd ou Docker, les sites statiques servis par Caddy et n’importe quelle adresse web. Le langage de programmation n’a pas d’importance."],
       ["Et si le serveur Nodrella tombe ?", "Vos applications continuent de tourner et les agents gardent les logs récents jusqu’à son retour. Vous ne recevez pas d’alertes pendant ce temps : installez-le donc sur un autre VPS que vos applications."],

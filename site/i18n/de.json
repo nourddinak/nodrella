@@ -1,10 +1,10 @@
 {
   "name": "Deutsch",
   "title": "Nodrella: selbst gehostetes Server-Monitoring für deine VPS",
-  "desc": "Alle VPS, Apps, Logs und Websites in einem selbst gehosteten Dashboard. Alarme, Rufbereitschaft, Statusseiten und Neustart per Klick. Kostenlos.",
+  "desc": "Alle VPS, Apps, Logs und Websites in einem selbst gehosteten Dashboard. Alarme, Rufbereitschaft, Statusseiten und Neustart per Klick. Privat kostenlos.",
   "h1": "Wisse vor deinen Kunden, dass etwas ausfällt",
   "sub": "Nodrella überwacht die Apps auf all deinen Servern in einem Dashboard, das du selbst hostest. Es findet sie, meldet sich, wenn eine ausfällt, und du startest sie vom Handy aus neu.",
-  "note": "Kostenlos, privat und im Beruf. Läuft auf Ubuntu und Debian.",
+  "note": "Kostenlos für private Nutzung. Läuft auf Ubuntu und Debian.",
   "ui": { "copy": "Kopieren", "copied": "Kopiert", "github": "Auf GitHub ansehen", "install": "Installieren", "docs": "Dokumentation", "commands": "Befehle", "releases": "Versionen", "problem": "Problem melden", "license": "Lizenz", "language": "Sprache", "skip": "Zum Inhalt springen" },
   "shots": { "overview": "Nodrella-Übersicht: fünf Server, ihre Apps, offene Vorfälle und Auslastung", "logs": "Logs von allen Servern, live und durchsuchbar", "status": "Eine Statusseite, auf der deine Kunden nachsehen können" },
   "night": {
@@ -43,8 +43,8 @@
   "faq": {
     "h": "Fragen",
     "items": [
-      ["Ist Nodrella kostenlos?", "Ja. Du kannst es privat und beruflich kostenlos nutzen, auf so vielen Servern, wie du willst. Kopien verkaufen oder weitergeben darfst du nicht."],
-      ["Ist es Open Source?", "Der Quellcode ist einsehbar. Du kannst ihn lesen, für dich anpassen und Verbesserungen auf GitHub einreichen. Eine eigene Version zu veröffentlichen, erlaubt die Lizenz nicht."],
+      ["Ist Nodrella kostenlos?", "Ja, für private und andere nicht kommerzielle Nutzung, auf so vielen Servern, wie du willst. Unternehmen dürfen es nicht geschäftlich nutzen."],
+      ["Ist es Open Source?", "Der Quellcode ist einsehbar. Du kannst ihn für nicht kommerzielle Zwecke lesen, ändern und weitergeben. Kommerzielle Nutzung erlaubt die Lizenz nicht."],
       ["Was brauche ich dafür?", "Einen kleinen VPS mit Ubuntu 22.04 oder Debian 12 oder neuer und eine Domain. Die überwachten Server brauchen dieselben Systeme, auf Intel, AMD oder ARM."],
       ["Welche Apps kann es überwachen?", "Alles, was mit PM2, systemd oder Docker läuft, statische Websites hinter Caddy und jede Webadresse. Die Programmiersprache spielt keine Rolle."],
       ["Was ist, wenn der Nodrella-Server ausfällt?", "Deine Apps laufen weiter und die Agenten bewahren aktuelle Logs auf, bis er zurück ist. Solange bekommst du keine Alarme. Betreibe ihn deshalb auf einem anderen VPS als deine Apps."],

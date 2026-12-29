@@ -30,7 +30,7 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 **3. Chọn ứng dụng.** Ứng dụng chạy bằng PM2, systemd, Docker hoặc Caddy được tự động tìm thấy. Hãy chọn những ứng dụng cần theo dõi.
 
-Miễn phí ở nhà và ở nơi làm việc. Chạy trên Ubuntu và Debian.
+Miễn phí cho mục đích cá nhân. Chạy trên Ubuntu và Debian.
 
 ## Mọi hoạt động của máy chủ, ở cùng một nơi
 
@@ -81,11 +81,11 @@ Miễn phí ở nhà và ở nơi làm việc. Chạy trên Ubuntu và Debian.
 
 **Nodrella có miễn phí không?**
 
-Có. Bạn có thể dùng miễn phí ở nhà và ở nơi làm việc, trên bao nhiêu máy chủ tùy thích. Bạn không được bán hoặc chia sẻ bản sao.
+Có, cho mục đích cá nhân và phi thương mại, trên bao nhiêu máy chủ tùy thích. Các công ty không được dùng cho việc kinh doanh của mình.
 
 **Đây có phải mã nguồn mở không?**
 
-Mã nguồn được công khai. Bạn có thể đọc, sửa cho nhu cầu riêng và gửi cải tiến trên GitHub, nhưng giấy phép không cho phép phát hành phiên bản của riêng bạn.
+Mã nguồn được công khai. Bạn có thể đọc, sửa và chia sẻ cho mục đích phi thương mại, nhưng giấy phép không cho phép sử dụng thương mại.
 
 **Tôi cần gì để chạy?**
 

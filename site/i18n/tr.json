@@ -1,10 +1,10 @@
 {
   "name": "Türkçe",
   "title": "Nodrella: VPS’leriniz için kendi sunucunuzda izleme",
-  "desc": "Tüm VPS, uygulama, log ve sitelerinizi kendi barındırdığınız tek panelden izleyin. Uyarılar, nöbet, durum sayfaları, tek tıkla yeniden başlatma. Ücretsiz.",
+  "desc": "Tüm VPS, uygulama, log ve sitelerinizi kendi barındırdığınız tek panelden izleyin. Uyarılar, nöbet, durum sayfaları, tek tıkla yeniden başlatma. Kişisel kullanım için ücretsiz.",
   "h1": "Kesintiyi müşterilerinizden önce öğrenin",
   "sub": "Nodrella, tüm sunucularınızdaki uygulamaları kendi barındırdığınız tek bir panelden izler. Onları bulur, biri bozulduğunda sizi uyarır ve telefonunuzdan yeniden başlatmanızı sağlar.",
-  "note": "Evde ve işte ücretsiz. Ubuntu ve Debian üzerinde çalışır.",
+  "note": "Kişisel kullanım için ücretsiz. Ubuntu ve Debian üzerinde çalışır.",
   "ui": { "copy": "Kopyala", "copied": "Kopyalandı", "github": "GitHub’da görüntüle", "install": "Kurulum", "docs": "Belgeler", "commands": "Komutlar", "releases": "Sürümler", "problem": "Sorun bildir", "license": "Lisans", "language": "Dil", "skip": "İçeriğe geç" },
   "shots": { "overview": "Nodrella genel bakış: beş sunucu, uygulamaları, açık olaylar ve kaynak kullanımı", "logs": "Tüm sunucuların logları, canlı ve aranabilir", "status": "Müşterilerinizin bakabileceği bir durum sayfası" },
   "night": {
@@ -43,8 +43,8 @@
   "faq": {
     "h": "Sorular",
     "items": [
-      ["Nodrella ücretsiz mi?", "Evet. Evde ve işte, istediğiniz kadar sunucuda ücretsiz kullanabilirsiniz. Kopyalarını satamaz veya paylaşamazsınız."],
-      ["Açık kaynak mı?", "Kaynak kodu erişilebilir. Okuyabilir, kendi kullanımınız için değiştirebilir ve GitHub’da iyileştirme gönderebilirsiniz; ancak lisans kendi sürümünüzü yayınlamanıza izin vermez."],
+      ["Nodrella ücretsiz mi?", "Evet, kişisel ve ticari olmayan kullanım için, istediğiniz kadar sunucuda ücretsizdir. Şirketler onu işleri için kullanamaz."],
+      ["Açık kaynak mı?", "Kaynak kodu erişilebilir. Ticari olmayan amaçlarla okuyabilir, değiştirebilir ve paylaşabilirsiniz; ancak lisans ticari kullanıma izin vermez."],
       ["Çalıştırmak için ne gerekir?", "Ubuntu 22.04 veya Debian 12 ya da daha yeni sürümlü küçük bir VPS ve bir alan adı. İzlenen sunucularda da aynı sistemler gerekir; Intel, AMD veya ARM olabilir."],
       ["Hangi uygulamaları izleyebilir?", "PM2, systemd veya Docker ile çalışan her şeyi, Caddy’nin sunduğu statik siteleri ve her web adresini. Programlama dili fark etmez."],
       ["Nodrella sunucusu çökerse ne olur?", "Uygulamalarınız çalışmaya devam eder ve ajanlar o dönene kadar son logları saklar. Bu sırada uyarı almazsınız, bu yüzden onu uygulamalarınızdan ayrı bir VPS’e kurun."],

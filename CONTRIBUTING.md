@@ -1,7 +1,7 @@
 # Contributing to Nodrella
 
-Thanks for helping! Nodrella is source-available: anyone can read the code, use it
-and suggest changes, but copies may not be published or shared (see [LICENSE](LICENSE)). Changes reach this repository only through pull requests that the
+Thanks for helping! Nodrella is source-available: anyone can read, use,
+change and share the code for non-commercial purposes (see [LICENSE](LICENSE)). Changes reach this repository only through pull requests that the
 maintainer reviews and merges; nobody else can push to it.
 
 ## How to send a change
@@ -44,6 +44,5 @@ to report it privately.
 
 ## License
 
-Forking on GitHub is allowed for sending pull requests, not for publishing your own
-version. By sending a pull request you agree that the maintainer may use, change and
+You may fork Nodrella and publish your changes for non-commercial use. By sending a pull request you agree that the maintainer may use, change and
 license your contribution under any terms, including the project's [license](LICENSE).

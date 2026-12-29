@@ -1,10 +1,10 @@
 {
   "name": "Italiano",
   "title": "Nodrella: monitoraggio self-hosted per i tuoi server VPS",
-  "desc": "Controlla tutti i tuoi VPS, app, log e siti da una dashboard ospitata da te. Avvisi, reperibilità, pagine di stato e riavvii con un clic. Gratis.",
+  "desc": "Controlla tutti i tuoi VPS, app, log e siti da una dashboard ospitata da te. Avvisi, reperibilità, pagine di stato e riavvii con un clic. Gratis per uso personale.",
   "h1": "Scopri che è offline prima dei tuoi clienti",
   "sub": "Nodrella tiene d’occhio le app su tutti i tuoi server da una dashboard che ospiti tu. Le trova, ti avvisa quando una si blocca e ti permette di riavviarla dal telefono.",
-  "note": "Gratis a casa e al lavoro. Funziona su Ubuntu e Debian.",
+  "note": "Gratis per uso personale. Funziona su Ubuntu e Debian.",
   "ui": { "copy": "Copia", "copied": "Copiato", "github": "Vedi su GitHub", "install": "Installa", "docs": "Documentazione", "commands": "Comandi", "releases": "Versioni", "problem": "Segnala un problema", "license": "Licenza", "language": "Lingua", "skip": "Vai al contenuto" },
   "shots": { "overview": "Panoramica di Nodrella: cinque server, le loro app, gli incidenti aperti e l’uso delle risorse", "logs": "I log di tutti i server, in tempo reale e ricercabili", "status": "Una pagina di stato che i tuoi clienti possono consultare" },
   "night": {
@@ -43,8 +43,8 @@
   "faq": {
     "h": "Domande",
     "items": [
-      ["Nodrella è gratuito?", "Sì. Puoi usarlo gratis, a casa e al lavoro, su tutti i server che vuoi. Non puoi venderne o condividerne copie."],
-      ["È open source?", "Il codice sorgente è disponibile. Puoi leggerlo, modificarlo per uso tuo e proporre miglioramenti su GitHub, ma la licenza non permette di pubblicare una tua versione."],
+      ["Nodrella è gratuito?", "Sì, per uso personale e non commerciale, su tutti i server che vuoi. Le aziende non possono usarlo per la loro attività."],
+      ["È open source?", "Il codice sorgente è disponibile. Puoi leggerlo, modificarlo e condividerlo per scopi non commerciali, ma la licenza non permette l’uso commerciale."],
       ["Cosa mi serve per usarlo?", "Un piccolo VPS con Ubuntu 22.04 o Debian 12, o versioni successive, e un dominio. I server da controllare richiedono gli stessi sistemi, su Intel, AMD o ARM."],
       ["Quali app può controllare?", "Tutto ciò che gira con PM2, systemd o Docker, i siti statici serviti da Caddy e qualsiasi indirizzo web. Il linguaggio di programmazione non conta."],
       ["E se il server di Nodrella si ferma?", "Le tue app continuano a funzionare e gli agenti conservano i log recenti finché non torna. Nel frattempo non ricevi avvisi, quindi mettilo su un VPS diverso da quello delle app."],

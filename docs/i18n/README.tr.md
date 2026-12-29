@@ -30,7 +30,7 @@ curl -fsSL https://ops.example.com/install.sh | sudo bash -s -- <one-time-token>
 
 **3. Uygulamalarınızı seçin.** PM2, systemd, Docker veya Caddy ile çalışan uygulamalar sizin için bulunur. İzlenecek olanları seçin.
 
-Evde ve işte ücretsiz. Ubuntu ve Debian üzerinde çalışır.
+Kişisel kullanım için ücretsiz. Ubuntu ve Debian üzerinde çalışır.
 
 ## Sunucularınızın yaptığı her şey tek yerde
 
@@ -81,11 +81,11 @@ Evde ve işte ücretsiz. Ubuntu ve Debian üzerinde çalışır.
 
 **Nodrella ücretsiz mi?**
 
-Evet. Evde ve işte, istediğiniz kadar sunucuda ücretsiz kullanabilirsiniz. Kopyalarını satamaz veya paylaşamazsınız.
+Evet, kişisel ve ticari olmayan kullanım için, istediğiniz kadar sunucuda ücretsizdir. Şirketler onu işleri için kullanamaz.
 
 **Açık kaynak mı?**
 
-Kaynak kodu erişilebilir. Okuyabilir, kendi kullanımınız için değiştirebilir ve GitHub’da iyileştirme gönderebilirsiniz; ancak lisans kendi sürümünüzü yayınlamanıza izin vermez.
+Kaynak kodu erişilebilir. Ticari olmayan amaçlarla okuyabilir, değiştirebilir ve paylaşabilirsiniz; ancak lisans ticari kullanıma izin vermez.
 
 **Çalıştırmak için ne gerekir?**
 
